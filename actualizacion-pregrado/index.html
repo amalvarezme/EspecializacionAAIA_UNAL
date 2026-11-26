@@ -113,7 +113,7 @@ section.panel[hidden]{display:none}
 .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 
 /* Reemplazos */
-.swap{display:grid;grid-template-columns:minmax(0,.85fr) auto minmax(0,1.15fr);gap:16px;align-items:start;margin-top:22px}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start;margin-top:22px}
 .course{border-radius:12px;padding:20px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
 .course.old{background:var(--surface-2);border-style:dashed;box-shadow:none}
 .course.new{border:2px solid var(--verde)}
@@ -152,6 +152,25 @@ summary .ic{width:26px;height:26px;border-radius:7px;background:var(--verde-lia)
 .o-ts{background:var(--info-soft);color:var(--muted)}
 .o-tam{background:var(--accent-soft);color:var(--head)}
 .o-new{background:var(--warn-soft);color:var(--warn)}
+
+/* Estado de cada ítem de las asignaturas salientes */
+.st{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px;font-family:var(--sans)}
+.st-keep{background:var(--accent-soft);color:var(--head)}
+.st-move{background:var(--info-soft);color:var(--body)}
+.st-out{background:var(--warn-soft);color:var(--warn)}
+.st-new{background:var(--verde-lia);color:#fff}
+.slist{list-style:none;padding:0 !important;margin:6px 0 0}
+.slist li{padding:7px 0;border-bottom:1px dashed var(--line);margin:0 !important}
+.slist li:last-child{border-bottom:0}
+.slist li.out > span:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn)}
+.slist .why{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.unit{font-weight:700;color:var(--text);margin-top:10px;font-size:.92rem}
+.balance{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.balance .st{margin-left:0;font-size:.78rem;padding:3px 10px}
+.legend-st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--muted)}
+.legend-st .st{margin-left:0}
+.src{font-size:.82rem;color:var(--muted);font-style:italic;margin:4px 0 8px}
+.acc-tools{justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 
 .list-check{list-style:none;padding:0;margin:8px 0 0}
 .list-check li{position:relative;padding-left:24px;margin:7px 0}
@@ -244,7 +263,7 @@ footer a{color:#d9e7b3}
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Propuesta al Comité Asesor · Ingeniería Electrónica · Noviembre de 2026</span>
-    <h1>Actualización curricular: datos e inteligencia artificial en el núcleo del plan</h1>
+    <h1>¿Por qué llevar los datos y la inteligencia artificial al núcleo del plan de Ingeniería Electrónica?</h1>
     <span class="rule" aria-hidden="true"></span>
     <p class="lead">Ingeniería de Datos reemplaza a Teoría de Aprendizaje de Máquina y Fundamentos de Inteligencia Artificial reemplaza a Teoría de Señales, ambas como obligatorias del componente disciplinar. El cambio conserva los fundamentos de inferencia, aprendizaje y señales, no altera los créditos del plan y articula el pregrado con la Especialización en Aprendizaje Automático mediante IA.</p>
     <div class="meta">
@@ -270,10 +289,13 @@ footer a{color:#d9e7b3}
   <div class="band">
     <div class="wrap">
       <span class="eyebrow">El cambio</span>
-      <h2>Dos obligatorias se actualizan, sin cambiar créditos</h2>
+      <h2>¿Qué asignaturas cambian y cuáles las reemplazan?</h2>
       <span class="rule" aria-hidden="true"></span>
-      <p class="sub">Cada asignatura de 3 créditos se sustituye por otra de 3 créditos en la misma agrupación y con la misma carga horaria (HAP 6, HAI 3, 16 semanas). Despliegue cada asignatura nueva para ver su objetivo, competencias, resultados de aprendizaje y módulos.</p>
-      <div class="acc-tools"><button class="btn-link" id="toggleAll" type="button">Expandir todo</button></div>
+      <p class="sub">Cada asignatura de 3 créditos se sustituye por otra de 3 créditos en la misma agrupación y con la misma carga horaria (HAP 6, HAI 3, 16 semanas). Despliegue cada asignatura, saliente o nueva, para ver su objetivo, competencias, resultados de aprendizaje y módulos. En las salientes, cada ítem indica si se mantiene, se traslada o sale del plan obligatorio.</p>
+      <div class="acc-tools">
+        <div class="legend-st"><span class="st st-keep">Se mantiene</span> en la asignatura que la reemplaza <span class="st st-move">↗ Se traslada</span> a la otra asignatura nueva <span class="st st-out">Sale</span> del plan obligatorio</div>
+        <button class="btn-link" id="toggleAll" type="button">Expandir todo</button>
+      </div>
 
       <!-- TAM -> Ingeniería de Datos -->
       <div class="swap">
@@ -282,6 +304,104 @@ footer a{color:#d9e7b3}
           <h3>Teoría de Aprendizaje de Máquina</h3>
           <p>Aprendizaje estadístico, estimación e inferencia bayesiana, regresión, agrupamiento y clasificación, y una introducción a redes profundas, refuerzo y lenguaje.</p>
           <ul class="req"><li>Prerrequisitos: Estructuras de Datos (4100548), Probabilidad y Estadística (1000013-Z)</li></ul>
+          <div class="balance"><span class="st st-keep">10 temas se mantienen</span><span class="st st-move">5 se trasladan a Fundamentos de IA</span><span class="st st-out">4 salen</span></div>
+          <div class="acc">
+            <details>
+              <summary><span class="ic">O</span>¿Cuál es el objetivo del curso?</summary>
+              <div class="dbody">
+                <p class="src">Texto del formato vigente.</p>
+                <p><b>General.</b> Introducir los conceptos básicos relacionados con aprendizaje de máquina orientados a la extracción de información relevante sobre bases de datos como soporte a la toma de decisiones en aplicaciones y servicios relacionados con Ingeniería Electrónica y de Computación. <span class="st st-keep">Se mantiene y se amplía · Ing. de Datos</span></p>
+                <p><b>Específicos.</b></p>
+                <ul class="slist">
+                  <li><span>Estimular el espíritu crítico y generar actitudes ético-científicas.</span><span class="st st-keep">Se mantiene · ficha del modelo y argumentación</span></li>
+                  <li><span>Comprender los esquemas supervisados y no supervisados de aprendizaje de máquina.</span><span class="st st-keep">Se mantiene · Ing. de Datos M5</span></li>
+                  <li><span>Desarrollar capacidades de aprendizaje autónomo ante el cambio tecnológico.</span><span class="st st-keep">Se mantiene · proyecto por iteraciones</span></li>
+                  <li><span>Leer y comprender literatura técnica en una segunda lengua.</span><span class="st st-keep">Se mantiene · bibliografía y documentación en inglés</span></li>
+                  <li><span>Aplicar los fundamentos matemáticos y estadísticos con software y cómputo en la nube para extraer y visualizar información.</span><span class="st st-keep">Se mantiene · Ing. de Datos M3, M5 y M6</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">C</span>¿Qué competencias desarrolla?</summary>
+              <div class="dbody">
+                <p class="src">El formato no declara competencias; se derivan de sus objetivos específicos.</p>
+                <ul class="slist">
+                  <li><span>Modela problemas de aprendizaje supervisado y no supervisado.</span><span class="st st-keep">Se mantiene · Ing. de Datos</span></li>
+                  <li><span>Aplica fundamentos de estimación e inferencia a datos reales.</span><span class="st st-keep">Se mantiene · Ing. de Datos M3</span></li>
+                  <li><span>Usa Python y cómputo en la nube para extraer y visualizar información.</span><span class="st st-keep">Se mantiene · Ing. de Datos M6</span></li>
+                  <li><span>Construye modelos de redes neuronales básicas.</span><span class="st st-move">↗ Fundamentos de IA M2</span></li>
+                  <li><span>Pensamiento crítico, aprendizaje autónomo y lectura técnica en inglés.</span><span class="st st-keep">Se mantiene · transversal</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">R</span>¿Qué resultados de aprendizaje se esperan?</summary>
+              <div class="dbody">
+                <p class="src">El formato no declara resultados de aprendizaje; se derivan de sus contenidos.</p>
+                <ul class="slist">
+                  <li><span>Formula y estima modelos por máxima verosimilitud, máximo a posteriori e inferencia bayesiana.</span><span class="st st-keep">Se mantiene · RA3 de Ing. de Datos</span></li>
+                  <li><span>Implementa y valida modelos de regresión, clasificación y agrupamiento.</span><span class="st st-keep">Se mantiene · RA4 de Ing. de Datos</span></li>
+                  <li><span>Entrena redes densas, convolucionales y recurrentes básicas.</span><span class="st st-move">↗ RA2 de Fundamentos de IA</span></li>
+                  <li class="out"><span>Aplica principios de aprendizaje por refuerzo a problemas de control.</span><span class="st st-out">Sale · Especialización 08</span></li>
+                  <li><span>Desarrolla un proyecto de extracción de información en Python en la nube.</span><span class="st st-keep">Se mantiene y se amplía · RA5 de Ing. de Datos</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">M</span>¿Qué módulos tiene hoy?</summary>
+              <div class="dbody">
+                <div class="unit">1. Conceptos preliminares</div>
+                <ul class="slist">
+                  <li><span>Introducción al aprendizaje estadístico</span><span class="st st-keep">Ing. de Datos M5</span></li>
+                  <li><span>Repaso de álgebra matricial y probabilidades</span><span class="st st-keep">Ing. de Datos M3</span></li>
+                  <li><span>Repaso de manejo de datos en Python</span><span class="st st-keep">Ing. de Datos M1 y M4</span></li>
+                </ul>
+                <div class="unit">2. Estimación puntual e inferencia bayesiana</div>
+                <ul class="slist">
+                  <li><span>Máxima verosimilitud y máximo a posteriori</span><span class="st st-keep">Ing. de Datos M3</span></li>
+                  <li><span>Modelos bayesianos</span><span class="st st-keep">Ing. de Datos M3</span></li>
+                  <li class="out"><span>Inferencia aproximada y variacional</span><span class="st st-out">Sale</span><span class="why">Nivel de posgrado; queda para la especialización.</span></li>
+                </ul>
+                <div class="unit">3. Modelos de regresión y variable latente</div>
+                <ul class="slist">
+                  <li><span>Modelos lineales y no lineales</span><span class="st st-keep">Ing. de Datos M5</span></li>
+                  <li><span>Esquemas kernel y procesos gaussianos</span><span class="st st-keep">Ing. de Datos M5</span><span class="why">Se mantienen los métodos kernel; los procesos gaussianos salen.</span></li>
+                  <li><span>Estrategias de ensamble</span><span class="st st-keep">Ing. de Datos M5</span></li>
+                  <li><span>Principios en redes neuronales y autoencoders</span><span class="st st-move">↗ Fundamentos de IA M2</span></li>
+                </ul>
+                <div class="unit">4. Agrupamiento y clasificación de datos</div>
+                <ul class="slist">
+                  <li><span>Agrupamiento determinístico y espectral</span><span class="st st-keep">Ing. de Datos M5</span></li>
+                  <li class="out"><span>Agrupamiento bayesiano</span><span class="st st-out">Sale</span></li>
+                  <li><span>Principios de clasificación y reconocimiento de patrones</span><span class="st st-keep">Ing. de Datos M5</span></li>
+                </ul>
+                <div class="unit">5. Modelos de aprendizaje profundo</div>
+                <ul class="slist">
+                  <li><span>Redes densas y convolucionales</span><span class="st st-move">↗ Fundamentos de IA M2 y M3</span></li>
+                  <li><span>Redes recurrentes</span><span class="st st-move">↗ Fundamentos de IA M4</span></li>
+                </ul>
+                <div class="unit">6. Principios de aprendizaje por refuerzo</div>
+                <ul class="slist">
+                  <li class="out"><span>Campos de Markov</span><span class="st st-out">Sale · Especialización 08</span></li>
+                  <li class="out"><span>Control avanzado usando aprendizaje profundo</span><span class="st st-out">Sale · Especialización 08</span></li>
+                </ul>
+                <div class="unit">7. Principios en procesamiento de lenguaje natural</div>
+                <ul class="slist">
+                  <li><span>Representaciones básicas de texto</span><span class="st st-move">↗ Fundamentos de IA M4</span></li>
+                  <li><span>Embeddings</span><span class="st st-move">↗ Fundamentos de IA M4 y M5</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">E</span>¿Cómo se enseña y se evalúa hoy?</summary>
+              <div class="dbody">
+                <ul class="slist">
+                  <li><span>Clases magistrales con simulaciones en Python en la nube (Colab y Kaggle), talleres y proyecto.</span><span class="st st-keep">Se mantiene · se integra al design thinking</span></li>
+                  <li class="out"><span>Evaluación: tres parciales teórico-prácticos (75 %) y un proyecto (25 %).</span><span class="st st-out">Cambia</span><span class="why">Pasa a entregas por iteración (40 %), evaluaciones individuales (20 %), evidencia en el repositorio y coevaluación (10 %) y proyecto final (30 %).</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="course new">
@@ -291,7 +411,7 @@ footer a{color:#d9e7b3}
           <ul class="req"><li>Prerrequisitos propuestos: los mismos de Teoría de Aprendizaje de Máquina</li><li>Base: formato SIA 18065, por ajustar</li></ul>
           <div class="acc">
             <details>
-              <summary><span class="ic">O</span>Objetivo del curso</summary>
+              <summary><span class="ic">O</span>¿Cuál es el objetivo del curso?</summary>
               <div class="dbody">
                 <p><b>General.</b> Diseñar y operar la capa de datos de un sistema de inteligencia artificial: modelar, almacenar, transformar, validar y analizar datos estructurados y no estructurados, y construir sobre ellos modelos de aprendizaje estadístico evaluados con rigor y entregados como un producto de datos reproducible.</p>
                 <p><b>Específicos.</b></p>
@@ -304,7 +424,7 @@ footer a{color:#d9e7b3}
               </div>
             </details>
             <details>
-              <summary><span class="ic">C</span>Competencias</summary>
+              <summary><span class="ic">C</span>¿Qué competencias desarrolla?</summary>
               <div class="dbody">
                 <div class="comp-g">Específicas</div>
                 <ul>
@@ -322,7 +442,7 @@ footer a{color:#d9e7b3}
               </div>
             </details>
             <details>
-              <summary><span class="ic">R</span>Resultados de aprendizaje</summary>
+              <summary><span class="ic">R</span>¿Qué resultados de aprendizaje se esperan?</summary>
               <div class="dbody">
                 <ul class="ra">
                   <li><b>RA1</b><span>Diseña un modelo de datos y lo implementa en SQL y en un almacén no relacional o vectorial adecuado al caso.</span></li>
@@ -334,7 +454,7 @@ footer a{color:#d9e7b3}
               </div>
             </details>
             <details>
-              <summary><span class="ic">M</span>Módulos principales</summary>
+              <summary><span class="ic">M</span>¿Cuáles son sus módulos principales?</summary>
               <div class="dbody">
                 <ol class="mods">
                   <li><div><b>Modelado y almacenamiento de datos</b><small>Modelo relacional, normalización y SQL con funciones de ventana; modelos documental, columnar y de grafos; bases vectoriales y búsqueda por similitud.</small></div></li>
@@ -357,6 +477,58 @@ footer a{color:#d9e7b3}
           <h3>Teoría de Señales</h3>
           <p>Modelos de señales y sistemas, señales aleatorias, modulación, radioestadística y teoría de la información.</p>
           <ul class="req"><li>Prerrequisitos: Señales y Sistemas (4100889), Probabilidad y Estadística (1000013-Z)</li></ul>
+          <div class="balance"><span class="st st-keep">3 temas se mantienen</span><span class="st st-out">2 salen</span></div>
+          <div class="acc">
+            <details>
+              <summary><span class="ic">O</span>¿Cuál es el objetivo del curso?</summary>
+              <div class="dbody">
+                <p class="src">El formato vigente es una versión antigua que solo declara la descripción y cuatro unidades. El objetivo se toma de su descripción.</p>
+                <p><b>General.</b> Estudiar los métodos de descripción matemática de mensajes, señales, interferencias y canales, y los principios de probabilidad de detección y diferenciación de señales; analizar los métodos de modulación empleados en la transmisión, y los principios de la teoría de la información y la transmisión de señales.</p>
+                <ul class="slist">
+                  <li><span>Describir matemáticamente mensajes, señales e interferencias.</span><span class="st st-keep">Se mantiene · Fundamentos de IA M1</span></li>
+                  <li><span>Aplicar la probabilidad a la detección y diferenciación de señales.</span><span class="st st-keep">Se mantiene · Fundamentos de IA M1 y M7</span></li>
+                  <li class="out"><span>Analizar los métodos de modulación y la descripción de canales.</span><span class="st st-out">Sale</span><span class="why">Corresponde a la línea de comunicaciones; por confirmar su cobertura en Sistemas de Comunicaciones Electrónicas y Digitales.</span></li>
+                  <li><span>Comprender los principios de la teoría de la información.</span><span class="st st-keep">Se mantiene · Fundamentos de IA M1</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">C</span>¿Qué competencias desarrolla?</summary>
+              <div class="dbody">
+                <p class="src">El formato no declara competencias; se reconstruyen a partir de su descripción.</p>
+                <ul class="slist">
+                  <li><span>Modela señales deterministas y aleatorias, y el ruido que las afecta.</span><span class="st st-keep">Se mantiene · Fundamentos de IA M1</span></li>
+                  <li><span>Decide entre hipótesis sobre señales observadas en ruido.</span><span class="st st-keep">Se mantiene · como clasificación y evaluación</span></li>
+                  <li class="out"><span>Selecciona y analiza esquemas de modulación.</span><span class="st st-out">Sale</span></li>
+                  <li><span>Cuantifica información y entropía.</span><span class="st st-keep">Se mantiene · Fundamentos de IA M1</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">R</span>¿Qué resultados de aprendizaje se esperan?</summary>
+              <div class="dbody">
+                <p class="src">El formato no declara resultados de aprendizaje; se reconstruyen a partir de su descripción.</p>
+                <ul class="slist">
+                  <li><span>Clasifica señales y sistemas y caracteriza señales aleatorias.</span><span class="st st-keep">Se mantiene · RA1 de Fundamentos de IA</span></li>
+                  <li><span>Calcula probabilidades de detección y de error en presencia de ruido.</span><span class="st st-keep">Se transforma · RA4 de Fundamentos de IA</span><span class="why">La detección se evalúa como clasificación: curvas ROC, precisión y exhaustividad.</span></li>
+                  <li class="out"><span>Analiza señales moduladas en amplitud, frecuencia y fase.</span><span class="st st-out">Sale</span></li>
+                  <li><span>Calcula entropía e información en una fuente o canal.</span><span class="st st-keep">Se mantiene · RA1 de Fundamentos de IA</span><span class="why">Aplicada a funciones de pérdida y selección de características.</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">M</span>¿Qué módulos tiene hoy?</summary>
+              <div class="dbody">
+                <ul class="slist">
+                  <li><span><b>1. Modelos de sistemas y señales.</b> Definiciones, clasificación de señales y sistemas, proceso de señales.</span><span class="st st-keep">Fundamentos de IA M1</span></li>
+                  <li class="out"><span><b>2. Modulación de señales.</b></span><span class="st st-out">Sale</span><span class="why">Línea de comunicaciones.</span></li>
+                  <li><span><b>3. Fundamentos de radioestadística.</b> Detección y diferenciación de señales en ruido.</span><span class="st st-keep">Fundamentos de IA M1 y M7</span></li>
+                  <li><span><b>4. Teoría de la información.</b> Entropía e información.</span><span class="st st-keep">Fundamentos de IA M1</span></li>
+                  <li class="out"><span>Transmisión y codificación de canal (parte de la unidad 4).</span><span class="st st-out">Sale</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="course new">
@@ -366,7 +538,7 @@ footer a{color:#d9e7b3}
           <ul class="req"><li>Prerrequisitos propuestos: los mismos de Teoría de Señales</li><li>Correquisito propuesto: Ingeniería de Datos</li><li>Base: formato SIA 18066, por ajustar</li></ul>
           <div class="acc">
             <details>
-              <summary><span class="ic">O</span>Objetivo del curso</summary>
+              <summary><span class="ic">O</span>¿Cuál es el objetivo del curso?</summary>
               <div class="dbody">
                 <p><b>General.</b> Diseñar, entrenar, evaluar y desplegar sistemas de inteligencia artificial sobre señales, imágenes, series de tiempo y lenguaje, a partir de los fundamentos de la representación de señales y la teoría de la información, con redes profundas, modelos fundacionales y agentes.</p>
                 <p><b>Específicos.</b></p>
@@ -379,7 +551,7 @@ footer a{color:#d9e7b3}
               </div>
             </details>
             <details>
-              <summary><span class="ic">C</span>Competencias</summary>
+              <summary><span class="ic">C</span>¿Qué competencias desarrolla?</summary>
               <div class="dbody">
                 <div class="comp-g">Específicas</div>
                 <ul>
@@ -397,7 +569,7 @@ footer a{color:#d9e7b3}
               </div>
             </details>
             <details>
-              <summary><span class="ic">R</span>Resultados de aprendizaje</summary>
+              <summary><span class="ic">R</span>¿Qué resultados de aprendizaje se esperan?</summary>
               <div class="dbody">
                 <ul class="ra">
                   <li><b>RA1</b><span>Caracteriza señales aleatorias en tiempo y frecuencia, y usa la entropía y la información para formular funciones de pérdida y representaciones.</span></li>
@@ -409,7 +581,7 @@ footer a{color:#d9e7b3}
               </div>
             </details>
             <details>
-              <summary><span class="ic">M</span>Módulos principales</summary>
+              <summary><span class="ic">M</span>¿Cuáles son sus módulos principales?</summary>
               <div class="dbody">
                 <ol class="mods">
                   <li><div><b>Señales, información y representación</b> <span class="origin o-ts">núcleo de Teoría de Señales</span><small>Señales aleatorias y procesos estocásticos; representación temporal y espectral, muestreo y filtrado; entropía, información mutua y entropía cruzada como pérdida.</small></div></li>
@@ -431,11 +603,11 @@ footer a{color:#d9e7b3}
   <div class="band alt">
     <div class="wrap">
       <span class="eyebrow">Justificación</span>
-      <h2>Por qué y qué se busca</h2>
+      <h2>¿Por qué actualizar y qué se busca?</h2>
       <span class="rule" aria-hidden="true"></span>
       <div class="grid g2">
         <div class="card">
-          <h3>Por qué</h3>
+          <h3>¿Por qué?</h3>
           <ul class="list-check">
             <li>La inteligencia artificial cambió la práctica de la ingeniería electrónica: hoy se procesan datos de sensores, imágenes, video y lenguaje con modelos profundos y fundacionales, desplegados en la nube y en dispositivos embebidos.</li>
             <li>Un modelo no es mejor que el proceso que lo alimenta. El plan vigente no forma de manera obligatoria en la capa de datos: bases de datos, canalizaciones, calidad y linaje.</li>
@@ -445,7 +617,7 @@ footer a{color:#d9e7b3}
           </ul>
         </div>
         <div class="card">
-          <h3>Qué se busca</h3>
+          <h3>¿Qué se busca?</h3>
           <ul class="list-check">
             <li>Un egresado que diseñe, construya, evalúe y despliegue soluciones de IA de ciclo completo.</li>
             <li>Fundamentos explícitos de inferencia, aprendizaje y señales, aplicados a evaluar modelos con rigor.</li>
@@ -463,29 +635,33 @@ footer a{color:#d9e7b3}
   <div class="band">
     <div class="wrap">
       <span class="eyebrow">Continuidad</span>
-      <h2>Qué se mantiene</h2>
+      <h2>¿Qué se mantiene, qué se traslada y qué sale?</h2>
       <span class="rule" aria-hidden="true"></span>
-      <p class="sub">El reemplazo no implica pérdida de fundamentos: el núcleo de cada asignatura saliente se conserva como módulos explícitos de la nueva.</p>
+      <p class="sub">El reemplazo no implica pérdida de fundamentos: el núcleo de cada asignatura saliente se conserva como módulos explícitos de la nueva. Lo que sale es contenido de nivel de posgrado o propio de la línea de comunicaciones.</p>
       <div class="grid g2" style="margin-top:18px">
         <div class="card keep">
-          <h3>De Teoría de Aprendizaje de Máquina → Ingeniería de Datos</h3>
+          <h3>¿Qué pasa de Teoría de Aprendizaje de Máquina a Ingeniería de Datos?</h3>
           <ul class="list-check">
             <li>Estimación puntual, máxima verosimilitud, máximo a posteriori e inferencia bayesiana (módulo 3).</li>
             <li>Regresión lineal y no lineal, métodos kernel y ensambles (módulo 5).</li>
             <li>Agrupamiento, clasificación y reconocimiento de patrones (módulo 5).</li>
             <li>Validación y selección de modelos; reducción de dimensionalidad (módulos 4 y 5).</li>
-            <li>Las redes profundas y el lenguaje de TAM pasan a Fundamentos de IA (módulos 2 y 4).</li>
           </ul>
+          <p class="unit"><span class="st st-move" style="margin-left:0">↗ Se traslada a Fundamentos de IA</span></p>
+          <p style="font-size:.93rem">Redes neuronales y autoencoders, redes densas, convolucionales y recurrentes, representaciones de texto y embeddings (módulos 2 a 5).</p>
+          <p class="unit"><span class="st st-out" style="margin-left:0">Sale</span></p>
+          <p style="font-size:.93rem">Inferencia aproximada y variacional, procesos gaussianos y agrupamiento bayesiano (nivel de posgrado), y aprendizaje por refuerzo (elegible 08 de la especialización).</p>
         </div>
         <div class="card keep">
-          <h3>De Teoría de Señales → Fundamentos de IA</h3>
+          <h3>¿Qué pasa de Teoría de Señales a Fundamentos de IA?</h3>
           <ul class="list-check">
             <li>Modelos de señales y sistemas; señales aleatorias y procesos estocásticos (módulo 1).</li>
             <li>Representación espectral, muestreo y filtrado, aplicados a imágenes y series de tiempo (módulos 1, 3 y 4).</li>
             <li>Teoría de la información: entropía, información mutua y entropía cruzada como función de pérdida (módulo 1).</li>
             <li>Detección y decisión bajo ruido, ahora como clasificación y evaluación de modelos (módulos 1 y 7).</li>
-            <li>La modulación no se traslada: debe confirmarse que la cubren Sistemas de Comunicaciones Electrónicas y Digitales.</li>
           </ul>
+          <p class="unit"><span class="st st-out" style="margin-left:0">Sale</span></p>
+          <p style="font-size:.93rem">Modulación de señales y transmisión y codificación de canal. Corresponden a la línea de comunicaciones; debe confirmarse que las cubren Sistemas de Comunicaciones Electrónicas y Digitales.</p>
         </div>
       </div>
     </div>
@@ -494,20 +670,20 @@ footer a{color:#d9e7b3}
   <div class="band alt">
     <div class="wrap">
       <span class="eyebrow">Metodología</span>
-      <h2>Design thinking sobre un proyecto Full AI Stack</h2>
+      <h2>¿Cómo se aprende? Design thinking sobre un proyecto Full AI Stack</h2>
       <span class="rule" aria-hidden="true"></span>
       <p class="sub">En ambas asignaturas cada equipo resuelve un problema real a lo largo del semestre siguiendo el ciclo de design thinking, en iteraciones de dos semanas con planeación, demostración y retrospectiva. El proyecto toma como plantilla el laboratorio <a href="https://github.com/amalvarezme/fullstack-ai-agents-lab" target="_blank" rel="noopener">Full-Stack AI Agents Lab</a>: arquitectura hexagonal, servicio de inferencia, backend con agentes y MCP, interfaz, y observabilidad con CI/CD.</p>
 
       <div class="dt">
-        <div class="phase"><div class="ph">1 · Empatizar</div><h4>Entender al usuario</h4><p>Entrevistas y observación con un usuario o aliado real: laboratorio, empresa o comunidad.</p><div class="out">Entregable: mapa de actores y necesidades.</div></div>
-        <div class="phase"><div class="ph">2 · Definir</div><h4>Formular el problema</h4><p>Pregunta medible, datos disponibles, métrica de éxito y línea base.</p><div class="out">Entregable: especificación y criterios de aceptación.</div></div>
-        <div class="phase"><div class="ph">3 · Idear</div><h4>Explorar alternativas</h4><p>Opciones de datos, modelo y arquitectura, comparadas por costo, latencia y riesgo.</p><div class="out">Entregable: registro de decisiones de arquitectura.</div></div>
-        <div class="phase"><div class="ph">4 · Prototipar</div><h4>Construir el sistema</h4><p>Canalización de datos, modelo y servicio en el repositorio, con pruebas y apoyo de agentes.</p><div class="out">Entregable: prototipo desplegado.</div></div>
-        <div class="phase"><div class="ph">5 · Evaluar</div><h4>Medir y argumentar</h4><p>Arneses de evaluación, análisis de errores y demostración ante el usuario.</p><div class="out">Entregable: demo, ficha del modelo e informe.</div></div>
+        <div class="phase"><div class="ph">1 · Empatizar</div><h4>¿Quién es el usuario y qué necesita?</h4><p>Entrevistas y observación con un usuario o aliado real: laboratorio, empresa o comunidad.</p><div class="out">Entregable: mapa de actores y necesidades.</div></div>
+        <div class="phase"><div class="ph">2 · Definir</div><h4>¿Qué problema resolvemos y cómo lo medimos?</h4><p>Pregunta medible, datos disponibles, métrica de éxito y línea base.</p><div class="out">Entregable: especificación y criterios de aceptación.</div></div>
+        <div class="phase"><div class="ph">3 · Idear</div><h4>¿Qué alternativas tenemos?</h4><p>Opciones de datos, modelo y arquitectura, comparadas por costo, latencia y riesgo.</p><div class="out">Entregable: registro de decisiones de arquitectura.</div></div>
+        <div class="phase"><div class="ph">4 · Prototipar</div><h4>¿Cómo lo construimos?</h4><p>Canalización de datos, modelo y servicio en el repositorio, con pruebas y apoyo de agentes.</p><div class="out">Entregable: prototipo desplegado.</div></div>
+        <div class="phase"><div class="ph">5 · Evaluar</div><h4>¿Funciona y cómo lo demostramos?</h4><p>Arneses de evaluación, análisis de errores y demostración ante el usuario.</p><div class="out">Entregable: demo, ficha del modelo e informe.</div></div>
       </div>
       <p class="loop">↻ El ciclo se repite en cada iteración: lo aprendido al evaluar redefine el problema.</p>
 
-      <h3 style="margin-top:30px">Las capas del Full AI Stack y quién las cubre</h3>
+      <h3 style="margin-top:30px">¿Qué capas tiene el Full AI Stack y quién las cubre?</h3>
       <div class="stack">
         <div class="layer"><b>Datos</b>Ingesta, almacenamiento, calidad, bases vectoriales.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-esp">Esp. 01</span></div></div>
         <div class="layer"><b>Modelos</b>Aprendizaje estadístico, redes profundas y modelos fundacionales.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-fia">Fund. IA</span><span class="tag t-esp">Esp. 02 · 03</span></div></div>
@@ -518,7 +694,7 @@ footer a{color:#d9e7b3}
       </div>
       <p class="note">DSA: optativa «Desarrollo de Software con Agentes de Inteligencia Artificial» (SIA 18064), en la agrupación «Optativas – Ingeniería de Computación».</p>
 
-      <h3 style="margin-top:30px">Competencias que se fortalecen</h3>
+      <h3 style="margin-top:30px">¿Qué competencias se fortalecen?</h3>
       <div class="grid g3" style="margin-top:16px">
         <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><h4>Portafolio</h4><p>Repositorio público, página del proyecto, demo y ficha del modelo por estudiante: evidencia verificable para empleadores y posgrados.</p></div></div>
         <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><h4>Herramientas</h4><p>Python, SQL, Git y GitHub, contenedores, integración continua, bases vectoriales y plataformas de modelos, en un flujo profesional.</p></div></div>
@@ -534,7 +710,7 @@ footer a{color:#d9e7b3}
   <div class="band">
     <div class="wrap">
       <span class="eyebrow">Normativa</span>
-      <h2>Conexión con la proforma de Acuerdo de la Dirección de Área Curricular</h2>
+      <h2>¿Cómo se refleja en la proforma de Acuerdo de la Dirección de Área Curricular?</h2>
       <span class="rule" aria-hidden="true"></span>
       <p class="sub">La proforma «Acuerdo XXX de 2026», que modifica el plan de estudios de Ingeniería Electrónica y deroga el Acuerdo 13 de 2026, debe incorporar los siguientes ajustes para reflejar esta propuesta.</p>
       <div class="scroll">
@@ -568,7 +744,7 @@ footer a{color:#d9e7b3}
   <div class="band">
     <div class="wrap">
       <span class="eyebrow">Articulación</span>
-      <h2>Del pregrado a la Especialización en Aprendizaje Automático mediante IA</h2>
+      <h2>¿Cómo se conecta el pregrado con la Especialización en Aprendizaje Automático mediante IA?</h2>
       <span class="rule" aria-hidden="true"></span>
       <p class="sub">La especialización tiene 28 créditos en dos semestres: cuatro asignaturas obligatorias de 4 créditos, encadenadas desde los datos hasta el despliegue, y 12 créditos elegibles. El primer semestre lleva tres obligatorias y una elegible; el segundo, una obligatoria y tres elegibles. Seleccione una asignatura para ver sus conexiones.</p>
 
@@ -602,7 +778,7 @@ footer a{color:#d9e7b3}
   <div class="band alt">
     <div class="wrap">
       <span class="eyebrow">Profundización</span>
-      <h2>Lo que el pregrado introduce, la especialización lo profundiza</h2>
+      <h2>¿Qué introduce el pregrado y qué profundiza la especialización?</h2>
       <span class="rule" aria-hidden="true"></span>
       <div class="scroll">
         <table class="tbl">
@@ -740,7 +916,7 @@ footer a{color:#d9e7b3}
       (links.length?'<b style="color:var(--text)">Conexiones</b><ul>'+links.map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ul>':'<p class="note">Sin antecedente directo en el pregrado: amplía el perfil del egresado.</p>');
   }
   function renderDefault(){
-    detail.innerHTML='<div class="k">Cómo leer el mapa</div><h3 style="margin-top:4px">Pregrado → Especialización</h3><p>Las líneas salen de las asignaturas del pregrado hacia las de la especialización que las profundizan. Las obligatorias de la especialización forman una cadena: datos → aprendizaje de máquina → aprendizaje profundo → despliegue. El marco punteado es la opción de grado «Cursos en Posgrado». Seleccione cualquier asignatura para resaltar sus conexiones; selecciónela de nuevo para volver a la vista completa.</p>';
+    detail.innerHTML='<div class="k">Pregrado → Especialización</div><h3 style="margin-top:4px">¿Cómo leer el mapa?</h3><p>Las líneas salen de las asignaturas del pregrado hacia las de la especialización que las profundizan. Las obligatorias de la especialización forman una cadena: datos → aprendizaje de máquina → aprendizaje profundo → despliegue. El marco punteado es la opción de grado «Cursos en Posgrado». Seleccione cualquier asignatura para resaltar sus conexiones; selecciónela de nuevo para volver a la vista completa.</p>';
   }
   renderDefault();
 })();
