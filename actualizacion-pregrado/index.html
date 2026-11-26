@@ -4,174 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actualización Curricular IA</title>
-<meta name="description" content="Propuesta de actualización del plan de estudios de Ingeniería Electrónica (UNAL Manizales): Ingeniería de Datos y Fundamentos de Inteligencia Artificial reemplazan a Teoría de Señales y Teoría de Aprendizaje de Máquina, y su articulación con la Especialización en Aprendizaje Automático mediante IA.">
-<meta name="author" content="Universidad Nacional de Colombia — Sede Manizales">
+<meta name="description" content="Propuesta de actualización del plan de estudios de Ingeniería Electrónica (UNAL Manizales): Ingeniería de Datos reemplaza a Teoría de Aprendizaje de Máquina y Fundamentos de Inteligencia Artificial reemplaza a Teoría de Señales, con su articulación con la Especialización en Aprendizaje Automático mediante IA.">
+<meta name="author" content="Laboratorio de Inteligencia Artificial LIA-UNAL — Universidad Nacional de Colombia, Sede Manizales">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/ancizar_sans-regular.woff2" crossorigin>
 <style>
-/* Identidad visual UNAL: tipografía Ancizar + paleta institucional (ver ../index.html) */
+/* Estilo alineado con lia.manizales.unal.edu.co: paleta UNAL (#466b3f, #617627, #3f5e1c, #94b43b),
+   títulos sans en verde, etiqueta superior + línea corta verde, bandas verde claro y tarjetas blancas. */
 @font-face{font-family:"Ancizar Sans";src:url("../fonts/ancizar_sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Ancizar Sans";src:url("../fonts/ancizar_sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Ancizar Sans";src:url("../fonts/ancizar_sans-black.woff2") format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:"Ancizar Serif";src:url("../fonts/ancizar_serif-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 
 :root{
-  --verde:#94b43b; --verde-osc:#466b3f; --rojo:#a61c31; --rojo-osc:#76232f; --gris:#565a5c;
-  --bg:#f6f7f2; --surface:#ffffff; --surface-2:#eef0e7;
-  --line:rgba(86,90,92,.22); --line-strong:rgba(86,90,92,.40);
-  --text:#1c1f1b; --body:#3d4240; --muted:#5f6462;
+  --verde:#94b43b; --verde-lia:#466b3f; --oliva:#617627; --verde-prof:#3f5e1c; --rojo:#a61c31; --gris:#565a5c;
+  --bg:#ffffff; --band:#eef3ea; --band-2:#f6f7f2; --surface:#ffffff; --surface-2:#f3f6ef;
+  --line:#d8e2d5; --line-strong:#c9d3c2;
+  --text:#1e293b; --body:#334155; --muted:#5b6670;
+  --head:#466b3f; --eyebrow:#617627;
   --accent:#466b3f; --accent-soft:rgba(148,180,59,.18);
-  --warn:#a61c31; --warn-soft:rgba(166,28,49,.09);
+  --warn:#a61c31; --warn-soft:rgba(166,28,49,.08);
   --info-soft:rgba(86,90,92,.10);
   --edge-strong:#466b3f; --edge-mid:#7d9a3a; --edge-weak:#8f9391;
-  --shadow:0 14px 38px rgba(28,31,27,.08);
+  --shadow:0 2px 8px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 28px rgba(30,41,59,.08);
+  --topbar:#4a4d4e;
   --sans:"Ancizar Sans",Tahoma,Geneva,system-ui,sans-serif;
-  --serif:"Ancizar Serif",Georgia,serif;
+  --head-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --max:1180px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121512; --surface:#1b1f1b; --surface-2:#232823;
-    --line:rgba(200,205,200,.16); --line-strong:rgba(200,205,200,.32);
+    --bg:#121512; --band:#172017; --band-2:#141914; --surface:#1b211b; --surface-2:#222a22;
+    --line:rgba(200,215,195,.16); --line-strong:rgba(200,215,195,.30);
     --text:#eef1ea; --body:#cdd2cb; --muted:#a3a9a1;
+    --head:#b5d16a; --eyebrow:#a9c95a;
     --accent:#a9c95a; --accent-soft:rgba(148,180,59,.16);
-    --warn:#e0677a; --warn-soft:rgba(224,103,122,.12);
-    --info-soft:rgba(200,205,200,.08);
+    --warn:#e0677a; --warn-soft:rgba(224,103,122,.12); --info-soft:rgba(200,205,200,.08);
     --edge-strong:#a9c95a; --edge-mid:#7f9c45; --edge-weak:#7b807a;
-    --shadow:0 14px 38px rgba(0,0,0,.35);
+    --shadow:0 2px 8px rgba(0,0,0,.3); --shadow-lg:0 10px 28px rgba(0,0,0,.4);
+    --topbar:#2a2d2e;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121512; --surface:#1b1f1b; --surface-2:#232823;
-  --line:rgba(200,205,200,.16); --line-strong:rgba(200,205,200,.32);
+  --bg:#121512; --band:#172017; --band-2:#141914; --surface:#1b211b; --surface-2:#222a22;
+  --line:rgba(200,215,195,.16); --line-strong:rgba(200,215,195,.30);
   --text:#eef1ea; --body:#cdd2cb; --muted:#a3a9a1;
+  --head:#b5d16a; --eyebrow:#a9c95a;
   --accent:#a9c95a; --accent-soft:rgba(148,180,59,.16);
-  --warn:#e0677a; --warn-soft:rgba(224,103,122,.12);
-  --info-soft:rgba(200,205,200,.08);
+  --warn:#e0677a; --warn-soft:rgba(224,103,122,.12); --info-soft:rgba(200,205,200,.08);
   --edge-strong:#a9c95a; --edge-mid:#7f9c45; --edge-weak:#7b807a;
-  --shadow:0 14px 38px rgba(0,0,0,.35);
+  --shadow:0 2px 8px rgba(0,0,0,.3); --shadow-lg:0 10px 28px rgba(0,0,0,.4);
+  --topbar:#2a2d2e;
   color-scheme:dark;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{color:var(--text);line-height:1.2;margin:0}
-h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.01em}
-h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:.6rem}
-h3{font-size:1.12rem}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head-font);color:var(--head);line-height:1.3;margin:0;font-weight:600}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700}
+h2{font-size:clamp(1.4rem,2.6vw,1.875rem)}
+h3{font-size:1.2rem}
+h4{font-size:1.02rem}
 p{margin:.5rem 0}
 a{color:var(--accent)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
-.bar{height:6px;background:linear-gradient(90deg,var(--verde) 0 60%,var(--rojo) 60% 100%)}
 
-header.hero{padding:44px 0 26px;border-bottom:1px solid var(--line)}
-.kicker{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.hero p.lead{font-size:1.12rem;max-width:860px;color:var(--body);margin-top:14px}
+/* Barra institucional */
+.topbar{background:var(--topbar);color:#e9ece6;font-size:.82rem}
+.topbar .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:40px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.topbar b{font-family:var(--head-font);letter-spacing:.04em}
+.topbar a{color:#d9e7b3;text-decoration:none;font-weight:700}
+.topbar a:hover{text-decoration:underline}
+
+/* Encabezado tipo LIA */
+header.hero{background:linear-gradient(180deg,#eaf1e1 0%,#f6f8f2 100%);padding:46px 0 34px;border-bottom:1px solid var(--line)}
+:root[data-theme="dark"] header.hero{background:linear-gradient(180deg,#1a2419 0%,#141914 100%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:linear-gradient(180deg,#1a2419 0%,#141914 100%)}}
+.eyebrow{display:block;font-family:var(--head-font);font-size:.86rem;font-weight:700;letter-spacing:.06em;color:var(--eyebrow);margin-bottom:10px}
+.rule{display:block;width:56px;height:3px;background:var(--verde);border-radius:2px;margin:16px 0 18px}
+.hero p.lead{font-size:1.1rem;max-width:880px;color:var(--body)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--muted);background:var(--surface)}
-.chip.ok{border-color:transparent;background:var(--accent-soft);color:var(--accent);font-weight:700}
-.chip.warn{border-color:transparent;background:var(--warn-soft);color:var(--warn);font-weight:700}
+.pill{display:inline-flex;align-items:center;font-size:.86rem;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--head);background:var(--surface);font-weight:700}
+.pill.soft{font-weight:400;color:var(--muted)}
 
-nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto}
-.tab{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:14px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--verde)}
-.tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);font-size:.78rem;margin-right:6px}
-.tab[aria-selected="true"] .n{background:var(--verde);color:#fff}
-nav.tabs .wrap{scrollbar-width:none}
+/* Pestañas */
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
 nav.tabs .wrap::-webkit-scrollbar{display:none}
-@media (max-width:560px){.tab{padding:12px 8px 10px;font-size:.86rem}.tab .n{display:none}.theme-btn{padding:5px 8px}}
-.theme-btn{margin-left:auto;appearance:none;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);border-radius:8px;padding:6px 10px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.tab{appearance:none;border:0;background:none;font:inherit;font-family:var(--head-font);font-weight:600;color:var(--muted);padding:14px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--head);border-bottom-color:var(--verde)}
+.tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);font-size:.78rem;margin-right:6px}
+.tab[aria-selected="true"] .n{background:var(--verde-lia);color:#fff}
+.theme-btn{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
+@media (max-width:560px){.tab{padding:12px 8px 10px;font-size:.88rem}.tab .n{display:none}.theme-btn{padding:5px 9px}}
 
-section.panel{padding:30px 0 60px}
+/* Bandas */
 section.panel[hidden]{display:none}
-.block{margin-top:46px}
-.block:first-child{margin-top:8px}
-.sub{color:var(--muted);max-width:820px}
+.band{padding:52px 0}
+.band.alt{background:var(--band)}
+.band.soft{background:var(--band-2)}
+.sub{color:var(--muted);max-width:860px}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
-.grid{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 
-/* Swap */
-.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:12px}
-.swap + .swap{margin-top:16px}
-.course{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--surface)}
-.course.old{background:var(--surface-2);border-style:dashed}
-.course.new{border:2px solid var(--verde);box-shadow:var(--shadow)}
+/* Reemplazos */
+.swap{display:grid;grid-template-columns:minmax(0,.85fr) auto minmax(0,1.15fr);gap:16px;align-items:start;margin-top:22px}
+.course{border-radius:12px;padding:20px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.course.old{background:var(--surface-2);border-style:dashed;box-shadow:none}
+.course.new{border:2px solid var(--verde)}
 .course .code{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
 .course h3{margin:4px 0 6px}
-.course.old h3{text-decoration:line-through;text-decoration-color:var(--warn);text-decoration-thickness:2px}
-.course ul{margin:8px 0 0;padding-left:18px;font-size:.93rem}
-.arrow{display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:1.6rem}
-@media (max-width:760px){.swap{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:28px}}
+.course.old h3{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn);text-decoration-thickness:2px}
+.course ul.req{margin:8px 0 0;padding-left:18px;font-size:.92rem}
+.arrow{display:grid;place-items:center;color:var(--verde-lia);font-weight:900;font-size:1.6rem;padding-top:40px}
+@media (max-width:820px){.swap{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding-top:0;height:26px}}
 
-.keep{border-left:4px solid var(--verde);padding-left:14px}
-.list-check{list-style:none;padding:0;margin:8px 0 0}
-.list-check li{position:relative;padding-left:24px;margin:6px 0}
-.list-check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+/* Desplegables */
+.acc{margin-top:14px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 2px;font-family:var(--head-font);font-weight:600;color:var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--head);font-weight:700}
+details[open] > summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--verde);outline-offset:2px;border-radius:6px}
+summary .ic{width:26px;height:26px;border-radius:7px;background:var(--verde-lia);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:900;flex:none}
+.dbody{padding:0 2px 16px;font-size:.95rem}
+.dbody ul{margin:6px 0 0;padding-left:18px}
+.dbody li{margin:5px 0}
+.ra{list-style:none;padding:0 !important}
+.ra li{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start}
+.ra b{display:inline-block;font-size:.78rem;background:var(--accent-soft);color:var(--head);border-radius:6px;padding:2px 6px;text-align:center}
+.comp-g{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--eyebrow);margin-top:10px}
+.acc-tools{display:flex;justify-content:flex-end;margin-top:10px}
+.btn-link{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--head);border-radius:999px;padding:6px 14px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
 
-/* Modules */
-.mods{counter-reset:m;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
-.mods li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
-.mods li::before{content:counter(m);display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--verde);color:#fff;font-weight:900}
+.mods{counter-reset:m;list-style:none;padding:0 !important;margin:6px 0 0;display:grid;gap:8px}
+.mods li{counter-increment:m;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:9px 10px;border-radius:9px;background:var(--surface-2);margin:0 !important}
+.mods li::before{content:counter(m);display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--verde);color:#1c1f1b;font-weight:900}
 .mods b{color:var(--text)}
 .mods small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
-.origin{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.origin{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .o-ts{background:var(--info-soft);color:var(--muted)}
-.o-tam{background:var(--accent-soft);color:var(--accent)}
+.o-tam{background:var(--accent-soft);color:var(--head)}
 .o-new{background:var(--warn-soft);color:var(--warn)}
 
+.list-check{list-style:none;padding:0;margin:8px 0 0}
+.list-check li{position:relative;padding-left:24px;margin:7px 0}
+.list-check li::before{content:"✓";position:absolute;left:0;color:var(--oliva);font-weight:900}
+.keep{border-left:4px solid var(--verde)}
+
 /* Design thinking */
-.dt{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.dt{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
 @media (max-width:900px){.dt{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.dt{grid-template-columns:1fr}}
-.phase{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
-.phase .ph{font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.phase h4{margin:4px 0 6px;font-size:1.02rem}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.phase .ph{font-family:var(--head-font);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--eyebrow)}
+.phase h4{margin:4px 0 6px}
 .phase p{font-size:.9rem;margin:0}
 .phase .out{margin-top:8px;font-size:.82rem;color:var(--muted)}
-.loop{margin-top:10px;font-size:.9rem;color:var(--muted);text-align:center}
+.loop{margin-top:12px;font-size:.9rem;color:var(--muted);text-align:center}
 
-/* Stack */
-.stack{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+/* Full AI Stack */
+.stack{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
 @media (max-width:900px){.stack{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:520px){.stack{grid-template-columns:1fr 1fr}}
-.layer{border-radius:10px;padding:12px;background:var(--surface);border:1px solid var(--line);font-size:.88rem}
-.layer b{display:block;color:var(--text);font-size:.95rem;margin-bottom:4px}
+.layer{border-radius:12px;padding:14px;background:var(--surface);border:1px solid var(--line);font-size:.88rem;box-shadow:var(--shadow)}
+.layer b{display:block;font-family:var(--head-font);color:var(--head);font-size:.98rem;margin-bottom:4px}
 .layer .who{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.tag{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:6px}
+.tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
 .t-id{background:#466b3f;color:#fff}
 .t-fia{background:#94b43b;color:#1c1f1b}
 .t-dsa{background:#565a5c;color:#fff}
 .t-esp{background:var(--warn-soft);color:var(--warn)}
 
-.comp{display:flex;gap:12px;align-items:flex-start}
-.comp .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.comp{display:flex;gap:14px;align-items:flex-start}
+.comp .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--head)}
 .comp .ic svg{width:22px;height:22px}
-.comp h4{font-size:1rem}
 .comp p{font-size:.92rem;margin:.3rem 0 0}
 
-/* Tables */
+/* Tablas */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin-top:18px}
 .tbl{width:100%;border-collapse:collapse;font-size:.92rem}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-.tbl th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
-.tbl td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--head-font);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--eyebrow);background:var(--surface-2)}
+.tbl td:first-child{font-weight:700;color:var(--text)}
 .del{color:var(--warn);text-decoration:line-through}
-.add{color:var(--accent);font-weight:700}
-.note{font-size:.88rem;color:var(--muted);margin-top:10px}
-.callout{border-radius:12px;padding:14px 16px;background:var(--warn-soft);border:1px solid transparent;color:var(--body);font-size:.93rem}
+.add{color:var(--head);font-weight:700}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px}
+.callout{border-radius:12px;padding:16px 18px;background:var(--warn-soft);color:var(--body);font-size:.93rem}
 .callout b{color:var(--warn)}
 
-/* Diagram */
-.diagram-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:8px;margin-top:14px}
+/* Diagrama */
+.diagram-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px;margin-top:18px;box-shadow:var(--shadow)}
 svg.diagram{display:block;width:100%;min-width:760px;height:auto;font-family:var(--sans)}
-.node rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2;transition:opacity .2s}
+.node rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
 .node text{fill:var(--text);font-size:14px}
 .node .sm{fill:var(--muted);font-size:11.5px}
 .node.preg rect{stroke:var(--verde);stroke-width:2}
@@ -183,36 +214,43 @@ svg.diagram{display:block;width:100%;min-width:760px;height:auto;font-family:var
 .edge.mid{stroke:var(--edge-mid);stroke-width:2}
 .edge.weak{stroke:var(--edge-weak);stroke-width:1.6;stroke-dasharray:6 5}
 .chain{stroke:var(--gris);stroke-width:2;fill:none}
-.colhead{fill:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
+.colhead{fill:var(--eyebrow);font-size:12px;font-weight:700;letter-spacing:.08em}
 .frame{fill:none;stroke:var(--rojo);stroke-width:1.4;stroke-dasharray:4 5;opacity:.65}
 .frame-label{fill:var(--rojo);font-size:12px;font-weight:700}
 svg.dim .node:not(.on),svg.dim .edge:not(.on){opacity:.16}
 svg.dim .edge.on{stroke-width:4}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:.86rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:.86rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:28px;height:0;border-top:3px solid var(--edge-strong)}
 .legend i.m{border-top:2px solid var(--edge-mid)}
 .legend i.w{border-top:2px dashed var(--edge-weak)}
-#detail{margin-top:16px;min-height:120px}
-#detail .k{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+#detail{margin-top:18px;min-height:120px}
+#detail .k{font-family:var(--head-font);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
 #detail ul{margin:8px 0 0;padding-left:18px}
 
-footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;color:var(--muted)}
+footer{background:var(--topbar);color:#d6dad3;padding:26px 0 36px;font-size:.85rem}
+footer a{color:#d9e7b3}
 </style>
 </head>
 <body>
-<div class="bar" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><b>UNIVERSIDAD NACIONAL DE COLOMBIA</b> · Sede Manizales · Facultad de Ingeniería y Arquitectura</span>
+    <a href="https://lia.manizales.unal.edu.co/" target="_blank" rel="noopener">Laboratorio de Inteligencia Artificial LIA-UNAL</a>
+  </div>
+</div>
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Propuesta al Comité Asesor · Ingeniería Electrónica · Noviembre de 2026</div>
+    <span class="eyebrow">Propuesta al Comité Asesor · Ingeniería Electrónica · Noviembre de 2026</span>
     <h1>Actualización curricular: datos e inteligencia artificial en el núcleo del plan</h1>
-    <p class="lead">Ingeniería de Datos y Fundamentos de Inteligencia Artificial reemplazan a Teoría de Señales y a Teoría de Aprendizaje de Máquina como obligatorias del componente disciplinar. El cambio conserva los fundamentos de inferencia y de aprendizaje, no altera los créditos del plan y articula el pregrado con la Especialización en Aprendizaje Automático mediante IA.</p>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="lead">Ingeniería de Datos reemplaza a Teoría de Aprendizaje de Máquina y Fundamentos de Inteligencia Artificial reemplaza a Teoría de Señales, ambas como obligatorias del componente disciplinar. El cambio conserva los fundamentos de inferencia, aprendizaje y señales, no altera los créditos del plan y articula el pregrado con la Especialización en Aprendizaje Automático mediante IA.</p>
     <div class="meta">
-      <span class="chip ok">161 créditos del plan sin cambios</span>
-      <span class="chip ok">Agrupación Ingeniería Electrónica: 34 créditos sin cambios</span>
-      <span class="chip">Departamento de Ingeniería Eléctrica, Electrónica y Computación</span>
-      <span class="chip">Laboratorio de Inteligencia Artificial LIA-UNAL</span>
+      <span class="pill">161 créditos del plan sin cambios</span>
+      <span class="pill">Agrupación Ingeniería Electrónica: 34 créditos</span>
+      <span class="pill soft">Departamento de Ingeniería Eléctrica, Electrónica y Computación</span>
     </div>
   </div>
 </header>
@@ -228,254 +266,373 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;col
 <main>
 <!-- ======================================================= PANEL 1 -->
 <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
-<div class="wrap">
 
-  <div class="block">
-    <h2>El cambio propuesto</h2>
-    <p class="sub">Dos asignaturas obligatorias de 3 créditos se sustituyen por dos asignaturas obligatorias de 3 créditos, en la misma agrupación y con la misma carga horaria (HAP 6, HAI 3, 16 semanas).</p>
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">El cambio</span>
+      <h2>Dos obligatorias se actualizan, sin cambiar créditos</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">Cada asignatura de 3 créditos se sustituye por otra de 3 créditos en la misma agrupación y con la misma carga horaria (HAP 6, HAI 3, 16 semanas). Despliegue cada asignatura nueva para ver su objetivo, competencias, resultados de aprendizaje y módulos.</p>
+      <div class="acc-tools"><button class="btn-link" id="toggleAll" type="button">Expandir todo</button></div>
 
-    <div class="swap">
-      <div class="course old">
-        <div class="code">4100905 · 3 créditos · Obligatoria</div>
-        <h3>Teoría de Señales</h3>
-        <p>Modelos de señales y sistemas, modulación, radioestadística y teoría de la información.</p>
-        <ul><li>Prerrequisitos: Señales y Sistemas (4100889), Probabilidad y Estadística (1000013-Z)</li></ul>
+      <!-- TAM -> Ingeniería de Datos -->
+      <div class="swap">
+        <div class="course old">
+          <div class="code">4201150 · 3 créditos · Obligatoria</div>
+          <h3>Teoría de Aprendizaje de Máquina</h3>
+          <p>Aprendizaje estadístico, estimación e inferencia bayesiana, regresión, agrupamiento y clasificación, y una introducción a redes profundas, refuerzo y lenguaje.</p>
+          <ul class="req"><li>Prerrequisitos: Estructuras de Datos (4100548), Probabilidad y Estadística (1000013-Z)</li></ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="course new">
+          <div class="code">Código por asignar · 3 créditos · Obligatoria</div>
+          <h3>Ingeniería de Datos</h3>
+          <p>La capa de datos y de aprendizaje estadístico sobre la que se sostiene cualquier sistema de IA: modelar, almacenar, transformar, validar, analizar y aprender de los datos.</p>
+          <ul class="req"><li>Prerrequisitos propuestos: los mismos de Teoría de Aprendizaje de Máquina</li><li>Base: formato SIA 18065, por ajustar</li></ul>
+          <div class="acc">
+            <details>
+              <summary><span class="ic">O</span>Objetivo del curso</summary>
+              <div class="dbody">
+                <p><b>General.</b> Diseñar y operar la capa de datos de un sistema de inteligencia artificial: modelar, almacenar, transformar, validar y analizar datos estructurados y no estructurados, y construir sobre ellos modelos de aprendizaje estadístico evaluados con rigor y entregados como un producto de datos reproducible.</p>
+                <p><b>Específicos.</b></p>
+                <ul>
+                  <li>Modelar y consultar datos en almacenes relacionales, no relacionales y vectoriales.</li>
+                  <li>Construir canalizaciones de datos con control automático de calidad y linaje.</li>
+                  <li>Aplicar estimación, inferencia y aprendizaje estadístico para extraer información y apoyar decisiones.</li>
+                  <li>Comunicar hallazgos mediante servicios de datos y tableros trazables.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">C</span>Competencias</summary>
+              <div class="dbody">
+                <div class="comp-g">Específicas</div>
+                <ul>
+                  <li>Modela, almacena y consulta datos según el patrón de acceso del problema.</li>
+                  <li>Diseña canalizaciones reproducibles, idempotentes y verificadas.</li>
+                  <li>Infiere y modela a partir de datos cuantificando la incertidumbre.</li>
+                  <li>Selecciona, entrena y valida modelos de aprendizaje estadístico frente a una línea base.</li>
+                </ul>
+                <div class="comp-g">Transversales</div>
+                <ul>
+                  <li>Trabajo en equipo con roles, tiques, ramas por funcionalidad y revisión por pares.</li>
+                  <li>Uso verificado de herramientas y agentes de IA, guiado por especificación y pruebas.</li>
+                  <li>Argumentación de decisiones con datos y presentación de resultados ante un usuario.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">R</span>Resultados de aprendizaje</summary>
+              <div class="dbody">
+                <ul class="ra">
+                  <li><b>RA1</b><span>Diseña un modelo de datos y lo implementa en SQL y en un almacén no relacional o vectorial adecuado al caso.</span></li>
+                  <li><b>RA2</b><span>Construye una canalización ETL o ELT con validaciones de calidad ejecutadas automáticamente en integración continua.</span></li>
+                  <li><b>RA3</b><span>Estima parámetros, intervalos y contrastes de hipótesis, y comunica la incertidumbre de sus conclusiones.</span></li>
+                  <li><b>RA4</b><span>Entrena y valida modelos de regresión, clasificación y agrupamiento sin fuga de información y frente a una línea base.</span></li>
+                  <li><b>RA5</b><span>Entrega y defiende un producto de datos reproducible, documentado en un repositorio público que integra su portafolio.</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">M</span>Módulos principales</summary>
+              <div class="dbody">
+                <ol class="mods">
+                  <li><div><b>Modelado y almacenamiento de datos</b><small>Modelo relacional, normalización y SQL con funciones de ventana; modelos documental, columnar y de grafos; bases vectoriales y búsqueda por similitud.</small></div></li>
+                  <li><div><b>Canalizaciones de datos y control de calidad</b><small>ETL y ELT, lotes y flujo; orquestación e idempotencia; validación de esquema en integración continua; versionado, linaje y gobierno.</small></div></li>
+                  <li><div><b>Estimación e inferencia</b> <span class="origin o-tam">núcleo de TAM</span><small>Máxima verosimilitud, máximo a posteriori e inferencia bayesiana; intervalos, contraste de hipótesis y experimentos A/B; asociación frente a causalidad.</small></div></li>
+                  <li><div><b>Análisis exploratorio e ingeniería de características</b><small>Datos faltantes y atípicos; escalamiento y codificación; reducción de dimensionalidad; fuga de información y partición correcta.</small></div></li>
+                  <li><div><b>Aprendizaje estadístico sobre datos</b> <span class="origin o-tam">núcleo de TAM</span><small>Regresión lineal y no lineal, métodos kernel, clasificación, agrupamiento y ensambles; validación cruzada, regularización y métricas.</small></div></li>
+                  <li><div><b>Del dato al producto de datos</b><small>El dato como servicio con contratos y versionado; tableros con trazabilidad; reproducibilidad, costo y comunicación del hallazgo.</small></div></li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="course new">
-        <div class="code">Código por asignar · 3 créditos · Obligatoria</div>
-        <h3>Ingeniería de Datos</h3>
-        <p>La capa de datos que sostiene cualquier sistema de IA: modelado, almacenamiento, canalizaciones con control de calidad, inferencia sobre señales y datos, y entrega del dato como servicio.</p>
-        <ul><li>Prerrequisitos propuestos: los mismos de Teoría de Señales</li><li>Base: formato SIA 18065 (hoy creado como optativa)</li></ul>
-      </div>
-    </div>
 
-    <div class="swap">
-      <div class="course old">
-        <div class="code">4201150 · 3 créditos · Obligatoria</div>
-        <h3>Teoría de Aprendizaje de Máquina</h3>
-        <p>Aprendizaje estadístico, inferencia bayesiana, regresión, agrupamiento y clasificación, y una introducción a redes profundas, refuerzo y lenguaje.</p>
-        <ul><li>Prerrequisitos: Estructuras de Datos (4100548), Probabilidad y Estadística (1000013-Z)</li></ul>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="course new">
-        <div class="code">Código por asignar · 3 créditos · Obligatoria</div>
-        <h3>Fundamentos de Inteligencia Artificial</h3>
-        <p>Del aprendizaje estadístico al sistema de IA desplegado: redes profundas para imagen y lenguaje, transformadores, modelos de lenguaje, recuperación aumentada, evaluación y despliegue.</p>
-        <ul><li>Prerrequisitos propuestos: los mismos de Teoría de Aprendizaje de Máquina</li><li>Base: formato SIA 18066 (hoy creado como optativa)</li></ul>
+      <!-- TS -> Fundamentos de IA -->
+      <div class="swap">
+        <div class="course old">
+          <div class="code">4100905 · 3 créditos · Obligatoria</div>
+          <h3>Teoría de Señales</h3>
+          <p>Modelos de señales y sistemas, señales aleatorias, modulación, radioestadística y teoría de la información.</p>
+          <ul class="req"><li>Prerrequisitos: Señales y Sistemas (4100889), Probabilidad y Estadística (1000013-Z)</li></ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="course new">
+          <div class="code">Código por asignar · 3 créditos · Obligatoria</div>
+          <h3>Fundamentos de Inteligencia Artificial</h3>
+          <p>De la señal al sistema de IA desplegado: representación de señales, redes profundas para imagen, series y lenguaje, transformadores, modelos fundacionales, agentes, evaluación y despliegue.</p>
+          <ul class="req"><li>Prerrequisitos propuestos: los mismos de Teoría de Señales</li><li>Correquisito propuesto: Ingeniería de Datos</li><li>Base: formato SIA 18066, por ajustar</li></ul>
+          <div class="acc">
+            <details>
+              <summary><span class="ic">O</span>Objetivo del curso</summary>
+              <div class="dbody">
+                <p><b>General.</b> Diseñar, entrenar, evaluar y desplegar sistemas de inteligencia artificial sobre señales, imágenes, series de tiempo y lenguaje, a partir de los fundamentos de la representación de señales y la teoría de la información, con redes profundas, modelos fundacionales y agentes.</p>
+                <p><b>Específicos.</b></p>
+                <ul>
+                  <li>Representar señales aleatorias, imágenes y texto de forma útil para el aprendizaje.</li>
+                  <li>Entrenar y adaptar redes convolucionales, recurrentes y transformadores.</li>
+                  <li>Integrar modelos de lenguaje, recuperación aumentada y agentes con criterios de verificación.</li>
+                  <li>Evaluar, desplegar y monitorear un servicio de IA considerando costo, latencia y riesgo.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">C</span>Competencias</summary>
+              <div class="dbody">
+                <div class="comp-g">Específicas</div>
+                <ul>
+                  <li>Caracteriza y transforma señales en tiempo y frecuencia como entrada de modelos de IA.</li>
+                  <li>Diseña, entrena y ajusta redes profundas y modelos fundacionales por modalidad.</li>
+                  <li>Construye sistemas con recuperación aumentada y agentes con herramientas.</li>
+                  <li>Evalúa, despliega y monitorea modelos en la nube, en infraestructura local y en el borde.</li>
+                </ul>
+                <div class="comp-g">Transversales</div>
+                <ul>
+                  <li>Resolución de problemas abiertos con metodología de design thinking.</li>
+                  <li>Trabajo en equipo sobre un proyecto Full AI Stack con prácticas profesionales.</li>
+                  <li>Presentación y defensa de resultados con evidencia cuantitativa.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">R</span>Resultados de aprendizaje</summary>
+              <div class="dbody">
+                <ul class="ra">
+                  <li><b>RA1</b><span>Caracteriza señales aleatorias en tiempo y frecuencia, y usa la entropía y la información para formular funciones de pérdida y representaciones.</span></li>
+                  <li><b>RA2</b><span>Entrena y ajusta redes convolucionales, recurrentes y transformadores para tareas de visión, series de tiempo y lenguaje.</span></li>
+                  <li><b>RA3</b><span>Construye un sistema de recuperación aumentada o un agente con herramientas sobre un corpus propio, con anclaje en la fuente.</span></li>
+                  <li><b>RA4</b><span>Evalúa modelos con línea base, análisis de errores por subgrupo y ficha del modelo.</span></li>
+                  <li><b>RA5</b><span>Despliega y monitorea en equipo un servicio de IA como proyecto Full AI Stack, y lo presenta y defiende ante un usuario.</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ic">M</span>Módulos principales</summary>
+              <div class="dbody">
+                <ol class="mods">
+                  <li><div><b>Señales, información y representación</b> <span class="origin o-ts">núcleo de Teoría de Señales</span><small>Señales aleatorias y procesos estocásticos; representación temporal y espectral, muestreo y filtrado; entropía, información mutua y entropía cruzada como pérdida.</small></div></li>
+                  <li><div><b>Redes neuronales profundas</b><small>Del perceptrón a las redes densas; retropropagación, optimización y regularización.</small></div></li>
+                  <li><div><b>Imágenes y visión</b><small>Filtrado espacial y frecuencial; redes convolucionales, transferencia de aprendizaje, detección y segmentación.</small></div></li>
+                  <li><div><b>Series de tiempo y lenguaje</b><small>Señales de sensores y pronóstico; modelos recurrentes; tokenización, incrustaciones y tareas clásicas de lenguaje.</small></div></li>
+                  <li><div><b>Atención, transformadores y modelos de lenguaje</b><small>Autoatención; codificador y decodificador; transformadores de visión; instrucción, ajuste eficiente y cuantización.</small></div></li>
+                  <li><div><b>Recuperación aumentada, agentes y sistemas multimodales</b><small>Indexación sobre un corpus propio, ingeniería del contexto y citación de la fuente; agentes con herramientas y MCP; imagen y texto.</small></div></li>
+                  <li><div><b>Evaluación, despliegue y monitoreo</b> <span class="origin o-new">proyecto Full AI Stack</span><small>Arneses de evaluación y ficha del modelo; servicio local, en nube y en el borde; deriva de datos y criterios de reentrenamiento.</small></div></li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="block grid g2">
-    <div class="card">
-      <h2>Por qué</h2>
-      <ul class="list-check">
-        <li>La inteligencia artificial cambió la práctica de la ingeniería electrónica: hoy se procesan datos de sensores, imágenes, video y lenguaje con modelos profundos y fundacionales, y se despliegan en la nube y en dispositivos embebidos.</li>
-        <li>Un modelo no es mejor que el proceso que lo alimenta. El plan vigente no forma de manera obligatoria en la capa de datos: bases de datos, canalizaciones, calidad y linaje.</li>
-        <li>Teoría de Aprendizaje de Máquina cubre los fundamentos clásicos, pero deja fuera transformadores, modelos de lenguaje, recuperación aumentada, evaluación y despliegue, que el mercado ya exige.</li>
-        <li>El perfil que hoy contratan la industria y los grupos de investigación (ingeniero de IA aplicada, ingeniero de despliegue en cliente) requiere construir, medir y sostener sistemas, no solo entrenar modelos.</li>
-        <li>Se fortalece la línea de computación e IA y se articula con la Especialización en Aprendizaje Automático mediante IA y la opción de grado «Cursos en Posgrado».</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>Qué se busca</h2>
-      <ul class="list-check">
-        <li>Un egresado que diseñe, construya, evalúe y despliegue soluciones de IA de ciclo completo sobre datos estructurados y no estructurados.</li>
-        <li>Fundamentos explícitos de inferencia y aprendizaje, aplicados a la evaluación rigurosa de modelos: línea base, incertidumbre y análisis de errores.</li>
-        <li>Trabajo por proyectos con metodología de design thinking, en equipos con roles y prácticas profesionales de ingeniería de software.</li>
-        <li>Un portafolio público y verificable por estudiante (repositorio, demo y ficha técnica) que sirva como carta de presentación.</li>
-        <li>Uso crítico de herramientas y agentes de IA: dirigir al agente con especificaciones y pruebas, no limitarse a pedirle código.</li>
-        <li>Mayor motivación, capacidad de resolver problemas abiertos y de argumentar decisiones técnicas con evidencia.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="block">
-    <h2>Qué se mantiene</h2>
-    <p class="sub">El reemplazo no implica pérdida de fundamentos: el núcleo de cada asignatura saliente se conserva como un módulo explícito de la nueva.</p>
-    <div class="grid g2" style="margin-top:12px">
-      <div class="card keep">
-        <h3>De Teoría de Señales → Ingeniería de Datos</h3>
-        <ul class="list-check">
-          <li>Señales aleatorias, estimación, sesgo, varianza e incertidumbre (módulo 4).</li>
-          <li>Representación temporal y espectral, estacionariedad y correlación, aplicadas a la extracción de características de series de tiempo y señales de sensores (módulo 5).</li>
-          <li>Contraste de hipótesis, intervalos de confianza y potencia estadística como base de la validación de modelos (módulo 4).</li>
-          <li>Entropía e información como criterio de selección de características y de calidad del dato (módulos 3 y 5).</li>
-        </ul>
-      </div>
-      <div class="card keep">
-        <h3>De Teoría de Aprendizaje de Máquina → Fundamentos de IA</h3>
-        <ul class="list-check">
-          <li>Aprendizaje estadístico: máxima verosimilitud, máximo a posteriori, regresión y clasificación (módulo 1).</li>
-          <li>Agrupamiento, reducción de dimensionalidad y validación cruzada; compromiso entre sesgo y varianza (módulo 1).</li>
-          <li>Redes densas, convolucionales y recurrentes (módulos 2 y 3).</li>
-          <li>Representaciones de texto y embeddings, ahora extendidos a transformadores y modelos de lenguaje (módulos 3 y 4).</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note">Se mantienen también la ubicación en el componente disciplinar, la agrupación «Ingeniería Electrónica», los 3 créditos y la intensidad horaria de cada asignatura.</p>
-  </div>
-
-  <div class="block">
-    <h2>Módulos principales</h2>
-    <div class="grid g2" style="margin-top:12px">
-      <div class="card">
-        <h3>Ingeniería de Datos</h3>
-        <ol class="mods">
-          <li><div><b>Modelado y bases de datos relacionales</b><small>Entidades, claves e integridad; normalización; SQL con uniones, agregaciones y funciones de ventana; índices y transacciones.</small></div></li>
-          <li><div><b>Almacenamiento no relacional, analítico y vectorial</b><small>Modelos documental, clave-valor, columnar y de grafos; bases vectoriales y búsqueda por similitud; lago frente a bodega de datos.</small></div></li>
-          <li><div><b>Canalizaciones de datos y control de calidad</b><small>ETL y ELT, lotes y flujo; orquestación e idempotencia; validación de esquema y reglas de calidad en integración continua; linaje y gobierno.</small></div></li>
-          <li><div><b>Señales aleatorias, análisis exploratorio e inferencia</b> <span class="origin o-ts">núcleo de Teoría de Señales</span><small>Procesos aleatorios, estimación e incertidumbre; datos faltantes y atípicos; intervalos, contraste de hipótesis y experimentos A/B; asociación frente a causalidad.</small></div></li>
-          <li><div><b>Ingeniería de características</b><small>Escalamiento y codificación; características temporales y espectrales para series de tiempo y sensores, texto e imágenes; fuga de información y partición correcta.</small></div></li>
-          <li><div><b>Del dato al producto de datos</b><small>El dato como servicio con contratos y versionado; visualización y tableros con trazabilidad; reproducibilidad y comunicación del hallazgo.</small></div></li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Fundamentos de Inteligencia Artificial</h3>
-        <ol class="mods">
-          <li><div><b>Aprendizaje estadístico</b> <span class="origin o-tam">núcleo de TAM</span><small>Máxima verosimilitud y máximo a posteriori; regresión, clasificación y agrupamiento; validación, regularización y métricas.</small></div></li>
-          <li><div><b>Imágenes y redes convolucionales</b><small>Formación y preparación de la imagen; convolución aprendida, arquitecturas residuales; transferencia de aprendizaje, detección y segmentación.</small></div></li>
-          <li><div><b>Representación del lenguaje natural</b><small>Tokenización por subpalabras, incrustaciones, modelos recurrentes y sus límites; clasificación y extracción de entidades.</small></div></li>
-          <li><div><b>Atención, transformadores y modelos de lenguaje</b><small>Autoatención; familias codificador y decodificador; transformadores de visión; instrucción, generación y ajuste eficiente.</small></div></li>
-          <li><div><b>Recuperación aumentada y sistemas multimodales</b><small>Indexación sobre un corpus propio, ingeniería del contexto, anclaje y citación de la fuente; combinación de imagen y texto.</small></div></li>
-          <li><div><b>Evaluación y análisis de errores</b><small>Línea base y arneses de evaluación; sesgo y desempeño por subgrupo; robustez y calibración; ficha del modelo.</small></div></li>
-          <li><div><b>Despliegue, agentes y proyecto final</b> <span class="origin o-new">conecta con Full AI Stack</span><small>Del modelo al servicio; ejecución local, en nube y en el borde; agentes con herramientas; monitoreo de deriva en producción.</small></div></li>
-        </ol>
+  <div class="band alt">
+    <div class="wrap">
+      <span class="eyebrow">Justificación</span>
+      <h2>Por qué y qué se busca</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Por qué</h3>
+          <ul class="list-check">
+            <li>La inteligencia artificial cambió la práctica de la ingeniería electrónica: hoy se procesan datos de sensores, imágenes, video y lenguaje con modelos profundos y fundacionales, desplegados en la nube y en dispositivos embebidos.</li>
+            <li>Un modelo no es mejor que el proceso que lo alimenta. El plan vigente no forma de manera obligatoria en la capa de datos: bases de datos, canalizaciones, calidad y linaje.</li>
+            <li>Teoría de Aprendizaje de Máquina cubre los fundamentos clásicos, pero deja fuera los transformadores, los modelos de lenguaje, la recuperación aumentada, la evaluación y el despliegue.</li>
+            <li>Teoría de Señales aporta fundamentos valiosos que hoy tienen su aplicación más demandada en la representación de datos para la IA.</li>
+            <li>La industria y los grupos de investigación buscan ingenieros que construyan, midan y sostengan sistemas de IA, no solo que entrenen modelos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Qué se busca</h3>
+          <ul class="list-check">
+            <li>Un egresado que diseñe, construya, evalúe y despliegue soluciones de IA de ciclo completo.</li>
+            <li>Fundamentos explícitos de inferencia, aprendizaje y señales, aplicados a evaluar modelos con rigor.</li>
+            <li>Trabajo por proyectos con design thinking, en equipos con roles y prácticas profesionales.</li>
+            <li>Un portafolio público y verificable por estudiante: repositorio, demo y ficha técnica.</li>
+            <li>Uso crítico de herramientas y agentes de IA: dirigir al agente con especificaciones y pruebas.</li>
+            <li>Mayor motivación, resolución de problemas abiertos y argumentación con evidencia.</li>
+            <li>Articulación con la Especialización en Aprendizaje Automático mediante IA y la opción de grado «Cursos en Posgrado».</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="block">
-    <h2>Metodología: design thinking sobre un proyecto Full AI Stack</h2>
-    <p class="sub">Cada equipo resuelve un problema real a lo largo del semestre siguiendo el ciclo de design thinking, en iteraciones de dos semanas con planeación, demostración y retrospectiva. El proyecto toma como plantilla el laboratorio <a href="https://github.com/amalvarezme/fullstack-ai-agents-lab" target="_blank" rel="noopener">Full-Stack AI Agents Lab</a>, que ya usamos: arquitectura hexagonal, servicio de inferencia, backend con agentes y MCP, interfaz, y observabilidad con CI/CD.</p>
-
-    <div class="dt">
-      <div class="phase"><div class="ph">1 · Empatizar</div><h4>Entender al usuario</h4><p>Entrevistas y observación con un usuario o aliado real: laboratorio, empresa o comunidad.</p><div class="out">Entregable: mapa de actores y necesidades.</div></div>
-      <div class="phase"><div class="ph">2 · Definir</div><h4>Formular el problema</h4><p>Pregunta medible, datos disponibles, métrica de éxito y línea base.</p><div class="out">Entregable: especificación y criterios de aceptación.</div></div>
-      <div class="phase"><div class="ph">3 · Idear</div><h4>Explorar alternativas</h4><p>Opciones de datos, modelo y arquitectura, comparadas por costo, latencia y riesgo.</p><div class="out">Entregable: registro de decisiones de arquitectura.</div></div>
-      <div class="phase"><div class="ph">4 · Prototipar</div><h4>Construir el sistema</h4><p>Canalización de datos, modelo y servicio en el repositorio, con pruebas y apoyo de agentes.</p><div class="out">Entregable: prototipo desplegado.</div></div>
-      <div class="phase"><div class="ph">5 · Evaluar</div><h4>Medir y argumentar</h4><p>Arneses de evaluación, análisis de errores y demostración ante el usuario.</p><div class="out">Entregable: demo, ficha del modelo e informe.</div></div>
-    </div>
-    <p class="loop">↻ El ciclo se repite en cada iteración: lo aprendido al evaluar redefine el problema.</p>
-
-    <h3 style="margin-top:26px">Las capas del Full AI Stack y quién las cubre</h3>
-    <div class="stack">
-      <div class="layer"><b>Datos</b>Ingesta, almacenamiento, calidad, bases vectoriales.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-esp">Esp. 01</span></div></div>
-      <div class="layer"><b>Modelos</b>Aprendizaje estadístico, visión, lenguaje y modelos fundacionales.<div class="who"><span class="tag t-fia">Fund. IA</span><span class="tag t-esp">Esp. 02 · 03</span></div></div>
-      <div class="layer"><b>Servicio</b>Empaquetado, contratos de entrada y salida, pasarela de inferencia.<div class="who"><span class="tag t-fia">Fund. IA</span><span class="tag t-esp">Esp. 04</span></div></div>
-      <div class="layer"><b>Agentes y backend</b>Agentes con estado, herramientas y MCP.<div class="who"><span class="tag t-dsa">Optativa DSA</span><span class="tag t-esp">Esp. 04 · 05</span></div></div>
-      <div class="layer"><b>Interfaz</b>Experiencia de usuario, humano en el bucle.<div class="who"><span class="tag t-dsa">Optativa DSA</span></div></div>
-      <div class="layer"><b>Operación</b>CI/CD, observabilidad, evaluación continua y monitoreo.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-fia">Fund. IA</span><span class="tag t-dsa">Optativa DSA</span></div></div>
-    </div>
-    <p class="note">DSA: optativa «Desarrollo de Software con Agentes de Inteligencia Artificial» (SIA 18064), que se mantiene en la agrupación «Optativas – Ingeniería de Computación».</p>
-
-    <h3 style="margin-top:26px">Competencias que se fortalecen</h3>
-    <div class="grid g3" style="margin-top:12px">
-      <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><h4>Portafolio</h4><p>Repositorio público, página del proyecto, demo y ficha del modelo por estudiante: evidencia verificable para empleadores y posgrados.</p></div></div>
-      <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><h4>Herramientas</h4><p>Python, SQL, Git y GitHub, contenedores, integración continua, bases vectoriales y plataformas de modelos, usadas en un flujo profesional.</p></div></div>
-      <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg></div><div><h4>Agentes de IA</h4><p>Desarrollo guiado por especificación y por pruebas con agentes; todo artefacto generado se verifica antes de integrarse.</p></div></div>
-      <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><h4>Presentación de resultados</h4><p>Demostraciones por iteración, presentación final ante el usuario e informe técnico con evidencia cuantitativa.</p></div></div>
-      <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.5 1.5-4.5 4-4.5s2.5 1 2.5 1"/></svg></div><div><h4>Trabajo en equipo</h4><p>Equipos de 4 a 5 integrantes con roles rotativos (producto, datos, modelos, plataforma, calidad), tiques, ramas y revisión por pares.</p></div></div>
-      <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><div><h4>Motivación, resolución de problemas y argumentación</h4><p>Problemas abiertos con usuarios reales; cada decisión técnica se defiende con datos, métricas y registro de decisiones.</p></div></div>
-    </div>
-    <p class="note">Esquema de evaluación sugerido, tomado de la propuesta presentada en octubre: entregas por iteración, 40 %; evaluaciones individuales de conceptos, 20 %; evidencia individual en el repositorio y coevaluación, 10 %; proyecto final desplegado y presentado, 30 %.</p>
-  </div>
-
-  <div class="block">
-    <h2>Conexión con la proforma de Acuerdo enviada por la Dirección de Área Curricular</h2>
-    <p class="sub">La proforma «Acuerdo XXX de 2026», que modifica el plan de estudios de Ingeniería Electrónica y deroga el Acuerdo 13 de 2026, debe incorporar los siguientes ajustes para reflejar esta propuesta.</p>
-    <div class="scroll" style="margin-top:12px">
-      <table class="tbl">
-        <thead><tr><th>Sección de la proforma</th><th>Texto actual</th><th>Ajuste propuesto</th></tr></thead>
-        <tbody>
-          <tr><td>Art. 1 b) · Agrupación Ingeniería Electrónica</td><td><span class="del">4100905 Teoría de Señales</span> · 3 · SI</td><td><span class="add">Ingeniería de Datos</span> · 3 · SI · prerrequisitos 4100889 Señales y Sistemas y 1000013-Z Probabilidad y Estadística</td></tr>
-          <tr><td>Art. 1 b) · Agrupación Ingeniería Electrónica</td><td><span class="del">4201150 Teoría de Aprendizaje de Máquina</span> · 3 · SI</td><td><span class="add">Fundamentos de Inteligencia Artificial</span> · 3 · SI · prerrequisitos 4100548 Estructuras de Datos y 1000013-Z Probabilidad y Estadística</td></tr>
-          <tr><td>Créditos de la agrupación</td><td>Treinta y cuatro (34)</td><td>Sin cambio: treinta y cuatro (34)</td></tr>
-          <tr><td>Optativas – Ingeniería Electrónica</td><td>4101134 Procesamiento Digital de Imágenes y 4101133 Procesamiento Digital de Señales: prerrequisito 4100905</td><td>Cambiar el prerrequisito a Ingeniería de Datos, que conserva el núcleo de señales aleatorias (por validar con los profesores de cada asignatura)</td></tr>
-          <tr><td>Optativas – Ingeniería de Computación</td><td>4200503 Procesamiento y Reconocimiento de Señales: prerrequisito 4100905</td><td>Cambiar el prerrequisito a Ingeniería de Datos</td></tr>
-          <tr><td>Optativas – Ingeniería de Computación</td><td>4201329 Procesamiento de Lenguaje Natural: prerrequisito 4201150</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial</td></tr>
-          <tr><td>Optativas – Ingeniería de Computación</td><td>No incluida</td><td><span class="add">Agregar «Desarrollo de Software con Agentes de Inteligencia Artificial»</span> (SIA 18064) · 3 · NO · prerrequisito Fundamentos de Inteligencia Artificial</td></tr>
-          <tr><td>Art. 2 · Régimen de transición</td><td>Parágrafos 1 y 2 heredados de los Acuerdos 13 de 2026 y 14 de 2024</td><td>Nuevo parágrafo: quien haya aprobado Teoría de Señales la acredita por Ingeniería de Datos, y quien haya aprobado Teoría de Aprendizaje de Máquina la acredita por Fundamentos de Inteligencia Artificial</td></tr>
-          <tr><td>Considerandos</td><td>Mejorar la flexibilidad y la articulación con otros planes</td><td>Agregar la actualización en datos e IA y la articulación con la Especialización en Aprendizaje Automático mediante IA</td></tr>
-          <tr><td>Agrupación Trabajo de Grado</td><td>4100885 Cursos en Posgrado</td><td>Sin cambio en el texto. Es el puente hacia la Especialización (ver panel 2)</td></tr>
-          <tr><td>Errata</td><td>Ciencias Sociales…: «tres (6)»</td><td>«seis (6)»</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="grid g2" style="margin-top:16px">
-      <div class="callout"><b>Formatos SIA por actualizar.</b> Los formatos 18065 (Introducción a la Ingeniería de Datos) y 18066 (Fundamentos de Inteligencia Artificial) se enviaron como optativas, con Teoría de Aprendizaje de Máquina como correquisito. Hay que cambiarlos a obligatorias de la agrupación Ingeniería Electrónica, quitar el correquisito e incorporar los módulos que conservan el núcleo de las asignaturas salientes.</div>
-      <div class="callout"><b>Propuesta previa por reorganizar.</b> El formato SIA 18236 (Ingeniería de Inteligencia Artificial) proponía reemplazar solo Teoría de Señales. Sus contenidos quedan distribuidos entre las dos nuevas obligatorias y la optativa de desarrollo con agentes. También falta confirmar los requisitos vigentes de Teoría de Aprendizaje de Máquina: la proforma y el formato de 2025 no coinciden.</div>
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Continuidad</span>
+      <h2>Qué se mantiene</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">El reemplazo no implica pérdida de fundamentos: el núcleo de cada asignatura saliente se conserva como módulos explícitos de la nueva.</p>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card keep">
+          <h3>De Teoría de Aprendizaje de Máquina → Ingeniería de Datos</h3>
+          <ul class="list-check">
+            <li>Estimación puntual, máxima verosimilitud, máximo a posteriori e inferencia bayesiana (módulo 3).</li>
+            <li>Regresión lineal y no lineal, métodos kernel y ensambles (módulo 5).</li>
+            <li>Agrupamiento, clasificación y reconocimiento de patrones (módulo 5).</li>
+            <li>Validación y selección de modelos; reducción de dimensionalidad (módulos 4 y 5).</li>
+            <li>Las redes profundas y el lenguaje de TAM pasan a Fundamentos de IA (módulos 2 y 4).</li>
+          </ul>
+        </div>
+        <div class="card keep">
+          <h3>De Teoría de Señales → Fundamentos de IA</h3>
+          <ul class="list-check">
+            <li>Modelos de señales y sistemas; señales aleatorias y procesos estocásticos (módulo 1).</li>
+            <li>Representación espectral, muestreo y filtrado, aplicados a imágenes y series de tiempo (módulos 1, 3 y 4).</li>
+            <li>Teoría de la información: entropía, información mutua y entropía cruzada como función de pérdida (módulo 1).</li>
+            <li>Detección y decisión bajo ruido, ahora como clasificación y evaluación de modelos (módulos 1 y 7).</li>
+            <li>La modulación no se traslada: debe confirmarse que la cubren Sistemas de Comunicaciones Electrónicas y Digitales.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
-</div>
+  <div class="band alt">
+    <div class="wrap">
+      <span class="eyebrow">Metodología</span>
+      <h2>Design thinking sobre un proyecto Full AI Stack</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">En ambas asignaturas cada equipo resuelve un problema real a lo largo del semestre siguiendo el ciclo de design thinking, en iteraciones de dos semanas con planeación, demostración y retrospectiva. El proyecto toma como plantilla el laboratorio <a href="https://github.com/amalvarezme/fullstack-ai-agents-lab" target="_blank" rel="noopener">Full-Stack AI Agents Lab</a>: arquitectura hexagonal, servicio de inferencia, backend con agentes y MCP, interfaz, y observabilidad con CI/CD.</p>
+
+      <div class="dt">
+        <div class="phase"><div class="ph">1 · Empatizar</div><h4>Entender al usuario</h4><p>Entrevistas y observación con un usuario o aliado real: laboratorio, empresa o comunidad.</p><div class="out">Entregable: mapa de actores y necesidades.</div></div>
+        <div class="phase"><div class="ph">2 · Definir</div><h4>Formular el problema</h4><p>Pregunta medible, datos disponibles, métrica de éxito y línea base.</p><div class="out">Entregable: especificación y criterios de aceptación.</div></div>
+        <div class="phase"><div class="ph">3 · Idear</div><h4>Explorar alternativas</h4><p>Opciones de datos, modelo y arquitectura, comparadas por costo, latencia y riesgo.</p><div class="out">Entregable: registro de decisiones de arquitectura.</div></div>
+        <div class="phase"><div class="ph">4 · Prototipar</div><h4>Construir el sistema</h4><p>Canalización de datos, modelo y servicio en el repositorio, con pruebas y apoyo de agentes.</p><div class="out">Entregable: prototipo desplegado.</div></div>
+        <div class="phase"><div class="ph">5 · Evaluar</div><h4>Medir y argumentar</h4><p>Arneses de evaluación, análisis de errores y demostración ante el usuario.</p><div class="out">Entregable: demo, ficha del modelo e informe.</div></div>
+      </div>
+      <p class="loop">↻ El ciclo se repite en cada iteración: lo aprendido al evaluar redefine el problema.</p>
+
+      <h3 style="margin-top:30px">Las capas del Full AI Stack y quién las cubre</h3>
+      <div class="stack">
+        <div class="layer"><b>Datos</b>Ingesta, almacenamiento, calidad, bases vectoriales.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-esp">Esp. 01</span></div></div>
+        <div class="layer"><b>Modelos</b>Aprendizaje estadístico, redes profundas y modelos fundacionales.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-fia">Fund. IA</span><span class="tag t-esp">Esp. 02 · 03</span></div></div>
+        <div class="layer"><b>Servicio</b>Empaquetado, contratos de entrada y salida, pasarela de inferencia.<div class="who"><span class="tag t-fia">Fund. IA</span><span class="tag t-esp">Esp. 04</span></div></div>
+        <div class="layer"><b>Agentes y backend</b>Agentes con estado, herramientas y MCP.<div class="who"><span class="tag t-fia">Fund. IA</span><span class="tag t-dsa">Optativa DSA</span><span class="tag t-esp">Esp. 04 · 05</span></div></div>
+        <div class="layer"><b>Interfaz</b>Experiencia de usuario, humano en el bucle.<div class="who"><span class="tag t-dsa">Optativa DSA</span></div></div>
+        <div class="layer"><b>Operación</b>CI/CD, observabilidad, evaluación continua y monitoreo.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-fia">Fund. IA</span><span class="tag t-dsa">Optativa DSA</span></div></div>
+      </div>
+      <p class="note">DSA: optativa «Desarrollo de Software con Agentes de Inteligencia Artificial» (SIA 18064), en la agrupación «Optativas – Ingeniería de Computación».</p>
+
+      <h3 style="margin-top:30px">Competencias que se fortalecen</h3>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><h4>Portafolio</h4><p>Repositorio público, página del proyecto, demo y ficha del modelo por estudiante: evidencia verificable para empleadores y posgrados.</p></div></div>
+        <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><h4>Herramientas</h4><p>Python, SQL, Git y GitHub, contenedores, integración continua, bases vectoriales y plataformas de modelos, en un flujo profesional.</p></div></div>
+        <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg></div><div><h4>Agentes de IA</h4><p>Desarrollo guiado por especificación y por pruebas con agentes; todo artefacto generado se verifica antes de integrarse.</p></div></div>
+        <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><h4>Presentación de resultados</h4><p>Demostraciones por iteración, presentación final ante el usuario e informe técnico con evidencia cuantitativa.</p></div></div>
+        <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.5 1.5-4.5 4-4.5s2.5 1 2.5 1"/></svg></div><div><h4>Trabajo en equipo</h4><p>Equipos de 4 a 5 integrantes con roles rotativos (producto, datos, modelos, plataforma, calidad), tiques, ramas y revisión por pares.</p></div></div>
+        <div class="card comp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><div><h4>Motivación, resolución de problemas y argumentación</h4><p>Problemas abiertos con usuarios reales; cada decisión técnica se defiende con datos, métricas y registro de decisiones.</p></div></div>
+      </div>
+      <p class="note">Esquema de evaluación sugerido, tomado de la propuesta presentada en octubre: entregas por iteración, 40 %; evaluaciones individuales de conceptos, 20 %; evidencia individual en el repositorio y coevaluación, 10 %; proyecto final desplegado y presentado, 30 %.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Normativa</span>
+      <h2>Conexión con la proforma de Acuerdo de la Dirección de Área Curricular</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">La proforma «Acuerdo XXX de 2026», que modifica el plan de estudios de Ingeniería Electrónica y deroga el Acuerdo 13 de 2026, debe incorporar los siguientes ajustes para reflejar esta propuesta.</p>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Sección de la proforma</th><th>Texto actual</th><th>Ajuste propuesto</th></tr></thead>
+          <tbody>
+            <tr><td>Art. 1 b) · Agrupación Ingeniería Electrónica</td><td><span class="del">4201150 Teoría de Aprendizaje de Máquina</span> · 3 · SI</td><td><span class="add">Ingeniería de Datos</span> · 3 · SI · prerrequisitos 4100548 Estructuras de Datos y 1000013-Z Probabilidad y Estadística</td></tr>
+            <tr><td>Art. 1 b) · Agrupación Ingeniería Electrónica</td><td><span class="del">4100905 Teoría de Señales</span> · 3 · SI</td><td><span class="add">Fundamentos de Inteligencia Artificial</span> · 3 · SI · prerrequisitos 4100889 Señales y Sistemas y 1000013-Z Probabilidad y Estadística; correquisito Ingeniería de Datos</td></tr>
+            <tr><td>Créditos de la agrupación</td><td>Treinta y cuatro (34)</td><td>Sin cambio: treinta y cuatro (34)</td></tr>
+            <tr><td>Optativas – Ingeniería Electrónica</td><td>4101134 Procesamiento Digital de Imágenes y 4101133 Procesamiento Digital de Señales: prerrequisito 4100905</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial, que conserva el núcleo de Teoría de Señales (por validar con los profesores de cada asignatura)</td></tr>
+            <tr><td>Optativas – Ingeniería de Computación</td><td>4200503 Procesamiento y Reconocimiento de Señales: prerrequisito 4100905</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial</td></tr>
+            <tr><td>Optativas – Ingeniería de Computación</td><td>4201329 Procesamiento de Lenguaje Natural: prerrequisito 4201150</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial</td></tr>
+            <tr><td>Optativas – Ingeniería de Computación</td><td>No incluida</td><td><span class="add">Agregar «Desarrollo de Software con Agentes de Inteligencia Artificial»</span> (SIA 18064) · 3 · NO · prerrequisito Ingeniería de Datos</td></tr>
+            <tr><td>Art. 2 · Régimen de transición</td><td>Parágrafos 1 y 2 heredados de los Acuerdos 13 de 2026 y 14 de 2024</td><td>Nuevo parágrafo: quien haya aprobado Teoría de Aprendizaje de Máquina la acredita por Ingeniería de Datos, y quien haya aprobado Teoría de Señales la acredita por Fundamentos de Inteligencia Artificial</td></tr>
+            <tr><td>Considerandos</td><td>Mejorar la flexibilidad y la articulación con otros planes</td><td>Agregar la actualización en datos e IA y la articulación con la Especialización en Aprendizaje Automático mediante IA</td></tr>
+            <tr><td>Agrupación Trabajo de Grado</td><td>4100885 Cursos en Posgrado</td><td>Sin cambio en el texto. Es el puente hacia la Especialización (ver panel 2)</td></tr>
+            <tr><td>Errata</td><td>Ciencias Sociales…: «tres (6)»</td><td>«seis (6)»</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="callout"><b>Formatos SIA por actualizar.</b> Los formatos 18065 (Introducción a la Ingeniería de Datos) y 18066 (Fundamentos de Inteligencia Artificial) se enviaron como optativas, con Teoría de Aprendizaje de Máquina como correquisito. Hay que cambiarlos a obligatorias de la agrupación Ingeniería Electrónica, ajustar los requisitos e incorporar los módulos que conservan el núcleo de las asignaturas salientes.</div>
+        <div class="callout"><b>Propuesta previa por reorganizar.</b> El formato SIA 18236 (Ingeniería de Inteligencia Artificial) proponía reemplazar solo Teoría de Señales. Sus contenidos quedan distribuidos entre las dos nuevas obligatorias y la optativa de desarrollo con agentes. También falta confirmar los requisitos vigentes de Teoría de Aprendizaje de Máquina: la proforma y el formato de 2025 no coinciden.</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ======================================================= PANEL 2 -->
 <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-<div class="wrap">
-  <div class="block">
-    <h2>Del pregrado a la Especialización en Aprendizaje Automático mediante IA</h2>
-    <p class="sub">La especialización tiene 28 créditos en dos semestres: cuatro asignaturas obligatorias de 4 créditos, encadenadas desde los datos hasta el despliegue, y 12 créditos elegibles. El primer semestre lleva tres obligatorias y una elegible; el segundo, una obligatoria y tres elegibles. Seleccione una asignatura para ver sus conexiones.</p>
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Articulación</span>
+      <h2>Del pregrado a la Especialización en Aprendizaje Automático mediante IA</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">La especialización tiene 28 créditos en dos semestres: cuatro asignaturas obligatorias de 4 créditos, encadenadas desde los datos hasta el despliegue, y 12 créditos elegibles. El primer semestre lleva tres obligatorias y una elegible; el segundo, una obligatoria y tres elegibles. Seleccione una asignatura para ver sus conexiones.</p>
 
-    <div class="diagram-wrap">
-      <svg class="diagram" id="dg" viewBox="0 0 1120 600" role="img" aria-labelledby="dgTitle dgDesc">
-        <title id="dgTitle">Mapa de conexiones entre el pregrado y la especialización</title>
-        <desc id="dgDesc">Tres asignaturas del pregrado y la opción de grado Cursos en Posgrado conectan con las cuatro obligatorias y las ocho elegibles de la especialización.</desc>
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-        </defs>
-        <text class="colhead" x="20" y="28">PREGRADO · INGENIERÍA ELECTRÓNICA</text>
-        <text class="colhead" x="400" y="28">ESPECIALIZACIÓN · OBLIGATORIAS</text>
-        <text class="colhead" x="800" y="28">ESPECIALIZACIÓN · ELEGIBLES</text>
-        <rect class="frame" x="384" y="44" width="726" height="540" rx="16"/>
-        <text class="frame-label" x="400" y="574">Opción de grado «Cursos en Posgrado» (4100885): créditos de la especialización cursados desde el pregrado</text>
-        <g id="edges"></g>
-        <g id="chain"></g>
-        <g id="nodes"></g>
-      </svg>
+      <div class="diagram-wrap">
+        <svg class="diagram" id="dg" viewBox="0 0 1120 600" role="img" aria-labelledby="dgTitle dgDesc">
+          <title id="dgTitle">Mapa de conexiones entre el pregrado y la especialización</title>
+          <desc id="dgDesc">Tres asignaturas del pregrado y la opción de grado Cursos en Posgrado conectan con las cuatro obligatorias y las ocho elegibles de la especialización.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          </defs>
+          <text class="colhead" x="20" y="28">PREGRADO · INGENIERÍA ELECTRÓNICA</text>
+          <text class="colhead" x="400" y="28">ESPECIALIZACIÓN · OBLIGATORIAS</text>
+          <text class="colhead" x="800" y="28">ESPECIALIZACIÓN · ELEGIBLES</text>
+          <rect class="frame" x="384" y="44" width="726" height="540" rx="16"/>
+          <text class="frame-label" x="400" y="574">Opción de grado «Cursos en Posgrado» (4100885): créditos de la especialización cursados desde el pregrado</text>
+          <g id="edges"></g>
+          <g id="chain"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i></i>Correspondencia alta</span>
+        <span><i class="m"></i>Correspondencia media</span>
+        <span><i class="w"></i>Base parcial</span>
+        <span>— Cadena de las obligatorias</span>
+      </div>
+      <div class="card" id="detail" aria-live="polite"></div>
     </div>
-    <div class="legend">
-      <span><i></i>Correspondencia alta</span>
-      <span><i class="m"></i>Correspondencia media</span>
-      <span><i class="w"></i>Base parcial</span>
-      <span style="color:var(--gris)">— Cadena de las obligatorias</span>
-    </div>
-    <div class="card" id="detail" aria-live="polite"></div>
   </div>
 
-  <div class="block">
-    <h2>Lo que el pregrado introduce, la especialización lo profundiza</h2>
-    <div class="scroll" style="margin-top:12px">
-      <table class="tbl">
-        <thead><tr><th>Pregrado</th><th>Especialización</th><th>Qué agrega la especialización</th></tr></thead>
-        <tbody>
-          <tr><td>Ingeniería de Datos</td><td>01 Fundamentos de Ingeniería de Datos y Big Data</td><td>Procesamiento distribuido y por flujo, arquitecturas en la nube, versionado y linaje de datos para modelos en producción.</td></tr>
-          <tr><td>Fundamentos de IA</td><td>02 Introducción al Aprendizaje de Máquina</td><td>Fundamentos matemáticos completos y diagnóstico de por qué falla un modelo, no solo constatar que falla.</td></tr>
-          <tr><td>Fundamentos de IA</td><td>03 Redes Neuronales y Aprendizaje Profundo</td><td>Modelos secuenciales, fundamentos de grandes modelos de lenguaje, ajuste fino y entrenamiento distribuido.</td></tr>
-          <tr><td>Fundamentos de IA</td><td>07 Visión por Computador · 12 Procesamiento de Lenguaje Natural</td><td>Profundización por modalidad: transformadores de visión, RAG con agentes razonadores y proyectos integradores.</td></tr>
-          <tr><td>Fundamentos de IA · Optativa DSA</td><td>04 Despliegue de Modelos y Agentes Inteligentes</td><td>MLOps de ciclo completo, servicio en la nube y en el borde, agentes con herramientas, seguridad y regulación.</td></tr>
-          <tr><td>Optativa DSA</td><td>05 Principios de Desarrollo de Software con IA</td><td>Contenido muy cercano: conviene definir una regla de homologación para no repetir la asignatura.</td></tr>
-          <tr><td>Ingeniería de Datos</td><td>06 IoT Cognitivo</td><td>Series de tiempo de sensores, aprendizaje en el borde y radio cognitiva.</td></tr>
-        </tbody>
-      </table>
+  <div class="band alt">
+    <div class="wrap">
+      <span class="eyebrow">Profundización</span>
+      <h2>Lo que el pregrado introduce, la especialización lo profundiza</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Pregrado</th><th>Especialización</th><th>Qué agrega la especialización</th></tr></thead>
+          <tbody>
+            <tr><td>Ingeniería de Datos</td><td>01 Fundamentos de Ingeniería de Datos y Big Data</td><td>Procesamiento distribuido y por flujo, arquitecturas en la nube, versionado y linaje de datos para modelos en producción.</td></tr>
+            <tr><td>Ingeniería de Datos</td><td>02 Introducción al Aprendizaje de Máquina</td><td>Fundamentos matemáticos completos y diagnóstico de por qué falla un modelo, no solo constatar que falla.</td></tr>
+            <tr><td>Fundamentos de IA</td><td>03 Redes Neuronales y Aprendizaje Profundo</td><td>Fundamentos de grandes modelos de lenguaje, ajuste fino y entrenamiento distribuido.</td></tr>
+            <tr><td>Fundamentos de IA</td><td>07 Visión por Computador · 12 Procesamiento de Lenguaje Natural</td><td>Profundización por modalidad: transformadores de visión, RAG con agentes razonadores y proyectos integradores.</td></tr>
+            <tr><td>Fundamentos de IA</td><td>06 IoT Cognitivo</td><td>Series de tiempo de sensores llevadas al borde, aprendizaje embebido y radio cognitiva.</td></tr>
+            <tr><td>Fundamentos de IA · Optativa DSA</td><td>04 Despliegue de Modelos y Agentes Inteligentes</td><td>MLOps de ciclo completo, servicio en la nube y en el borde, agentes con herramientas, seguridad y regulación.</td></tr>
+            <tr><td>Optativa DSA</td><td>05 Principios de Desarrollo de Software con IA</td><td>Contenido muy cercano: conviene definir una regla de homologación para no repetir la asignatura.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Sin antecedente directo en el pregrado: 08 Aprendizaje por Refuerzo, 09 Física e IA, 10 Aprendizaje de Máquina Cuántico y 11 Explicabilidad y Ética en IA. Son las elegibles que más amplían el perfil del egresado.</p>
     </div>
-    <p class="note">Sin antecedente directo en el pregrado: 08 Aprendizaje por Refuerzo, 09 Física e IA, 10 Aprendizaje de Máquina Cuántico y 11 Explicabilidad y Ética en IA. Son las elegibles que más amplían el perfil del egresado.</p>
   </div>
-</div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    Universidad Nacional de Colombia, Sede Manizales · Facultad de Ingeniería y Arquitectura · Departamento de Ingeniería Eléctrica, Electrónica y Computación. Documento de trabajo para el Comité Asesor del Programa Curricular de Ingeniería Electrónica; los códigos de las nuevas asignaturas los asigna el SIA. <a href="../">Sitio de la Especialización</a>
+    Universidad Nacional de Colombia, Sede Manizales · Facultad de Ingeniería y Arquitectura · Departamento de Ingeniería Eléctrica, Electrónica y Computación · <a href="https://lia.manizales.unal.edu.co/" target="_blank" rel="noopener">LIA-UNAL</a>. Documento de trabajo para el Comité Asesor del Programa Curricular de Ingeniería Electrónica; los códigos de las nuevas asignaturas los asigna el SIA. <a href="../">Sitio de la Especialización</a>
   </div>
 </footer>
 
 <script>
 (function(){
-  /* ---------- Tabs ---------- */
+  /* ---------- Pestañas ---------- */
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   function show(id){
     tabs.forEach(function(t){
@@ -488,7 +645,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;col
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})})});
   if(location.hash==='#panel-2')show('panel-2');
 
-  /* ---------- Theme ---------- */
+  /* ---------- Expandir / contraer desplegables ---------- */
+  var tbtn=document.getElementById('toggleAll'),dets=[].slice.call(document.querySelectorAll('#panel-1 .acc details'));
+  function sync(){tbtn.textContent=dets.every(function(d){return d.open})?'Contraer todo':'Expandir todo'}
+  tbtn.addEventListener('click',function(){var open=!dets.every(function(d){return d.open});dets.forEach(function(d){d.open=open});sync()});
+  dets.forEach(function(d){d.addEventListener('toggle',sync)});
+
+  /* ---------- Tema ---------- */
   var root=document.documentElement;
   try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
   document.getElementById('themeBtn').addEventListener('click',function(){
@@ -497,13 +660,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;col
     try{localStorage.setItem('theme',next)}catch(e){}
   });
 
-  /* ---------- Diagram ---------- */
+  /* ---------- Diagrama ---------- */
   var NS='http://www.w3.org/2000/svg';
   var N={
-    ID:{x:20,y:70,w:270,h:78,cls:'preg',t:'Ingeniería de Datos',s:'Obligatoria · reemplaza Teoría de Señales',
-        d:'Capa de datos del sistema de IA: modelado, almacenamiento, canalizaciones con calidad, inferencia y características. Conserva el núcleo de señales aleatorias de Teoría de Señales.'},
-    FIA:{x:20,y:200,w:270,h:78,cls:'preg',t:'Fundamentos de IA',s:'Obligatoria · reemplaza TAM',
-        d:'Del aprendizaje estadístico al sistema de IA desplegado: visión, lenguaje, transformadores, RAG, evaluación y despliegue. Conserva el núcleo de Teoría de Aprendizaje de Máquina.'},
+    ID:{x:20,y:70,w:270,h:78,cls:'preg',t:'Ingeniería de Datos',s:'Obligatoria · reemplaza TAM',
+        d:'Capa de datos y aprendizaje estadístico: modelado, almacenamiento, canalizaciones con calidad, inferencia, características y modelos clásicos. Conserva el núcleo de Teoría de Aprendizaje de Máquina.'},
+    FIA:{x:20,y:200,w:270,h:78,cls:'preg',t:'Fundamentos de IA',s:'Obligatoria · reemplaza Teoría de Señales',
+        d:'De la señal al sistema de IA desplegado: representación de señales, redes profundas para imagen, series y lenguaje, transformadores, RAG, agentes, evaluación y despliegue. Conserva el núcleo de Teoría de Señales.'},
     DSA:{x:20,y:330,w:270,h:78,cls:'preg',t:'Desarrollo de Software con Agentes',s:'Optativa · SIA 18064',
         d:'Arquitectura de software, pruebas, contenedores, CI/CD y desarrollo dirigido por especificación con agentes de IA y MCP.'},
     CP:{x:20,y:470,w:270,h:78,cls:'preg',t:'Cursos en Posgrado',s:'Opción de grado · 4100885',
@@ -525,9 +688,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;col
           E11:'LIME, SHAP, saliencia, sesgo algorítmico, equidad y marcos regulatorios.',E12:'Modelos codificador y decodificador, LLM, RAG y agentes basados en LLM.'};
   EL.forEach(function(e,i){N[e[0]]={x:800,y:70+i*52,w:300,h:40,cls:'ele',t:e[1],s:'',d:ED[e[0]]}});
 
-  var E=[ // [from,to,strength]
-    ['ID','E01','strong'],['ID','E06','weak'],
-    ['FIA','E02','strong'],['FIA','E03','strong'],['FIA','E07','mid'],['FIA','E12','mid'],['FIA','E04','weak'],['FIA','E11','weak'],
+  var E=[ // [desde, hacia, intensidad]
+    ['ID','E01','strong'],['ID','E02','strong'],['ID','E11','weak'],
+    ['FIA','E03','strong'],['FIA','E07','mid'],['FIA','E12','mid'],['FIA','E06','mid'],['FIA','E04','weak'],
     ['DSA','E05','strong'],['DSA','E04','mid']
   ];
   var LBL={strong:'alta',mid:'media',weak:'parcial'};
@@ -539,12 +702,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;col
     var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,dx=Math.max(70,(x2-x1)*.45);
     el('path',{d:'M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+','+(x2-dx)+' '+y2+','+x2+' '+y2,'class':'edge '+e[2],'data-a':e[0],'data-b':e[1]},gE);
   });
-  // chain 01 -> 02 -> 03 -> 04
   [['E01','E02'],['E02','E03'],['E03','E04']].forEach(function(p){
     var a=N[p[0]],b=N[p[1]],cx=a.x+a.w/2;
     el('path',{d:'M'+cx+' '+(a.y+a.h)+' L'+cx+' '+(b.y-4),'class':'chain','marker-end':'url(#ah)',style:'color:var(--gris)'},gC);
   });
-  // CP -> frame
   el('path',{d:'M'+(N.CP.x+N.CP.w)+' '+(N.CP.y+N.CP.h/2)+' L384 '+(N.CP.y+N.CP.h/2),'class':'edge weak','data-a':'CP','data-b':'FRAME','style':'stroke:var(--rojo);opacity:.8'},gE);
 
   Object.keys(N).forEach(function(k){
@@ -562,10 +723,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.85rem;col
 
   var detail=document.getElementById('detail'),current=null;
   function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function clear(){[].forEach.call(svg.querySelectorAll('.on'),function(x){x.classList.remove('on')})}
   function select(k){
-    if(current===k){current=null;svg.classList.remove('dim');[].forEach.call(svg.querySelectorAll('.on'),function(x){x.classList.remove('on')});renderDefault();return}
-    current=k;svg.classList.add('dim');
-    [].forEach.call(svg.querySelectorAll('.on'),function(x){x.classList.remove('on')});
+    if(current===k){current=null;svg.classList.remove('dim');clear();renderDefault();return}
+    current=k;svg.classList.add('dim');clear();
     svg.querySelector('.node[data-k="'+k+'"]').classList.add('on');
     var links=[];
     [].forEach.call(gE.querySelectorAll('.edge'),function(p){
