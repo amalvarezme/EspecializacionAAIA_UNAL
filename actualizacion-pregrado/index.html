@@ -247,6 +247,46 @@ svg.dim .edge.on{stroke-width:4}
 #detail .k{font-family:var(--head-font);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
 #detail ul{margin:8px 0 0;padding-left:18px}
 
+/* Panel 3: ruta */
+.prog-sel{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);margin-top:14px}
+.prog-sel button{appearance:none;border:0;background:none;font:inherit;font-weight:700;font-size:.9rem;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
+.prog-sel button[aria-pressed="true"]{background:var(--verde-lia);color:#fff}
+.cmp{display:grid;gap:10px;margin-top:18px}
+.cmp-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:.9rem}
+.cmp-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.cmp-bar span{display:grid;place-items:center;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.c-pre{background:#565a5c}.c-esp{background:#94b43b;color:#1c1f1b !important}.c-mae{background:#617627}.c-doc{background:#3f5e1c}
+@media (max-width:560px){.cmp-row{grid-template-columns:1fr}}
+svg.route{display:block;width:100%;min-width:900px;height:auto;font-family:var(--sans)}
+.lane-lbl{fill:var(--head);font-size:14px;font-weight:700}
+.lane-sub{fill:var(--muted);font-size:11px}
+.lane-bg{fill:var(--surface-2)}
+.yr{fill:var(--eyebrow);font-size:12px;font-weight:700;letter-spacing:.06em}
+.semh{fill:var(--muted);font-size:11px}
+.bar{rx:9}
+.b-pre{fill:#565a5c}.b-esp{fill:#94b43b}.b-mae{fill:#617627}.b-doc{fill:#3f5e1c}
+.b-ghost{fill:none;stroke:#94b43b;stroke-width:2;stroke-dasharray:6 5}
+.b-ghost-m{fill:none;stroke:#617627;stroke-width:2;stroke-dasharray:6 5}
+.chip-t{font-size:10.5px;font-weight:700}
+.on-dark{fill:#fff}.on-light{fill:#1c1f1b}.on-surf{fill:var(--text)}
+.mk{stroke:var(--surface);stroke-width:2}
+.mk-t{font-size:11px;font-weight:700;fill:var(--warn)}
+.flow{fill:none;stroke:var(--rojo);stroke-width:1.6;stroke-dasharray:4 4}
+.flow-t{fill:var(--rojo);font-size:10.5px;font-weight:700}
+.col-hit{fill:transparent;cursor:pointer}
+.col-hit:hover,.col-hit.sel{fill:rgba(148,180,59,.14)}
+.col-hit:focus-visible{outline:none;stroke:var(--rojo);stroke-width:2}
+#semDetail{margin-top:18px}
+#semDetail .k{font-family:var(--head-font);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
+#semDetail ul{margin:8px 0 0;padding-left:18px}
+#semDetail .norm{font-size:.86rem;color:var(--muted)}
+.mech h4{display:flex;gap:8px;align-items:center}
+.mech .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--verde-lia);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:900;font-family:var(--sans)}
+.mech p{font-size:.92rem}
+.mech .ref{font-size:.8rem;color:var(--muted);margin-top:6px}
+.ok{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--head)}
+.pend{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+
 footer{background:var(--topbar);color:#d6dad3;padding:26px 0 36px;font-size:.85rem}
 footer a{color:#d9e7b3}
 </style>
@@ -278,6 +318,7 @@ footer a{color:#d9e7b3}
   <div class="wrap" role="tablist">
     <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="n">1</span>Actualización del pregrado</button>
     <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false"><span class="n">2</span>Conexión con la Especialización</button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false"><span class="n">3</span>Ruta al doctorado</button>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">◐ Tema</button>
   </div>
 </nav>
@@ -798,6 +839,87 @@ footer a{color:#d9e7b3}
     </div>
   </div>
 </section>
+
+<!-- ======================================================= PANEL 3 -->
+<section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Ruta optimizada</span>
+      <h2>¿Cómo pasar de ingeniero a doctor en Automática en unos seis años?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">Ruta para un estudiante que inicia el séptimo semestre de Ingeniería Electrónica o Eléctrica. Encadena la Especialización en Aprendizaje Automático mediante IA, la Maestría en Ingeniería – Automatización Industrial y el Doctorado en Ingeniería – Automática, aprovechando la libre elección, el trabajo de grado con asignaturas de posgrado, las equivalencias sin tope entre posgrados y el doctorado con maestría articulada que permite el Acuerdo 034 de 2023 del Consejo Superior Universitario.</p>
+      <div class="prog-sel" role="group" aria-label="Programa de pregrado">
+        <button type="button" data-prog="ele" aria-pressed="true">Ingeniería Electrónica</button>
+        <button type="button" data-prog="elc" aria-pressed="false">Ingeniería Eléctrica</button>
+      </div>
+      <p class="note" id="progNote"></p>
+
+      <div class="cmp" aria-label="Comparación de duración">
+        <div class="cmp-row"><b>Ruta tradicional · 9 años</b>
+          <div class="cmp-bar"><span class="c-pre" style="width:22.2%">Pregrado 2</span><span class="c-esp" style="width:11.1%">Esp. 1</span><span class="c-mae" style="width:22.2%">Maestría 2</span><span class="c-doc" style="width:44.5%">Doctorado 4</span></div></div>
+        <div class="cmp-row"><b>Ruta optimizada · 6 años</b>
+          <div class="cmp-bar" style="width:66.7%"><span class="c-pre" style="width:33.3%">Pregrado + Esp.</span><span class="c-esp" style="width:8.3%">Esp.</span><span class="c-doc" style="width:58.4%">Doctorado con maestría articulada</span></div></div>
+      </div>
+      <p class="note">Años contados desde el séptimo semestre de pregrado. La ruta tradicional supone cada programa en su duración nominal y sin reconocimientos.</p>
+
+      <div class="diagram-wrap">
+        <svg class="route" id="route" viewBox="0 0 1200 446" role="img" aria-labelledby="rtTitle rtDesc">
+          <title id="rtTitle">Línea de tiempo de la ruta optimizada</title>
+          <desc id="rtDesc">Doce semestres en cuatro carriles: pregrado, especialización, maestría y doctorado, con los títulos que se obtienen y los mecanismos normativos que conectan cada etapa.</desc>
+          <g id="rtGrid"></g>
+          <g id="rtBars"></g>
+          <g id="rtFlows"></g>
+          <g id="rtMarks"></g>
+          <g id="rtHits"></g>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i style="border-top:10px solid #94b43b;width:18px"></i>Cursado en el programa</span>
+        <span><i style="border-top:2px dashed #94b43b"></i>Cursado anticipado desde otro nivel</span>
+        <span><i style="border-top:2px dashed var(--rojo)"></i>Mecanismo normativo</span>
+        <span>◆ Título obtenido</span>
+      </div>
+      <div class="card" id="semDetail" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <span class="eyebrow">Mecanismos</span>
+      <h2>¿Qué normas hacen posible la ruta?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="grid g3">
+        <div class="card mech"><h4><span class="num">1</span>Libre elección con asignaturas de posgrado</h4><p>El componente de libre elección, de 33 créditos en ambos programas, puede incluir asignaturas de posgrado. La ruta usa cinco asignaturas de la especialización (20 créditos). Cada comité asesor fija requisitos y cupos para estudiantes de pregrado.</p><div class="ref">Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 034/2023, Art. 13 par. 6 <span class="ok">Verificado</span></div></div>
+        <div class="card mech"><h4><span class="num">2</span>Trabajo de grado con dos asignaturas de posgrado</h4><p>«Los (las) estudiantes de pregrado también podrán cursar dos asignaturas de posgrado como modalidad de trabajo de grado». Es la opción «Cursos en Posgrado» de la proforma.</p><div class="ref">Ac. 034/2023, Art. 47 par. 1 · Ac. 033/2007, Art. 10 <span class="ok">Verificado</span> · requisitos de PAPA del Ac. 026/2012 CA <span class="pend">Por verificar</span></div></div>
+        <div class="card mech"><h4><span class="num">3</span>Admisión anticipada o automática</h4><p>Con la modalidad de asignaturas de posgrado se puede presentar la admisión un periodo antes. El 10 % de graduandos con mejor PAPA tiene admisión automática sin examen, para un solo programa y sin exención de pago.</p><div class="ref">Ac. 026/2012 CA, Art. 17 (según la Guía DNPP) · Res. 035/2014 VRA, Art. 2 · Ac. 070/2009 CA, Arts. 1–8 <span class="ok">Verificado</span></div></div>
+        <div class="card mech"><h4><span class="num">4</span>Equivalencias sin tope entre posgrados UNAL</h4><p>«Cuando una solicitud de convalidación o equivalencia corresponda a asignaturas […] de posgrado cursadas y aprobadas en la Universidad Nacional de Colombia, no habrá restricción porcentual». Las decide el Consejo de Facultad.</p><div class="ref">Ac. 034/2023, Art. 51 <span class="ok">Verificado</span></div></div>
+        <div class="card mech"><h4><span class="num">5</span>Tránsito entre niveles sin nuevo examen</h4><p>Se puede pasar a un posgrado de nivel superior por tránsito, sin examen adicional. Desde una especialización sin trabajo final se solicita durante el último semestre.</p><div class="ref">Ac. 034/2023, Art. 17 · Res. 035/2014 VRA, Arts. 17–18 <span class="ok">Verificado</span></div></div>
+        <div class="card mech"><h4><span class="num">6</span>Doctorado con maestría articulada</h4><p>En la primera matrícula de doctorado se solicita la admisión a la maestría articulada, sin examen. El examen de calificación aprobado equivale a la tesis de maestría, y el estudiante obtiene ambos títulos.</p><div class="ref">Ac. 034/2023, Arts. 49 y 50 pars. 1 y 4; alternativa: Art. 29 lit. b <span class="ok">Verificado</span></div></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>¿Se pueden inscribir varios seminarios de investigación al tiempo?</h3>
+        <p>El Acuerdo 034 de 2023 no lo prohíbe expresamente. Fija que cada seminario vale 4 créditos, que una maestría de investigación tiene como máximo 2 y un doctorado como máximo 4, que los Seminarios III y IV son exclusivos del doctorado y que los seminarios pueden ser comunes a maestría y doctorado (Art. 20). Por eso, en la ruta articulada un mismo seminario cuenta para ambos títulos. La cadena de prerrequisitos la define el plan de cada programa: la ruta propone Seminario I y II en semestres consecutivos y, si el plan no exige el I como prerrequisito del II, ambos se pueden adelantar en el primer semestre de doctorado.</p>
+        <p class="note">También se puede inscribir el Seminario I durante la admisión anticipada (Ac. 114/2016 CA, citado por la Guía DNPP) <span class="pend">Por verificar</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Riesgos</span>
+      <h2>¿Qué hay que confirmar antes de ofrecer la ruta?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="grid g2">
+        <div class="callout"><b>Doble uso de créditos.</b> Ninguna norma revisada dice si una asignatura de posgrado que ya sirvió para el título de pregrado (libre elección o trabajo de grado) puede reconocerse para el título de especialista. Si no se permite, la especialización toma dos semestres y la ruta se alarga un semestre.</div>
+        <div class="callout"><b>Planes anteriores a la reforma.</b> Los planes publicados de la maestría (Ac. 144/2008 CA, 4 seminarios, 52 créditos) y del doctorado (Ac. 112/2016 CA, 135 créditos, 8 semestres) no se ajustan aún a los topes del Ac. 034 (máximo 2 seminarios en maestría; 100 a 120 créditos en doctorado). Su reestructuración puede cambiar los créditos de la ruta.</div>
+        <div class="callout"><b>Articulación formal.</b> El título de maestría por equivalencia exige que maestría y doctorado estén articulados (misma Facultad y campo de conocimiento, Art. 49). Hay que confirmar que la Maestría en Automatización Industrial y el Doctorado en Automática lo estén.</div>
+        <div class="callout"><b>Requisitos y cargas.</b> Falta verificar el PAPA y el avance mínimos del Ac. 026/2012 CA, la carga máxima por semestre en posgrado (Ac. 008/2008) y si la Res. 035/2014 sigue vigente frente al reglamento que anuncia el Ac. 034. Las reglas del Ac. 034 aplican a admitidos desde 2024-2S.</div>
+      </div>
+      <p class="note">Fuentes: Ac. 034/2023 CSU (con modificaciones del Ac. 9/2024), Ac. 033/2007 CSU, Ac. 070/2009 CA, Res. 035/2014 VRA, Guía de Estudiantes y Tutores de la Dirección Nacional de Posgrados (2022), páginas de la Facultad de Ingeniería y Arquitectura de la maestría y el doctorado, y las proformas de Acuerdo 2026 de Ingeniería Electrónica e Ingeniería Eléctrica.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -819,7 +941,7 @@ footer a{color:#d9e7b3}
     try{history.replaceState(null,'','#'+id)}catch(e){}
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})})});
-  if(location.hash==='#panel-2')show('panel-2');
+  if(location.hash==='#panel-2'||location.hash==='#panel-3')show(location.hash.slice(1));
 
   /* ---------- Expandir / contraer desplegables ---------- */
   var tbtn=document.getElementById('toggleAll'),dets=[].slice.call(document.querySelectorAll('#panel-1 .acc details'));
@@ -919,6 +1041,104 @@ footer a{color:#d9e7b3}
     detail.innerHTML='<div class="k">Pregrado → Especialización</div><h3 style="margin-top:4px">¿Cómo leer el mapa?</h3><p>Las líneas salen de las asignaturas del pregrado hacia las de la especialización que las profundizan. Las obligatorias de la especialización forman una cadena: datos → aprendizaje de máquina → aprendizaje profundo → despliegue. El marco punteado es la opción de grado «Cursos en Posgrado». Seleccione cualquier asignatura para resaltar sus conexiones; selecciónela de nuevo para volver a la vista completa.</p>';
   }
   renderDefault();
+})();
+</script>
+<script>
+/* ---------- Panel 3: ruta optimizada ---------- */
+(function(){
+  var NS='http://www.w3.org/2000/svg',svg=document.getElementById('route');
+  if(!svg)return;
+  var X0=200,CW=83,LANES={pre:64,esp:160,mae:256,doc:352},LH=84;
+  function el(tag,a,p){var n=document.createElementNS(NS,tag);for(var k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
+  function tx(p,x,y,s,cls,anchor){var t=el('text',{x:x,y:y,'class':cls||'','text-anchor':anchor||'middle'},p);t.textContent=s;return t}
+  var G=document.getElementById('rtGrid'),B=document.getElementById('rtBars'),F=document.getElementById('rtFlows'),M=document.getElementById('rtMarks'),H=document.getElementById('rtHits');
+  function cx(c){return X0+(c-1)*CW}            // borde izquierdo de la columna c (1..12)
+
+  // Encabezados de años y semestres
+  for(var y=1;y<=6;y++){tx(G,cx(2*y-1)+CW,22,'AÑO '+y,'yr')}
+  for(var c=1;c<=12;c++){tx(G,cx(c)+CW/2,42,'Sem '+c,'semh');if(c>1&&c%2===1)el('line',{x1:cx(c),x2:cx(c),y1:50,y2:436,stroke:'var(--line)','stroke-dasharray':'3 4'},G)}
+  // Carriles
+  var LL=[['pre','Pregrado','Electrónica o Eléctrica'],['esp','Especialización','Aprendizaje Automático mediante IA'],['mae','Maestría','Automatización Industrial'],['doc','Doctorado','Ingeniería – Automática']];
+  LL.forEach(function(l){var y=LANES[l[0]];el('rect',{x:8,y:y,width:1188,height:LH-6,rx:10,'class':'lane-bg'},G);tx(G,18,y+34,l[1],'lane-lbl','start');tx(G,18,y+52,l[2],'lane-sub','start')});
+
+  function bar(lane,c1,c2,cls,lines,txtCls){
+    var y=LANES[lane]+22,x=cx(c1)+3,w=(c2-c1+1)*CW-6;
+    el('rect',{x:x,y:y,width:w,height:46,rx:9,'class':'bar '+cls},B);
+    var n=(lines||[]).length;
+    (lines||[]).forEach(function(s,i){tx(B,x+w/2,y+(n===1?27:20)+i*15,s,'chip-t '+(txtCls||'on-dark'))});
+  }
+  // Pregrado: semestres 7 a 10
+  bar('pre',1,1,'b-pre',['Libre elección','Esp 01 · 02']);
+  bar('pre',2,2,'b-pre',['Libre elección','Esp 03 · 08']);
+  bar('pre',3,3,'b-pre',['Libre elección','Esp 04']);
+  bar('pre',4,4,'b-pre',['Trabajo de grado','Esp 06 · 09']);
+  // Especialización: cursada anticipadamente + semestre de equivalencias
+  bar('esp',1,4,'b-ghost',['7 asignaturas · 28 créditos cursados desde el pregrado'],'on-surf');
+  bar('esp',5,5,'b-esp',['Equivalencias','Art. 51'],'on-light');
+  // Maestría articulada
+  bar('mae',6,8,'b-ghost-m',['Maestría articulada al doctorado','Art. 50'],'on-surf');
+  // Doctorado
+  var D=[[6,'Sem. I','2 asignaturas'],[7,'Sem. II','Proyecto'],[8,'Examen de','calificación'],[9,'Tesis','Sem. III'],[10,'Tesis','Pasantía'],[11,'Tesis','Sem. IV'],[12,'Sustentación','']];
+  D.forEach(function(d){bar('doc',d[0],d[0],'b-doc',[d[1],d[2]])});
+
+  // Flujos normativos
+  function flow(d,lbl,lx,ly,anchor){el('path',{d:d,'class':'flow'},F);if(lbl)tx(F,lx,ly,lbl,'flow-t',anchor||'middle')}
+  for(var k=1;k<=4;k++){var fx=cx(k)+CW/2;flow('M'+fx+' '+(LANES.pre+68)+' L'+fx+' '+(LANES.esp+22))}
+  tx(F,cx(2)+CW,LANES.pre+90,'Libre elección y trabajo de grado (Ac. 034, Art. 47; Ac. 033, Art. 9)','flow-t');
+  flow('M'+(cx(5)+CW-3)+' '+(LANES.esp+45)+' C'+(cx(6)+24)+' '+(LANES.esp+45)+','+(cx(6)-14)+' '+(LANES.doc+40)+','+(cx(6)+3)+' '+(LANES.doc+45),'Tránsito · Art. 17',cx(6)-8,LANES.esp+90,'end');
+  flow('M'+(cx(6)+CW/2)+' '+(LANES.doc+22)+' L'+(cx(6)+CW/2)+' '+(LANES.mae+68),'',0,0);
+  flow('M'+(cx(8)+CW/2)+' '+(LANES.doc+22)+' L'+(cx(8)+CW/2)+' '+(LANES.mae+68),'Examen = tesis de maestría',cx(8)+CW/2+6,LANES.mae+90,'start');
+
+  // Títulos
+  function mark(lane,c,label){
+    var x=cx(c)+CW-10,y=LANES[lane]+11;
+    el('path',{d:'M'+x+' '+(y-8)+' L'+(x+8)+' '+y+' L'+x+' '+(y+8)+' L'+(x-8)+' '+y+' Z',fill:'var(--rojo)','class':'mk'},M);
+    tx(M,x-12,y+4,label,'mk-t','end');
+  }
+  mark('pre',4,'Ingeniero(a)');mark('esp',5,'Especialista');mark('mae',8,'Magíster');mark('doc',12,'Doctor(a)');
+
+  // Datos por semestre
+  var PROG={
+    ele:{n:'Ingeniería Electrónica',cr:161,tg:'4100885',note:'Ingeniería Electrónica: 161 créditos, 33 de libre elección y trabajo de grado de 6 créditos con la opción «Cursos en Posgrado» (4100885), sujeta a los prerrequisitos de la agrupación Trabajo de Grado.'},
+    elc:{n:'Ingeniería Eléctrica',cr:164,tg:'4100874',note:'Ingeniería Eléctrica: 164 créditos, 33 de libre elección y trabajo de grado de 6 créditos con la opción «Cursos en Posgrado» (4100874); para inscribirla se debe haber aprobado el Taller Integrador de Ingeniería Eléctrica (4201272).'}
+  };
+  var prog='ele';
+  var S={
+    1:{k:'Año 1 · Pregrado, 7.º semestre',t:'Arrancar la especialización desde la libre elección',a:['Inscribir como libre elección Esp 01 Fundamentos de Ingeniería de Datos y Big Data y Esp 02 Introducción al Aprendizaje de Máquina (8 créditos).','Solicitar al Comité Asesor de la especialización el cupo para estudiantes de pregrado.'],n:'Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 034/2023, Art. 13 par. 6'},
+    2:{k:'Año 1 · Pregrado, 8.º semestre',t:'Fundamentos profundos y control',a:['Libre elección: Esp 03 Redes Neuronales y Aprendizaje Profundo y Esp 08 Aprendizaje por Refuerzo, la elegible más cercana al control automático.','Cuidar el PAPA: el 10 % mejor accede a admisión automática y a la beca de Grado de Honor.'],n:'Ac. 070/2009 CA, Arts. 1–8 y 24'},
+    3:{k:'Año 2 · Pregrado, 9.º semestre',t:'Cerrar la libre elección y preparar la admisión',a:['Libre elección: Esp 04 Despliegue de Modelos y Agentes (20 de los 33 créditos de libre elección quedan en la especialización).','Presentar la admisión anticipada a la especialización para la modalidad de asignaturas de posgrado.','Acordar con un grupo de investigación el tutor y el tema de la tesis doctoral en Automática.'],n:'Ac. 026/2012 CA, Art. 17 · Res. 035/2014 VRA, Art. 2'},
+    4:{k:'Año 2 · Pregrado, 10.º semestre',t:'Trabajo de grado con asignaturas de posgrado',a:['Trabajo de grado «Cursos en Posgrado» ({TG}): Esp 06 IoT Cognitivo y Esp 09 Física e IA.','Al terminar, el estudiante ha cursado las 7 asignaturas de la especialización (28 créditos).','Grado de {N}.'],n:'Ac. 034/2023, Art. 47 par. 1 · Ac. 033/2007, Art. 10'},
+    5:{k:'Año 3 · Especialización',t:'Equivalencias y título de especialista',a:['Matrícula en la especialización y solicitud de equivalencia de los 28 créditos ya cursados; sin tope porcentual por ser asignaturas de la UNAL.','En este último semestre, solicitar el tránsito al Doctorado en Ingeniería – Automática y acreditar inglés B1.','Avanzar el anteproyecto de tesis con el tutor.','Título de especialista.'],n:'Ac. 034/2023, Arts. 17 y 51 · Res. 035/2014 VRA, Arts. 17–18'},
+    6:{k:'Año 3 · Doctorado, 1.ª matrícula',t:'Entrar al doctorado con la maestría articulada',a:['Solicitar la admisión a la Maestría en Automatización Industrial articulada, sin examen; se abren dos historias académicas.','Seminario I y dos asignaturas elegibles, que cuentan para maestría y doctorado.'],n:'Ac. 034/2023, Arts. 20, 49 y 50'},
+    7:{k:'Año 4 · Doctorado, 2.ª matrícula',t:'Proyecto de tesis',a:['Seminario II y Proyecto de tesis (debe inscribirse a más tardar en la tercera matrícula).','Una asignatura elegible.'],n:'Ac. 034/2023, Arts. 22, 27 y 45 par. 4'},
+    8:{k:'Año 4 · Doctorado, 3.ª matrícula',t:'Examen de calificación y título de magíster',a:['Examen de calificación doctoral: aprobado, equivale a la tesis de la maestría articulada.','Dos asignaturas elegibles para completar los créditos de asignaturas del doctorado.','Título de magíster en Ingeniería – Automatización Industrial.'],n:'Ac. 034/2023, Arts. 31 y 50 par. 4'},
+    9:{k:'Año 5 · Doctorado',t:'Tesis doctoral',a:['Desarrollo de la tesis y Seminario III.','Primer artículo en revista indexada.'],n:'Ac. 034/2023, Art. 20'},
+    10:{k:'Año 5 · Doctorado',t:'Pasantía de investigación',a:['Desarrollo de la tesis.','Pasantía en un grupo internacional para fortalecer la tesis y las publicaciones.'],n:'Plan del doctorado'},
+    11:{k:'Año 6 · Doctorado',t:'Resultados y publicaciones',a:['Desarrollo de la tesis y Seminario IV.','Artículos derivados de la tesis.'],n:'Ac. 034/2023, Art. 20'},
+    12:{k:'Año 6 · Doctorado',t:'Sustentación',a:['Entrega y sustentación de la tesis doctoral.','Título de doctor(a) en Ingeniería – Automática.'],n:'Ac. 034/2023, Art. 8'}
+  };
+  var det=document.getElementById('semDetail'),sel=null;
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function fill(s){return s.replace('{TG}',PROG[prog].tg).replace('{N}','ingeniero(a) — '+PROG[prog].n)}
+  function render(c){
+    if(!c){det.innerHTML='<div class="k">¿Cómo leer la ruta?</div><h3 style="margin-top:4px">Seleccione un semestre</h3><p>Cada columna es un semestre contado desde el séptimo de pregrado. Las barras punteadas indican créditos cursados por anticipado desde otro nivel; las líneas rojas, el mecanismo normativo que los conecta; y los rombos, los títulos. Seleccione una columna para ver qué inscribir y qué norma lo respalda.</p>';return}
+    var s=S[c];
+    det.innerHTML='<div class="k">'+esc(s.k)+'</div><h3 style="margin-top:4px">'+esc(s.t)+'</h3><ul>'+s.a.map(function(a){return'<li>'+esc(fill(a))+'</li>'}).join('')+'</ul><p class="norm">Norma: '+esc(s.n)+'</p>';
+  }
+  for(var c2=1;c2<=12;c2++){(function(c){
+    var r=el('rect',{x:cx(c),y:50,width:CW,height:386,'class':'col-hit',tabindex:'0',role:'button','aria-label':'Semestre '+c},H);
+    function go(){if(sel===c){sel=null;r.classList.remove('sel');render(null);return}
+      [].forEach.call(H.querySelectorAll('.sel'),function(x){x.classList.remove('sel')});sel=c;r.classList.add('sel');render(c)}
+    r.addEventListener('click',go);
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  })(c2)}
+  render(null);
+
+  // Selector de programa
+  var note=document.getElementById('progNote'),btns=[].slice.call(document.querySelectorAll('.prog-sel button'));
+  function setProg(p){prog=p;btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-prog')===p?'true':'false')});note.textContent=PROG[p].note;render(sel)}
+  btns.forEach(function(b){b.addEventListener('click',function(){setProg(b.getAttribute('data-prog'))})});
+  setProg('ele');
 })();
 </script>
 </body>
