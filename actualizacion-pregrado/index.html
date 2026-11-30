@@ -60,6 +60,8 @@ header.hero{background:linear-gradient(180deg,#eaf1e1 0%,#f6f8f2 100%);padding:4
 .eyebrow{display:block;font-family:var(--head-font);font-size:.86rem;font-weight:700;letter-spacing:.06em;color:var(--eyebrow);margin-bottom:10px}
 .rule{display:block;width:56px;height:3px;background:var(--verde);border-radius:2px;margin:16px 0 18px}
 .hero p.lead{font-size:1.1rem;max-width:880px;color:var(--body)}
+.hero ol.lead-list{font-size:1.1rem;max-width:880px;color:var(--body);margin:6px 0 0;padding-left:1.6em;list-style:lower-roman}
+.hero ol.lead-list li{margin:4px 0}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .pill{display:inline-flex;align-items:center;font-size:.86rem;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--head);background:var(--surface);font-weight:700}
 .pill.soft{font-weight:400;color:var(--muted)}
@@ -227,13 +229,13 @@ svg.dim .edge.on{stroke-width:4}
 .prog-sel button{appearance:none;border:0;background:none;font:inherit;font-weight:700;font-size:.9rem;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
 .prog-sel button[aria-pressed="true"]{background:var(--verde-lia);color:#fff}
 .cmp{display:grid;gap:10px;margin-top:18px}
-.cmp-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:.9rem}
+.cmp-row{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;font-size:.9rem}
 .cmp-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .cmp-bar span{display:grid;place-items:center;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
 .c-pre{background:#565a5c}.c-esp{background:#94b43b;color:#1c1f1b !important}.c-mae{background:#617627}.c-doc{background:#3f5e1c}
 @media (max-width:560px){.cmp-row{grid-template-columns:1fr}}
 .rt-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
-.rt{display:grid;grid-template-columns:repeat(18,150px);font-size:.8rem;width:max-content}
+.rt{display:grid;grid-template-columns:repeat(15,150px);font-size:.8rem;width:max-content}
 .rt-yr{padding:8px 10px;font-family:var(--head-font);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-right:1px solid var(--line)}
 .rt-yr.r{color:#fff;background:var(--verde-lia)}
 .rt-h{appearance:none;border:0;border-right:1px solid var(--line);border-top:1px solid var(--line);background:var(--surface);font:inherit;text-align:left;padding:8px 10px;cursor:pointer;color:var(--head)}
@@ -270,7 +272,7 @@ svg.dim .edge.on{stroke-width:4}
 #semDetail .lanes{margin:10px 0 0;padding:0;list-style:none;font-size:.9rem}
 #semDetail .lanes li{margin:3px 0}
 #semDetail .callout{margin-top:12px}
-@media (max-width:560px){.rt{grid-template-columns:repeat(18,136px)}}
+@media (max-width:560px){.rt{grid-template-columns:repeat(15,136px)}}
 #semDetail{margin-top:18px}
 #semDetail .k{font-family:var(--head-font);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
 #semDetail ul{margin:8px 0 0;padding-left:18px}
@@ -300,7 +302,12 @@ footer a{color:#d9e7b3}
     <span class="eyebrow">Propuesta al Comité Asesor · Ingeniería Electrónica · Noviembre de 2026</span>
     <h1>Propuesta de Ruta Optimizada Ing. Electrónica + Especialista + Magister + Doctor → Línea Automática e IA</h1>
     <span class="rule" aria-hidden="true"></span>
-    <p class="lead">Ingeniería de Datos reemplaza a Teoría de Aprendizaje de Máquina y Fundamentos de Inteligencia Artificial reemplaza a Teoría de Señales, ambas como obligatorias del componente disciplinar. El cambio conserva los fundamentos de inferencia, aprendizaje y señales, no altera los créditos del plan y articula el pregrado con la Especialización en Aprendizaje Automático mediante IA.</p>
+    <p class="lead">Propuesta de ruta optimizada:</p>
+    <ol class="lead-list">
+      <li>Cambio de materias obligatorias → Datos + IA.</li>
+      <li>Cambio de materias optativas de Computación + Datos + IA → Micro-credenciales.</li>
+      <li>Conexión con posgrados (Especialización + Maestría + Doctorado).</li>
+    </ol>
     <div class="meta">
       <span class="pill">161 créditos del plan sin cambios</span>
       <span class="pill">Agrupación Ingeniería Electrónica: 34 créditos</span>
@@ -894,9 +901,9 @@ footer a{color:#d9e7b3}
   <div class="band">
     <div class="wrap">
       <span class="eyebrow">Ruta optimizada</span>
-      <h2>¿Cómo pasar de ingeniero a doctor en Automática en unos seis años?</h2>
+      <h2>¿Cómo llegar a doctor en Automática en 7,5 años y no en 12?</h2>
       <span class="rule" aria-hidden="true"></span>
-      <p class="sub">Ruta para un estudiante que inicia el séptimo semestre de Ingeniería Electrónica o Eléctrica. El pregrado está diseñado para 10 semestres, así que desde el séptimo quedan dos años (7.º a 10.º); si se optimiza a 9 semestres, ese tramo se reduce a un año y medio. Encadena la Especialización en Aprendizaje Automático mediante IA, la Maestría en Ingeniería – Automatización Industrial y el Doctorado en Ingeniería – Automática, aprovechando la libre elección, el trabajo de grado con asignaturas de posgrado, las equivalencias sin tope entre posgrados y el doctorado con maestría articulada que permite el Acuerdo 034 de 2023 del Consejo Superior Universitario.</p>
+      <p class="sub">Ruta para un estudiante de Ingeniería Electrónica o Eléctrica que completa el pregrado en 8 semestres (4 años) en lugar de 10, con unos 20 créditos por semestre, y desde el sexto semestre encadena la Especialización en Aprendizaje Automático mediante IA, la Maestría en Ingeniería – Automatización Industrial y el Doctorado en Ingeniería – Automática. Aprovecha la libre elección, el trabajo de grado con asignaturas de posgrado, las equivalencias sin tope entre posgrados y el doctorado con maestría articulada que permite el Acuerdo 034 de 2023 del Consejo Superior Universitario.</p>
       <div class="prog-sel" role="group" aria-label="Programa de pregrado">
         <button type="button" data-prog="ele" aria-pressed="true">Ingeniería Electrónica</button>
         <button type="button" data-prog="elc" aria-pressed="false">Ingeniería Eléctrica</button>
@@ -904,14 +911,14 @@ footer a{color:#d9e7b3}
       <p class="note" id="progNote"></p>
 
       <div class="cmp" aria-label="Comparación de duración">
-        <div class="cmp-row"><b>Ruta tradicional · 9 años</b>
-          <div class="cmp-bar"><span class="c-pre" style="width:22.2%">Pregrado 2</span><span class="c-esp" style="width:11.1%">Esp. 1</span><span class="c-mae" style="width:22.2%">Maestría 2</span><span class="c-doc" style="width:44.5%">Doctorado 4</span></div></div>
-        <div class="cmp-row"><b>Ruta optimizada · 6 años</b>
-          <div class="cmp-bar" style="width:66.7%"><span class="c-pre" style="width:33.3%">Pregrado + Esp.</span><span class="c-esp" style="width:8.3%">Esp.</span><span class="c-doc" style="width:58.4%">Doctorado con maestría articulada</span></div></div>
+        <div class="cmp-row"><b>Ruta tradicional · 12 años</b>
+          <div class="cmp-bar"><span class="c-pre" style="width:41.67%">Pregrado 5</span><span class="c-esp" style="width:8.33%">Esp. 1</span><span class="c-mae" style="width:16.67%">Maestría 2</span><span class="c-doc" style="width:33.33%">Doctorado 4</span></div></div>
+        <div class="cmp-row"><b>Ruta optimizada · 7,5 años</b>
+          <div class="cmp-bar" style="width:62.5%"><span class="c-pre" style="width:53.33%">Pregrado 4</span><span class="c-esp" style="width:6.67%">Esp. 0,5</span><span class="c-mae" style="width:20%">Maestría 1,5</span><span class="c-doc" style="width:20%">Doctorado +1,5</span></div></div>
       </div>
-      <p class="note">Años contados desde el séptimo semestre de pregrado. La ruta tradicional supone cada programa en su duración nominal y sin reconocimientos.</p>
+      <p class="note">Años contados desde el ingreso al pregrado; la ruta tradicional supone cada programa en su duración nominal y sin reconocimientos. En la optimizada el doctorado dura 3 años (6 matrículas) y sus primeros 1,5 años cuentan también para la maestría articulada (Ac. 034/2023, Arts. 49 y 50). Con todas las elegibles reconocidas por equivalencia (Art. 51), el tiempo lo fija la tesis: al menos el 50 % de los 100 a 120 créditos del doctorado (Art. 8), es decir 50 a 60 créditos o 2.400 a 2.880 horas de trabajo (Art. 15). El acuerdo no fija una duración mínima: el piso teórico es 2,5 años (5 matrículas, unos 15 créditos de tesis por semestre); 3 años dejan margen para el examen de calificación, los artículos y la evaluación de los jurados.</p>
 
-      <p class="note"><b>Malla completa y ruta en un solo gráfico.</b> Cada columna es un semestre: del 1.º al 10.º de Ingeniería Electrónica, luego la especialización y las siete matrículas del doctorado; dentro de cada columna las asignaturas se agrupan por nivel de formación. Desplácese horizontalmente para recorrer la ruta.</p>
+      <p class="note"><b>Malla completa y ruta en un solo gráfico.</b> Cada columna es un semestre: del 1.º al 8.º de Ingeniería Electrónica, luego la especialización y las seis matrículas del doctorado; dentro de cada columna las asignaturas se agrupan por nivel de formación. Desplácese horizontalmente para recorrer la ruta.</p>
       <div class="rt-f" id="rtFilters" role="group" aria-label="Resaltar por tipo de asignatura">
         <button type="button" data-f="ob" aria-pressed="false"><i style="background:var(--surface-2);border-left:4px solid var(--gris)"></i>Obligatoria</button>
         <button type="button" data-f="op" aria-pressed="false"><i style="background:var(--surface);border:1px dashed var(--line-strong);border-left:4px solid var(--edge-weak)"></i>Optativa</button>
@@ -925,7 +932,7 @@ footer a{color:#d9e7b3}
       <div class="rt-wrap">
         <div class="rt" id="rt" role="group" aria-label="Malla de Ingeniería Electrónica y ruta optimizada hasta el doctorado"></div>
       </div>
-      <p class="note">Borde punteado verde: asignatura de la especialización cursada durante el pregrado como libre elección o trabajo de grado. La ubicación de las obligatorias por semestre se infiere de sus prerrequisitos en la proforma 2026 (solo Teoría de Señales en sexto está confirmada); optativas y libre elección se reparten para equilibrar la carga: 100 obligatorias + 28 optativas + 33 libre elección (20 de ellas en la especialización) = 161 créditos.</p>
+      <p class="note">Borde punteado verde: asignatura de la especialización cursada durante el pregrado como libre elección o trabajo de grado. La malla del plan oficial (10 semestres, panel 1) se comprime a 8 semestres de 19 a 22 créditos respetando los prerrequisitos y correquisitos de la proforma 2026: 100 obligatorias + 28 optativas + 33 libre elección (20 de ellas en la especialización) = 161 créditos.</p>
       <div class="card" id="semDetail" aria-live="polite"></div>
     </div>
   </div>
@@ -961,7 +968,7 @@ footer a{color:#d9e7b3}
         <div class="callout"><b>Doble uso de créditos.</b> Ninguna norma revisada dice si una asignatura de posgrado que ya sirvió para el título de pregrado (libre elección o trabajo de grado) puede reconocerse para el título de especialista. Si no se permite, la especialización toma dos semestres y la ruta se alarga un semestre.</div>
         <div class="callout"><b>Planes anteriores a la reforma.</b> Los planes publicados de la maestría (Ac. 144/2008 CA, 4 seminarios, 52 créditos) y del doctorado (Ac. 112/2016 CA, 135 créditos, 8 semestres) no se ajustan aún a los topes del Ac. 034 (máximo 2 seminarios en maestría; 100 a 120 créditos en doctorado). Su reestructuración puede cambiar los créditos de la ruta.</div>
         <div class="callout"><b>Articulación formal.</b> El título de maestría por equivalencia exige que maestría y doctorado estén articulados (misma Facultad y campo de conocimiento, Art. 49). Hay que confirmar que la Maestría en Automatización Industrial y el Doctorado en Automática lo estén.</div>
-        <div class="callout"><b>Requisitos y cargas.</b> Falta verificar el PAPA y el avance mínimos del Ac. 026/2012 CA, la carga máxima por semestre en posgrado (Ac. 008/2008) y si la Res. 035/2014 sigue vigente frente al reglamento que anuncia el Ac. 034. Las reglas del Ac. 034 aplican a admitidos desde 2024-2S.</div>
+        <div class="callout"><b>Requisitos y cargas.</b> Falta verificar que el pregrado admita cargas de 19 a 22 créditos por semestre para completar el plan en 8 semestres (Ac. 008/2008 CSU), y el PAPA y el avance mínimos del Ac. 026/2012 CA, la carga máxima por semestre en posgrado (Ac. 008/2008) y si la Res. 035/2014 sigue vigente frente al reglamento que anuncia el Ac. 034. Las reglas del Ac. 034 aplican a admitidos desde 2024-2S.</div>
       </div>
       <p class="note">Fuentes: Ac. 034/2023 CSU (con modificaciones del Ac. 9/2024), Ac. 033/2007 CSU, Ac. 070/2009 CA, Res. 035/2014 VRA, Guía de Estudiantes y Tutores de la Dirección Nacional de Posgrados (2022), páginas de la Facultad de Ingeniería y Arquitectura de la maestría y el doctorado, y las proformas de Acuerdo 2026 de Ingeniería Electrónica e Ingeniería Eléctrica.</p>
     </div>
@@ -1094,64 +1101,57 @@ footer a{color:#d9e7b3}
   var prog='ele',sel=null,grp=null,filt=null;
   // Detalle de la ruta (semestres 7.º de pregrado en adelante)
   var S={
-    1:{k:'Año 1 · Pregrado, 7.º semestre',t:'Arrancar la especialización desde la libre elección',a:['Inscribir como libre elección Esp 01 Fundamentos de Ingeniería de Datos y Big Data y Esp 02 Introducción al Aprendizaje de Máquina (8 créditos).','Solicitar al Comité Asesor de la especialización el cupo para estudiantes de pregrado.'],n:'Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 034/2023, Art. 13 par. 6'},
-    2:{k:'Año 1 · Pregrado, 8.º semestre',t:'Fundamentos profundos y control',a:['Libre elección: Esp 03 Redes Neuronales y Aprendizaje Profundo y Esp 08 Aprendizaje por Refuerzo, la elegible más cercana al control automático.','Cuidar el PAPA: el 10 % mejor accede a admisión automática y a la beca de Grado de Honor.'],n:'Ac. 070/2009 CA, Arts. 1–8 y 24'},
-    3:{k:'Año 2 · Pregrado, 9.º semestre',t:'Cerrar la libre elección y preparar la admisión',a:['Libre elección: Esp 04 Despliegue de Modelos y Agentes (20 de los 33 créditos de libre elección quedan en la especialización).','Presentar la admisión anticipada a la especialización para la modalidad de asignaturas de posgrado.','Acordar con un grupo de investigación el tutor y el tema de la tesis doctoral en Automática.'],n:'Ac. 026/2012 CA, Art. 17 · Res. 035/2014 VRA, Art. 2'},
-    4:{k:'Año 2 · Pregrado, 10.º semestre',t:'Trabajo de grado con asignaturas de posgrado',a:['Trabajo de grado «Cursos en Posgrado» ({TG}): Esp 06 IoT Cognitivo y Esp 09 Física e IA.','Al terminar, el estudiante ha cursado las 7 asignaturas de la especialización (28 créditos).','Grado de {N}.'],n:'Ac. 034/2023, Art. 47 par. 1 · Ac. 033/2007, Art. 10'},
-    5:{k:'Año 3 · Especialización',t:'Equivalencias y título de especialista',a:['Matrícula en la especialización y solicitud de equivalencia de los 28 créditos ya cursados; sin tope porcentual por ser asignaturas de la UNAL.','En este último semestre, solicitar el tránsito al Doctorado en Ingeniería – Automática y acreditar inglés B1.','Avanzar el anteproyecto de tesis con el tutor.','Título de especialista.'],n:'Ac. 034/2023, Arts. 17 y 51 · Res. 035/2014 VRA, Arts. 17–18'},
-    6:{k:'Año 3 · Doctorado, 1.ª matrícula',t:'Entrar al doctorado con la maestría articulada',a:['Solicitar la admisión a la Maestría en Automatización Industrial articulada, sin examen; se abren dos historias académicas.','Seminario I y dos asignaturas elegibles, que cuentan para maestría y doctorado.'],n:'Ac. 034/2023, Arts. 20, 49 y 50'},
-    7:{k:'Año 4 · Doctorado, 2.ª matrícula',t:'Proyecto de tesis',a:['Seminario II y Proyecto de tesis (debe inscribirse a más tardar en la tercera matrícula).','Una asignatura elegible.'],n:'Ac. 034/2023, Arts. 22, 27 y 45 par. 4'},
-    8:{k:'Año 4 · Doctorado, 3.ª matrícula',t:'Examen de calificación y título de magíster',a:['Examen de calificación doctoral: aprobado, equivale a la tesis de la maestría articulada.','Dos asignaturas elegibles para completar los créditos de asignaturas del doctorado.','Título de magíster en Ingeniería – Automatización Industrial.'],n:'Ac. 034/2023, Arts. 31 y 50 par. 4'},
-    9:{k:'Año 5 · Doctorado',t:'Tesis doctoral',a:['Desarrollo de la tesis y Seminario III.','Primer artículo en revista indexada.'],n:'Ac. 034/2023, Art. 20'},
-    10:{k:'Año 5 · Doctorado',t:'Pasantía de investigación',a:['Desarrollo de la tesis.','Pasantía en un grupo internacional para fortalecer la tesis y las publicaciones.'],n:'Plan del doctorado'},
-    11:{k:'Año 6 · Doctorado',t:'Resultados y publicaciones',a:['Desarrollo de la tesis y Seminario IV.','Artículos derivados de la tesis.'],n:'Ac. 034/2023, Art. 20'},
-    12:{k:'Año 6 · Doctorado',t:'Sustentación',a:['Entrega y sustentación de la tesis doctoral.','Título de doctor(a) en Ingeniería – Automática.'],n:'Ac. 034/2023, Art. 8'}
+    1:{k:'Año 3 · Pregrado, 6.º semestre',t:'Arrancar la especialización desde la libre elección',a:['Inscribir como libre elección Esp 01 Fundamentos de Ingeniería de Datos y Big Data y Esp 02 Introducción al Aprendizaje de Máquina (8 créditos), justo después de Teoría de Aprendizaje de Máquina.','Solicitar al Comité Asesor de la especialización el cupo para estudiantes de pregrado.'],n:'Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 034/2023, Art. 13 par. 6'},
+    2:{k:'Año 4 · Pregrado, 7.º semestre',t:'Aprendizaje profundo, refuerzo y despliegue',a:['Libre elección: Esp 03 Redes Neuronales y Aprendizaje Profundo, Esp 08 Aprendizaje por Refuerzo y Esp 04 Despliegue de Modelos y Agentes; así 20 de los 33 créditos de libre elección quedan en la especialización.','Presentar la admisión anticipada a la especialización para la modalidad de asignaturas de posgrado.','Cuidar el PAPA: el 10 % mejor accede a admisión automática y a la beca de Grado de Honor.'],n:'Ac. 026/2012 CA, Art. 17 · Ac. 070/2009 CA, Arts. 1–8 y 24 · Res. 035/2014 VRA, Art. 2'},
+    3:{k:'Año 4 · Pregrado, 8.º semestre',t:'Trabajo de grado con asignaturas de posgrado',a:['Trabajo de grado «Cursos en Posgrado» ({TG}): Esp 06 IoT Cognitivo y Esp 09 Física e IA.','Al terminar, el estudiante ha cursado las 7 asignaturas de la especialización (28 créditos).','Acordar con un grupo de investigación el tutor y el tema de la tesis doctoral en Automática.','Grado de {N}.'],n:'Ac. 034/2023, Art. 47 par. 1 · Ac. 033/2007, Art. 10'},
+    4:{k:'Año 5 · Especialización',t:'Equivalencias y título de especialista',a:['Matrícula en la especialización y solicitud de equivalencia de los 28 créditos ya cursados; sin tope porcentual por ser asignaturas de la UNAL.','En este último semestre, solicitar el tránsito al Doctorado en Ingeniería – Automática y acreditar inglés B1.','Avanzar el anteproyecto de tesis con el tutor.','Título de especialista.'],n:'Ac. 034/2023, Arts. 17 y 51 · Res. 035/2014 VRA, Arts. 17–18'},
+    5:{k:'Año 5 · Doctorado, 1.ª matrícula',t:'Entrar al doctorado con la maestría articulada',a:['Solicitar la admisión a la Maestría en Automatización Industrial articulada, sin examen; se abren dos historias académicas.','Solicitar la equivalencia de las asignaturas elegibles con las ya cursadas en la especialización, sin tope porcentual.','Seminario I y Proyecto de tesis (6 créditos).'],n:'Ac. 034/2023, Arts. 20, 27, 49, 50 y 51'},
+    6:{k:'Año 6 · Doctorado, 2.ª matrícula',t:'Arrancar la tesis',a:['Seminario II.','Con el proyecto aprobado, inscribir la Tesis: la aprobación del proyecto es su prerrequisito.','Preparar el artículo o el documento inédito que exige el examen de calificación.'],n:'Ac. 034/2023, Arts. 20, 27 par. 1 y 31'},
+    7:{k:'Año 6 · Doctorado, 3.ª matrícula',t:'Examen de calificación y título de magíster',a:['Examen de calificación doctoral: aprobado, equivale a la tesis de la maestría articulada.','Avance de la tesis.','Título de magíster en Ingeniería – Automatización Industrial.'],n:'Ac. 034/2023, Arts. 31 y 50 par. 4'},
+    8:{k:'Año 7 · Doctorado, 4.ª matrícula',t:'Tesis y pasantía',a:['Tesis y Seminario III.','Pasantía en un grupo internacional para fortalecer la tesis y las publicaciones.'],n:'Ac. 034/2023, Art. 20'},
+    9:{k:'Año 7 · Doctorado, 5.ª matrícula',t:'Resultados y publicaciones',a:['Tesis y Seminario IV.','Artículos derivados de la tesis; la tesis puede incorporar tres o más artículos publicados o aceptados.'],n:'Ac. 034/2023, Arts. 20 y 30 par. 1'},
+    10:{k:'Año 8 · Doctorado, 6.ª matrícula',t:'Sustentación',a:['Entrega de la tesis, que vale como mínimo el 50 % de los créditos del doctorado, y sustentación ante al menos tres jurados, uno de ellos externo.','Título de doctor(a) en Ingeniería – Automática.'],n:'Ac. 034/2023, Arts. 8 y 46'}
   };
   function c(t,n,cr,s,g){return{t:t,n:n,cr:cr,s:s||'',g:g||''}}
   function ob(n,cr,s,g){return c('ob',n,cr,s,g)}
   function op(n,cr,s){return c('op',n,cr,s)}
   function le(cr){return c('le','Libre elección',cr)}
   function es(n,s,g){return c('esp',n,4,s,g)}
-  var NP='Proforma del Acuerdo 2026 de Ingeniería Electrónica · semestre inferido de los prerrequisitos';
+  var NP='Proforma del Acuerdo 2026 de Ingeniería Electrónica · malla comprimida a 8 semestres respetando prerrequisitos y correquisitos';
   var COLS=[
-    {h:'Semestre 1',cr:17,pre:[ob('Cálculo Diferencial',4,'1000004-Z'),ob('Física: Mecánica',4,'1000019-Z'),ob('Introducción a la Ingeniería Electrónica',3,'4201470'),ob('Fundamentos de Programación',3,'4200910'),op('Optativa Ciencias Sociales, Económicas y Administrativas',3,'p. ej. Constitución y Democracia (4100888)')],
+    {h:'Semestre 1',cr:20,pre:[ob('Cálculo Diferencial',4,'1000004-Z'),ob('Física: Mecánica',4,'1000019-Z'),ob('Introducción a la Ingeniería Electrónica',3,'4201470'),ob('Fundamentos de Programación',3,'4200910'),ob('Economía General',3,'4100599'),op('Optativa Ciencias Sociales, Económicas y Administrativas',3,'p. ej. Constitución y Democracia (4100888)')],
      d:{k:'Pregrado · 1.er semestre',t:'Ciencias básicas y programación',a:[],n:NP}},
     {h:'Semestre 2',cr:19,pre:[ob('Álgebra Lineal',4,'1000003-Z'),ob('Cálculo Integral',4,'1000005-Z'),ob('Física: Electricidad y Magnetismo',4,'1000017-Z'),ob('Circuitos y Dispositivos',4,'4100715'),ob('Estructuras de Datos',3,'4100548')],
      d:{k:'Pregrado · 2.º semestre',t:'Circuitos y estructuras de datos',a:[],n:NP}},
-    {h:'Semestre 3',cr:22,pre:[ob('Cálculo Vectorial',4,'1000006-Z'),ob('Ecuaciones Diferenciales',4,'1000007-Z'),ob('Electrónica Analógica I',4,'4100719'),ob('Sistemas Digitales',4,'4100721'),ob('Circuitos Electrónicos',3,'4200502'),ob('Economía General',3,'4100599')],
+    {h:'Semestre 3',cr:19,pre:[ob('Cálculo Vectorial',4,'1000006-Z'),ob('Ecuaciones Diferenciales',4,'1000007-Z'),ob('Electrónica Analógica I',4,'4100719'),ob('Sistemas Digitales',4,'4100721'),ob('Circuitos Electrónicos',3,'4200502')],
      d:{k:'Pregrado · 3.er semestre',t:'Electrónica analógica y digital',a:[],n:NP}},
-    {h:'Semestre 4',cr:18,pre:[ob('Campos Electromagnéticos',4,'4100714'),ob('Señales y Sistemas',4,'4100889'),ob('Estructuras Computacionales',4,'4100901'),ob('Electrónica Analógica II',3,'4201153'),ob('Probabilidad y Estadística',3,'1000013-Z')],
+    {h:'Semestre 4',cr:22,pre:[ob('Campos Electromagnéticos',4,'4100714'),ob('Señales y Sistemas',4,'4100889'),ob('Estructuras Computacionales',4,'4100901'),ob('Electrónica Analógica II',3,'4201153'),ob('Probabilidad y Estadística',3,'1000013-Z'),op('Optativa Ciencias Básicas',4,'Termodinámica y Mecánica de Fluidos (4100855) u Oscilaciones, Ondas y Óptica (1000020-Z)')],
      d:{k:'Pregrado · 4.º semestre',t:'Señales, campos y probabilidad',a:[],n:NP}},
-    {h:'Semestre 5',cr:18,pre:[ob('Instrumentación Electrónica',3,'4100725'),ob('Diseño Electrónico',3,'4200504'),ob('Sistemas de Comunicaciones Electrónicas',3,'4201436'),ob('Sistemas de Comunicaciones Digitales',2,'4201435'),op('Optativa Ciencias Básicas',4,'Termodinámica y Mecánica de Fluidos (4100855) u Oscilaciones, Ondas y Óptica (1000020-Z)'),le(3)],
-     d:{k:'Pregrado · 5.º semestre',t:'Instrumentación y comunicaciones',a:[],n:NP}},
-    {h:'Semestre 6',cr:16,pre:[ob('Teoría de Señales',3,'4100905 · semestre confirmado'),ob('Sistemas Dinámicos y Control',4,'4100894'),ob('Teoría de Aprendizaje de Máquina',3,'4201150','tam'),op('Optativa Ingeniería Electrónica',3),le(3)],
-     d:{k:'Pregrado · 6.º semestre',t:'Control y aprendizaje de máquina',a:['Teoría de Aprendizaje de Máquina prepara la entrada a la ruta: su contenido corresponde a Esp 02 Introducción al Aprendizaje de Máquina.'],n:'Teoría de Señales en sexto: oficio del 15 de octubre de 2026 · '+NP}},
-    {h:'Semestre 7',cr:14,pre:[op('Optativa Ingeniería Electrónica',3),op('Optativa Ingeniería de Computación',3)],
+    {h:'Semestre 5',cr:21,pre:[ob('Instrumentación Electrónica',3,'4100725'),ob('Diseño Electrónico',3,'4200504'),ob('Sistemas de Comunicaciones Electrónicas',3,'4201436'),ob('Sistemas de Comunicaciones Digitales',2,'4201435'),ob('Teoría de Señales',3,'4100905 · en el plan oficial va en sexto'),ob('Sistemas Dinámicos y Control',4,'4100894'),ob('Teoría de Aprendizaje de Máquina',3,'4201150','tam')],
+     d:{k:'Pregrado · 5.º semestre',t:'Instrumentación, control y aprendizaje de máquina',a:['Con este semestre se completan los 94 créditos obligatorios distintos del trabajo de grado.','Teoría de Aprendizaje de Máquina prepara la entrada a la ruta: su contenido corresponde a Esp 02 Introducción al Aprendizaje de Máquina.'],n:NP}},
+    {h:'Semestre 6',cr:20,pre:[op('Optativa Ingeniería Electrónica',3),op('Optativa Ingeniería Electrónica',3),op('Optativa Ingeniería de Computación',3),le(3)],
      esp:[es('Esp 01 Fundamentos de Ingeniería de Datos y Big Data','Libre elección del pregrado','eq'),es('Esp 02 Introducción al Aprendizaje de Máquina','Libre elección del pregrado','tam eq')]},
-    {h:'Semestre 8',cr:14,pre:[op('Optativa Ingeniería Electrónica',3),op('Optativa libre entre agrupaciones',3)],
-     esp:[es('Esp 03 Redes Neuronales y Aprendizaje Profundo','Libre elección del pregrado','eq'),es('Esp 08 Aprendizaje por Refuerzo','Libre elección del pregrado','eq')]},
-    {h:'Semestre 9',cr:13,pre:[op('Optativa Ingeniería de Computación',3),op('Optativa libre entre agrupaciones',3),le(3)],
-     esp:[es('Esp 04 Despliegue de Modelos y Agentes','Libre elección del pregrado','eq')]},
-    {h:'Semestre 10',cr:10,pre:[c('tg','Trabajo de grado «Cursos en Posgrado»',6,'{TG}','tg'),le(4),c('tit','◆ Ingeniero(a)')],
+    {h:'Semestre 7',cr:20,pre:[op('Optativa Ingeniería Electrónica',3),op('Optativa libre entre agrupaciones',3),le(2)],
+     esp:[es('Esp 03 Redes Neuronales y Aprendizaje Profundo','Libre elección del pregrado','eq'),es('Esp 08 Aprendizaje por Refuerzo','Libre elección del pregrado','eq'),es('Esp 04 Despliegue de Modelos y Agentes','Libre elección del pregrado','eq')]},
+    {h:'Semestre 8',cr:20,pre:[c('tg','Trabajo de grado «Cursos en Posgrado»',6,'{TG}','tg'),op('Optativa Ingeniería de Computación',3),op('Optativa libre entre agrupaciones',3),le(4),le(4),c('tit','◆ Ingeniero(a)')],
      esp:[es('Esp 06 IoT Cognitivo','Trabajo de grado','tg eq'),es('Esp 09 Física e IA','Trabajo de grado','tg eq')]},
     {h:'Especialización',sub:'28 créditos reconocidos',esp:[c('esp','Equivalencias',28,'Art. 51 · sin tope porcentual','eq'),c('esp','Solicitud de tránsito al doctorado','','Art. 17','tr'),c('tit','◆ Especialista')],
      doc:[c('doc','Anteproyecto de tesis','','con el tutor')]},
     {h:'Doctorado 1',sub:'1.ª matrícula',mae:[c('mae','Admisión articulada sin examen','','Art. 50','art')],
-     doc:[c('doc','Ingreso por tránsito','','Art. 17','tr'),c('doc','Seminario I',4,'cuenta para ambos títulos','art'),c('doc','Dos asignaturas elegibles','','cuentan para maestría y doctorado','art')]},
-    {h:'Doctorado 2',sub:'2.ª matrícula',mae:[c('mae','Créditos compartidos','','mismos seminarios y asignaturas','art')],
-     doc:[c('doc','Seminario II',4),c('doc','Proyecto de tesis','','a más tardar en la 3.ª matrícula'),c('doc','Una asignatura elegible')]},
+     doc:[c('doc','Ingreso por tránsito','','Art. 17','tr'),c('doc','Elegibles reconocidas','','equivalencia con la especialización · Art. 51','eq'),c('doc','Seminario I',4,'cuenta para ambos títulos','art'),c('doc','Proyecto de tesis',6,'su aprobación habilita la tesis')]},
+    {h:'Doctorado 2',sub:'2.ª matrícula',mae:[c('mae','Créditos compartidos','','mismos seminarios y proyecto','art')],
+     doc:[c('doc','Seminario II',4),c('doc','Tesis','','inicio')]},
     {h:'Doctorado 3',sub:'3.ª matrícula',mae:[c('mae','Examen de calificación = tesis','','Art. 50 par. 4','exa'),c('tit','◆ Magíster')],
-     doc:[c('doc','Examen de calificación','','Art. 31','exa'),c('doc','Dos asignaturas elegibles')]},
-    {h:'Doctorado 4',sub:'4.ª matrícula',doc:[c('doc','Tesis doctoral'),c('doc','Seminario III',4),c('doc','Primer artículo indexado')]},
-    {h:'Doctorado 5',sub:'5.ª matrícula',doc:[c('doc','Tesis doctoral'),c('doc','Pasantía internacional')]},
-    {h:'Doctorado 6',sub:'6.ª matrícula',doc:[c('doc','Tesis doctoral'),c('doc','Seminario IV',4),c('doc','Artículos derivados de la tesis')]},
-    {h:'Doctorado 7',sub:'7.ª matrícula',doc:[c('doc','Sustentación de la tesis'),c('tit','◆ Doctor(a)')]}
+     doc:[c('doc','Examen de calificación','','Art. 31','exa'),c('doc','Tesis')]},
+    {h:'Doctorado 4',sub:'4.ª matrícula',doc:[c('doc','Tesis'),c('doc','Seminario III',4),c('doc','Pasantía internacional')]},
+    {h:'Doctorado 5',sub:'5.ª matrícula',doc:[c('doc','Tesis'),c('doc','Seminario IV',4),c('doc','Artículos derivados de la tesis')]},
+    {h:'Doctorado 6',sub:'6.ª matrícula',doc:[c('doc','Tesis · sustentación','','mínimo 50 % de los créditos · Art. 8'),c('tit','◆ Doctor(a)')]}
   ];
-  COLS.forEach(function(col,i){if(i>=6)col.d=S[i-5]});
-  var YR=[['Pregrado · semestres 1 a 6',6,0],['Año 1 · pregrado',2,1],['Año 2 · pregrado',2,1],['Año 3',2,1],['Año 4',2,1],['Año 5',2,1],['Año 6',2,1]];
+  COLS.forEach(function(col,i){if(i>=5)col.d=S[i-4]});
+  var YR=[['Año 1 · pregrado',2,0],['Año 2 · pregrado',2,0],['Año 3 · pregrado',2,1],['Año 4 · pregrado',2,1],['Año 5 · especialización y doctorado',2,1],['Año 6 · doctorado',2,1],['Año 7 · doctorado',2,1],['Año 8',1,1]];
   var LN=[['pre','Pregrado'],['esp','Especialización','Aprendizaje Automático mediante IA'],['mae','Maestría','Automatización Industrial'],['doc','Doctorado','Ingeniería – Automática']];
   var GD={
-    eq:'Las siete asignaturas de la especialización (28 créditos) cursadas desde el pregrado se reconocen por equivalencia al matricularse en la especialización, sin tope porcentual por ser asignaturas de la UNAL (Ac. 034/2023, Art. 51).',
+    eq:'Las siete asignaturas de la especialización (28 créditos) cursadas desde el pregrado se reconocen por equivalencia en la especialización y, como elegibles, en el doctorado, sin tope porcentual por ser asignaturas de la UNAL (Ac. 034/2023, Art. 51). Falta confirmar que un mismo crédito pueda servir para más de un título.',
     tam:'Teoría de Aprendizaje de Máquina del pregrado corresponde en contenido a Esp 02 Introducción al Aprendizaje de Máquina.',
     tg:'El trabajo de grado «Cursos en Posgrado» se cumple con dos asignaturas de la especialización (Ac. 034/2023, Art. 47 par. 1).',
     tr:'En el último semestre de la especialización se solicita el tránsito al doctorado, sin nuevo examen (Ac. 034/2023, Art. 17; Res. 035/2014 VRA, Arts. 17–18).',
@@ -1162,7 +1162,7 @@ footer a{color:#d9e7b3}
   function fill(s){return s.replace('{TG}',PROG[prog].tg).replace('{N}','ingeniero(a) — '+PROG[prog].n)}
   function label(x){return x.n+(x.cr!==''&&x.cr!=null?' · '+x.cr:'')}
   function chip(x,i){
-    var cls='ch '+x.t+(x.t==='esp'&&i<10?' ant':''),g=x.g?' data-g="'+x.g+'" tabindex="0" role="button" aria-label="'+esc(label(x))+': resaltar relacionadas"':'';
+    var cls='ch '+x.t+(x.t==='esp'&&i<8?' ant':''),g=x.g?' data-g="'+x.g+'" tabindex="0" role="button" aria-label="'+esc(label(x))+': resaltar relacionadas"':'';
     return'<div class="'+cls+'"'+g+'>'+esc(label(x))+(x.s?'<small>'+esc(fill(x.s))+'</small>':'')+'</div>';
   }
   function build(){
@@ -1170,7 +1170,7 @@ footer a{color:#d9e7b3}
     YR.forEach(function(y){h+='<div class="rt-yr'+(y[2]?' r':'')+'" style="grid-column:span '+y[1]+'">'+esc(y[0])+'</div>'});
     COLS.forEach(function(col,i){
       var sub=col.sub||(prog==='ele'?col.cr+' créditos':'Ver malla de Eléctrica');
-      if(i===9&&prog==='elc')sub='Trabajo de grado '+PROG.elc.tg;
+      if(i===7&&prog==='elc')sub='Trabajo de grado '+PROG.elc.tg;
       h+='<button type="button" class="rt-h" data-col="'+i+'" aria-pressed="false"><b>'+esc(col.h)+'</b><small>'+esc(sub)+'</small></button>';
     });
     COLS.forEach(function(col,i){
