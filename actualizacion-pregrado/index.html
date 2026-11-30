@@ -140,6 +140,8 @@ summary .ic{width:26px;height:26px;border-radius:7px;background:var(--verde-lia)
 .slist li{padding:7px 0;border-bottom:1px dashed var(--line);margin:0 !important}
 .slist li:last-child{border-bottom:0}
 .slist li.out > span:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn)}
+.olist li{padding:5px 0}
+.olist small{color:var(--muted)}
 .slist .why{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
 .unit{font-weight:700;color:var(--text);margin-top:10px;font-size:.92rem}
 .balance{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -274,6 +276,9 @@ svg.dim .edge.on{stroke-width:4}
 #semDetail .callout{margin-top:12px}
 @media (max-width:560px){.rt{grid-template-columns:repeat(15,136px)}}
 #semDetail{margin-top:18px}
+.prog ul{margin:10px 0 0;padding-left:18px;font-size:.92rem}
+.prog li{margin:6px 0}
+.prog h3{margin-top:10px}
 #semDetail .k{font-family:var(--head-font);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
 #semDetail ul{margin:8px 0 0;padding-left:18px}
 #semDetail .norm{font-size:.86rem;color:var(--muted)}
@@ -319,8 +324,7 @@ footer a{color:#d9e7b3}
 <nav class="tabs" aria-label="Paneles">
   <div class="wrap" role="tablist">
     <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="n">1</span>Actualización del pregrado</button>
-    <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false"><span class="n">2</span>Conexión con la Especialización</button>
-    <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false"><span class="n">3</span>Rutas optimizadas pregrado→posgrado</button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false"><span class="n">2</span>Rutas optimizadas pregrado→posgrado</button>
   </div>
 </nav>
 
@@ -673,7 +677,7 @@ footer a{color:#d9e7b3}
         <div class="card">
           <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 6 · 10 créditos</span>
           <ul class="req"><li>Teoría de Señales · 3 · 4100905 <em>(confirmado)</em></li><li>Sistemas Dinámicos y Control · 4 · 4100894</li><li>Teoría de Aprendizaje de Máquina · 3 · 4201150</li></ul>
-          <div class="callout"><b>Enlace con la Especialización.</b> Teoría de Aprendizaje de Máquina es la asignatura que la Especialización articula: su contenido corresponde a la Esp 02 Introducción al Aprendizaje de Máquina. Un estudiante que la aprueba puede pasar a la <a href="../index.html">Especialización en Aprendizaje Automático mediante IA</a> y, después, a la <a href="index.html#panel-3">maestría y el doctorado</a> (ruta del panel 3).</div>
+          <div class="callout"><b>Enlace con la Especialización.</b> Teoría de Aprendizaje de Máquina es la asignatura que la Especialización articula: su contenido corresponde a la Esp 02 Introducción al Aprendizaje de Máquina. Un estudiante que la aprueba puede pasar a la <a href="../index.html">Especialización en Aprendizaje Automático mediante IA</a> y, después, a la <a href="index.html#panel-3">maestría y el doctorado</a> (Rutas optimizadas).</div>
         </div>
         <div class="card">
           <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 10 · 6 créditos</span>
@@ -688,11 +692,104 @@ footer a{color:#d9e7b3}
         <p><b>Electivas de la Especialización que pueden cursarse como optativas de pregrado</b> (nombres y códigos según las solicitudes enviadas a SIA el 9 de septiembre de 2026):</p>
         <ul class="req">
           <li><b>IoT Cognitivo</b> · SIA 18010 · 3 créditos. Mejor match: Optativas en Ingeniería Electrónica, donde está Desarrollo de Sistemas IoT (4201327).</li>
-          <li><b>Principios de Desarrollo de Software con IA</b> · SIA 18009 · 3 créditos. Mejor match: Optativas en Ingeniería de Computación (Ingeniería de Software I, 4100553). Es el mismo contenido que la optativa de pregrado Desarrollo de Software con Agentes de IA, así que conviene definir una regla de homologación.</li>
+          <li><b>Principios de Desarrollo de Software con IA</b> · SIA 18009 · 3 créditos. Mejor match: Optativas en Ingeniería de Computación (Ingeniería de Software I, 4100553). Es el mismo contenido que la optativa de pregrado Introducción al Desarrollo de Software mediante IA, así que conviene definir una regla de homologación.</li>
           <li><b>Principios en Aprendizaje de Máquina Cuántico</b> · SIA 18014 · 3 créditos. Mejor match: Optativas en Ingeniería de Computación (Sistemas Inteligentes, 4101735), con Teoría de Aprendizaje de Máquina como base.</li>
           <li><b>Explicabilidad y Ética en Inteligencia Artificial</b> · SIA 18015 · 3 créditos. No tiene una agrupación disciplinar que le corresponda; encaja en los 6 créditos de libre elección.</li>
         </ul>
-        <p>Las tres optativas nuevas siguen pendientes de aprobación y sus nombres se ajustarán: Introducción a la Ingeniería de Datos (SIA 18065), Fundamentos de Inteligencia Artificial (SIA 18066) y Desarrollo de Software con Agentes de IA (SIA 18064).</p>
+        <p>De las tres optativas enviadas a SIA, Introducción a la Ingeniería de Datos (SIA 18065) y Fundamentos de Inteligencia Artificial (SIA 18066) pasan a ser obligatorias; Introducción al Desarrollo de Software mediante IA (SIA 18064) queda como optativa de Ingeniería de Computación. Sus nombres se ajustarán en SIA.</p>
+      </div>
+
+      <h3 style="margin-top:30px">¿Qué optativas tiene disponibles Ingeniería Electrónica?</h3>
+      <p class="sub">Listas de la proforma del Acuerdo 2026. Los 21 créditos optativos disciplinares se reparten en 9 de Optativas en Ingeniería Electrónica, 6 de Optativas en Ingeniería de Computación y 6 libres en cualquiera de esas dos agrupaciones o en Optativas en Ingeniería Eléctrica. En Computación la línea de IA queda con Procesamiento de Lenguaje Natural y la nueva Introducción al Desarrollo de Software mediante IA, y se retira Analítica de Datos; las demás agrupaciones se mantienen.</p>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Optativas – Ingeniería de Computación <small style="font-weight:400;color:var(--muted)">· 6 créditos exigidos</small></h3>
+          <ul class="slist olist">
+            <li><span>Análisis y Diseño de Algoritmos</span> · 3 · <small>4100549</small></li>
+            <li><span>Diseño Digital</span> · 3 · <small>4200529</small></li>
+            <li><span>Ingeniería de Software I</span> · 3 · <small>4100553</small></li>
+            <li><span>Introducción a la Optimización</span> · 4 · <small>4100866</small></li>
+            <li><span>Métodos Numéricos</span> · 4 · <small>4100887</small></li>
+            <li><span>Procesamiento y Reconocimiento de Señales</span> · 3 · <small>4200503</small><span class="st st-move">Prerrequisito → Fundamentos de IA</span></li>
+            <li><span>Sistemas de Información</span> · 3 · <small>4100550</small></li>
+            <li><span>Sistemas en Tiempo Real</span> · 3 · <small>4101137</small></li>
+            <li><span>Sistemas Inteligentes</span> · 3 · <small>4101735</small></li>
+            <li><span>Sistemas Operativos</span> · 3 · <small>4100557</small></li>
+            <li><span>Programación Orientada a Objetos</span> · 3 · <small>4200916</small></li>
+            <li><span>Electromagnetismo Computacional</span> · 3 · <small>4201151</small></li>
+            <li><span>Programación de Sistemas Linux Embebidos</span> · 3 · <small>4201152</small></li>
+            <li><span>Inferencia Estadística</span> · 4 · <small>4200883</small></li>
+            <li class="out"><span>Analítica de Datos</span> · 3 · <small>4200807</small><span class="st st-out">Se retira</span><span class="why">La cubre la nueva obligatoria Ingeniería de Datos.</span></li>
+            <li><span>Criptografía y Seguridad</span> · 4 · <small>4200890</small></li>
+            <li><span>Minería de Datos</span> · 3 · <small>4101392</small></li>
+            <li><span>Sistemas de Información Geográfica</span> · 3 · <small>4200265</small></li>
+            <li><span>Procesamiento de Lenguaje Natural</span> · 3 · <small>4201329</small><span class="st st-keep">Se mantiene · línea IA</span><span class="why">Prerrequisito → Fundamentos de IA</span></li>
+            <li><span>Diseño Digital con SoC FPGA: Síntesis de Alto Nivel</span> · 3 · <small>4201433</small></li>
+            <li><span>Introducción al Desarrollo de Software mediante IA</span> · 3 · <small>SIA 18064</small><span class="st st-new">Nueva</span><span class="why">Antes «Desarrollo de Software con Agentes de IA». Prerrequisito: Ingeniería de Datos. Nombre por ajustar en SIA.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Optativas – Ingeniería Electrónica <small style="font-weight:400;color:var(--muted)">· 9 créditos exigidos</small></h3>
+          <ul class="slist olist">
+            <li><span>Automatización Industrial</span> · 3 · <small>4101138</small></li>
+            <li><span>Diseño de Filtros Óptimos</span> · 3 · <small>4200528</small></li>
+            <li><span>Electromedicina</span> · 3 · <small>4101688</small></li>
+            <li><span>Modelado y Simulación</span> · 3 · <small>4101135</small></li>
+            <li><span>Procesamiento Digital de Imágenes</span> · 3 · <small>4101134</small><span class="st st-move">Prerrequisito → Fundamentos de IA</span></li>
+            <li><span>Procesamiento Digital de Señales</span> · 3 · <small>4101133</small><span class="st st-move">Prerrequisito → Fundamentos de IA</span></li>
+            <li><span>Robótica</span> · 3 · <small>4101136</small></li>
+            <li><span>Redes de Datos y Computadoras</span> · 3 · <small>4201434</small></li>
+            <li><span>Diseño de Redes Inalámbricas</span> · 3 · <small>4201432</small></li>
+            <li><span>Propagación Electromagnética</span> · 3 · <small>4201270</small></li>
+            <li><span>Desarrollo de Sistemas IoT</span> · 3 · <small>4201327</small></li>
+            <li><span>Diseño y Verificación de Sistemas Digitales</span> · 3 · <small>4201328</small></li>
+            <li><span>Diseño Avanzado de PCBs: Sistemas de Alta Velocidad e Integración SoC</span> · 3 · <small>4201431</small></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Optativas – Ingeniería Eléctrica <small style="font-weight:400;color:var(--muted)">· solo en los 6 créditos libres</small></h3>
+          <ul class="slist olist">
+            <li><span>Circuitos Eléctricos</span> · 4 · <small>4100716</small></li>
+            <li><span>Generación de Energía Eléctrica</span> · 3 · <small>4100722</small></li>
+            <li><span>Máquinas I</span> · 4 · <small>4100728</small></li>
+            <li><span>Instalaciones Eléctricas</span> · 3 · <small>4100723</small></li>
+            <li><span>Sistemas de Distribución</span> · 3 · <small>4100730</small></li>
+            <li><span>Máquinas II</span> · 4 · <small>4100729</small></li>
+            <li><span>Análisis de Sistemas de Potencia Eléctrica</span> · 3 · <small>4100713</small></li>
+            <li><span>Sistemas de Transmisión</span> · 3 · <small>4100727</small></li>
+            <li><span>Subestaciones Eléctricas</span> · 3 · <small>4100895</small></li>
+            <li><span>Protección de Sistemas Eléctricos</span> · 3 · <small>4201271</small></li>
+            <li><span>Aislamiento Eléctrico</span> · 3 · <small>4101140</small></li>
+            <li><span>Descargas Eléctricas Atmosféricas</span> · 4 · <small>4101317</small></li>
+            <li><span>Confiabilidad de Sistemas Eléctricos</span> · 4 · <small>4101581</small></li>
+            <li><span>Calidad de la Potencia</span> · 4 · <small>4100891</small></li>
+            <li><span>Instalaciones Industriales</span> · 3 · <small>4100724</small></li>
+            <li><span>Transitorios Electromagnéticos</span> · 4 · <small>4100731</small></li>
+            <li><span>EPOT – Electrónica de Potencia</span> · 3 · <small>4100718</small></li>
+            <li><span>EPOT – Accionamientos</span> · 4 · <small>4100854</small></li>
+            <li><span>Generación Eléctrica con Fuentes de Energía No Convencional</span> · 3 · <small>4200808</small></li>
+            <li><span>Mercados de Energía</span> · 3 · <small>4100893</small></li>
+            <li><span>Optimización</span> · 3 · <small>4101141</small></li>
+            <li><span>Taller Integrador de Ingeniería Eléctrica</span> · 3 · <small>4201272</small></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Optativas de fundamentación <small style="font-weight:400;color:var(--muted)">· 7 créditos</small></h3>
+          <div class="unit">Ciencias Básicas · 4 créditos exigidos</div>
+          <ul class="slist olist">
+            <li><span>Física: Oscilaciones, Ondas y Óptica</span> · 4 · <small>1000020-Z</small></li>
+            <li><span>Termodinámica y Mecánica de Fluidos</span> · 4 · <small>4100855</small></li>
+          </ul>
+          <div class="unit">Ciencias Sociales, Económicas y Administrativas · 3 créditos optativos (además de Economía General)</div>
+          <ul class="slist olist">
+            <li><span>Constitución y Democracia</span> · 3 · <small>4100888</small></li>
+            <li><span>Gestión de Proyectos</span> · 3 · <small>4100602</small></li>
+            <li><span>Fundamentos Sociológicos y Antropológicos</span> · 3 · <small>4100623</small></li>
+            <li><span>Humanidades</span> · 3 · <small>4100712</small></li>
+            <li><span>Planeación Estratégica de Tecnología de Información</span> · 3 · <small>4101554</small></li>
+            <li><span>Gestión de Procesos Organizacionales</span> · 3 · <small>4101555</small></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -789,7 +886,7 @@ footer a{color:#d9e7b3}
         <div class="layer"><b>Interfaz</b>Experiencia de usuario, humano en el bucle.<div class="who"><span class="tag t-dsa">Optativa DSA</span></div></div>
         <div class="layer"><b>Operación</b>CI/CD, observabilidad, evaluación continua y monitoreo.<div class="who"><span class="tag t-id">Ing. de Datos</span><span class="tag t-fia">Fund. IA</span><span class="tag t-dsa">Optativa DSA</span></div></div>
       </div>
-      <p class="note">DSA: optativa «Desarrollo de Software con Agentes de Inteligencia Artificial» (SIA 18064), en la agrupación «Optativas – Ingeniería de Computación».</p>
+      <p class="note">DSA: optativa «Introducción al Desarrollo de Software mediante IA» (SIA 18064), en la agrupación «Optativas – Ingeniería de Computación».</p>
 
       <h3 style="margin-top:30px">¿Qué competencias se fortalecen?</h3>
       <div class="grid g3" style="margin-top:16px">
@@ -820,10 +917,11 @@ footer a{color:#d9e7b3}
             <tr><td>Optativas – Ingeniería Electrónica</td><td>4101134 Procesamiento Digital de Imágenes y 4101133 Procesamiento Digital de Señales: prerrequisito 4100905</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial, que conserva el núcleo de Teoría de Señales (por validar con los profesores de cada asignatura)</td></tr>
             <tr><td>Optativas – Ingeniería de Computación</td><td>4200503 Procesamiento y Reconocimiento de Señales: prerrequisito 4100905</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial</td></tr>
             <tr><td>Optativas – Ingeniería de Computación</td><td>4201329 Procesamiento de Lenguaje Natural: prerrequisito 4201150</td><td>Cambiar el prerrequisito a Fundamentos de Inteligencia Artificial</td></tr>
-            <tr><td>Optativas – Ingeniería de Computación</td><td>No incluida</td><td><span class="add">Agregar «Desarrollo de Software con Agentes de Inteligencia Artificial»</span> (SIA 18064) · 3 · NO · prerrequisito Ingeniería de Datos</td></tr>
+            <tr><td>Optativas – Ingeniería de Computación</td><td>No incluida</td><td><span class="add">Agregar «Introducción al Desarrollo de Software mediante IA»</span> (SIA 18064) · 3 · NO · prerrequisito Ingeniería de Datos</td></tr>
+            <tr><td>Optativas – Ingeniería de Computación</td><td>4200807 Analítica de Datos · 3 · NO</td><td><span class="del">Retirar</span>: su contenido lo cubre la nueva obligatoria Ingeniería de Datos</td></tr>
             <tr><td>Art. 2 · Régimen de transición</td><td>Parágrafos 1 y 2 heredados de los Acuerdos 13 de 2026 y 14 de 2024</td><td>Nuevo parágrafo: quien haya aprobado Teoría de Aprendizaje de Máquina la acredita por Ingeniería de Datos, y quien haya aprobado Teoría de Señales la acredita por Fundamentos de Inteligencia Artificial</td></tr>
             <tr><td>Considerandos</td><td>Mejorar la flexibilidad y la articulación con otros planes</td><td>Agregar la actualización en datos e IA y la articulación con la Especialización en Aprendizaje Automático mediante IA</td></tr>
-            <tr><td>Agrupación Trabajo de Grado</td><td>4100885 Cursos en Posgrado</td><td>Sin cambio en el texto. Es el puente hacia la Especialización (ver panel 2)</td></tr>
+            <tr><td>Agrupación Trabajo de Grado</td><td>4100885 Cursos en Posgrado</td><td>Sin cambio en el texto. Es el puente hacia la Especialización (ver Rutas optimizadas)</td></tr>
             <tr><td>Errata</td><td>Ciencias Sociales…: «tres (6)»</td><td>«seis (6)»</td></tr>
           </tbody>
         </table>
@@ -832,66 +930,6 @@ footer a{color:#d9e7b3}
         <div class="callout"><b>Formatos SIA por actualizar.</b> Los formatos 18065 (Introducción a la Ingeniería de Datos) y 18066 (Fundamentos de Inteligencia Artificial) se enviaron como optativas, con Teoría de Aprendizaje de Máquina como correquisito. Hay que cambiarlos a obligatorias de la agrupación Ingeniería Electrónica, ajustar los requisitos e incorporar los módulos que conservan el núcleo de las asignaturas salientes.</div>
         <div class="callout"><b>Propuesta previa por reorganizar.</b> El formato SIA 18236 (Ingeniería de Inteligencia Artificial) proponía reemplazar solo Teoría de Señales. Sus contenidos quedan distribuidos entre las dos nuevas obligatorias y la optativa de desarrollo con agentes. También falta confirmar los requisitos vigentes de Teoría de Aprendizaje de Máquina: la proforma y el formato de 2025 no coinciden.</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================================================= PANEL 2 -->
-<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-  <div class="band">
-    <div class="wrap">
-      <span class="eyebrow">Articulación</span>
-      <h2>¿Cómo se conecta el pregrado con la Especialización en Aprendizaje Automático mediante IA?</h2>
-      <span class="rule" aria-hidden="true"></span>
-      <p class="sub">La especialización tiene 28 créditos en dos semestres: cuatro asignaturas obligatorias de 4 créditos, encadenadas desde los datos hasta el despliegue, y 12 créditos elegibles. El primer semestre lleva tres obligatorias y una elegible; el segundo, una obligatoria y tres elegibles. Seleccione una asignatura para ver sus conexiones.</p>
-
-      <div class="diagram-wrap">
-        <svg class="diagram" id="dg" viewBox="0 0 1120 600" role="img" aria-labelledby="dgTitle dgDesc">
-          <title id="dgTitle">Mapa de conexiones entre el pregrado y la especialización</title>
-          <desc id="dgDesc">Tres asignaturas del pregrado y la opción de grado Cursos en Posgrado conectan con las cuatro obligatorias y las ocho elegibles de la especialización.</desc>
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-          </defs>
-          <text class="colhead" x="20" y="28">PREGRADO · INGENIERÍA ELECTRÓNICA</text>
-          <text class="colhead" x="400" y="28">ESPECIALIZACIÓN · OBLIGATORIAS</text>
-          <text class="colhead" x="800" y="28">ESPECIALIZACIÓN · ELEGIBLES</text>
-          <rect class="frame" x="384" y="44" width="726" height="540" rx="16"/>
-          <text class="frame-label" x="400" y="574">Opción de grado «Cursos en Posgrado» (4100885): créditos de la especialización cursados desde el pregrado</text>
-          <g id="edges"></g>
-          <g id="chain"></g>
-          <g id="nodes"></g>
-        </svg>
-      </div>
-      <div class="legend">
-        <span><i></i>Correspondencia alta</span>
-        <span><i class="m"></i>Correspondencia media</span>
-        <span><i class="w"></i>Base parcial</span>
-        <span>— Cadena de las obligatorias</span>
-      </div>
-      <div class="card" id="detail" aria-live="polite"></div>
-    </div>
-  </div>
-
-  <div class="band alt">
-    <div class="wrap">
-      <span class="eyebrow">Profundización</span>
-      <h2>¿Qué introduce el pregrado y qué profundiza la especialización?</h2>
-      <span class="rule" aria-hidden="true"></span>
-      <div class="scroll">
-        <table class="tbl">
-          <thead><tr><th>Pregrado</th><th>Especialización</th><th>Qué agrega la especialización</th></tr></thead>
-          <tbody>
-            <tr><td>Ingeniería de Datos</td><td>01 Fundamentos de Ingeniería de Datos y Big Data</td><td>Procesamiento distribuido y por flujo, arquitecturas en la nube, versionado y linaje de datos para modelos en producción.</td></tr>
-            <tr><td>Ingeniería de Datos</td><td>02 Introducción al Aprendizaje de Máquina</td><td>Fundamentos matemáticos completos y diagnóstico de por qué falla un modelo, no solo constatar que falla.</td></tr>
-            <tr><td>Fundamentos de IA</td><td>03 Redes Neuronales y Aprendizaje Profundo</td><td>Fundamentos de grandes modelos de lenguaje, ajuste fino y entrenamiento distribuido.</td></tr>
-            <tr><td>Fundamentos de IA</td><td>07 Visión por Computador · 12 Procesamiento de Lenguaje Natural</td><td>Profundización por modalidad: transformadores de visión, RAG con agentes razonadores y proyectos integradores.</td></tr>
-            <tr><td>Fundamentos de IA</td><td>06 IoT Cognitivo</td><td>Series de tiempo de sensores llevadas al borde, aprendizaje embebido y radio cognitiva.</td></tr>
-            <tr><td>Fundamentos de IA · Optativa DSA</td><td>04 Despliegue de Modelos y Agentes Inteligentes</td><td>MLOps de ciclo completo, servicio en la nube y en el borde, agentes con herramientas, seguridad y regulación.</td></tr>
-            <tr><td>Optativa DSA</td><td>05 Principios de Desarrollo de Software con IA</td><td>Contenido muy cercano: conviene definir una regla de homologación para no repetir la asignatura.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Sin antecedente directo en el pregrado: 08 Aprendizaje por Refuerzo, 09 Física e IA, 10 Aprendizaje de Máquina Cuántico y 11 Explicabilidad y Ética en IA. Son las elegibles que más amplían el perfil del egresado.</p>
     </div>
   </div>
 </section>
@@ -939,6 +977,43 @@ footer a{color:#d9e7b3}
 
   <div class="band alt">
     <div class="wrap">
+      <span class="eyebrow">Programas de la ruta</span>
+      <h2>¿Qué aporta cada posgrado y cómo se conecta con el pregrado?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="grid g3">
+        <div class="card prog">
+          <span class="tag" style="background:var(--verde);color:#1c1f1b">Especialista · 0,5 años en la ruta</span>
+          <h3>Especialización en Aprendizaje Automático mediante IA</h3>
+          <ul>
+            <li><b>Plan:</b> 28 créditos en dos semestres; cuatro obligatorias de 4 créditos encadenadas de los datos al despliegue (01 Ingeniería de Datos y Big Data, 02 Aprendizaje de Máquina, 03 Redes Neuronales y Aprendizaje Profundo, 04 Despliegue de Modelos y Agentes) y 12 créditos elegibles.</li>
+            <li><b>Desde el pregrado:</b> Ingeniería de Datos prepara 01 y 02; Fundamentos de IA, 03, 04, 06 IoT Cognitivo, 07 Visión y 12 Lenguaje Natural; la optativa de desarrollo de software con IA se acerca a 05, por lo que hay que definir su homologación.</li>
+            <li><b>En la ruta:</b> sus siete asignaturas se cursan desde el pregrado (libre elección y trabajo de grado) y se reconocen por equivalencia; solo queda un semestre de matrícula.</li>
+          </ul>
+        </div>
+        <div class="card prog">
+          <span class="tag" style="background:#617627;color:#fff">Magíster · 1,5 años, dentro del doctorado</span>
+          <h3>Maestría en Ingeniería – Automatización Industrial</h3>
+          <ul>
+            <li><b>Plan:</b> maestría de investigación; el plan publicado (Ac. 144/2008 CA) tiene 52 créditos y cuatro seminarios. El Ac. 034/2023 fija 46 a 54 créditos, máximo dos seminarios y tesis de al menos el 35 %.</li>
+            <li><b>En la ruta:</b> no se cursa por separado. Se abre articulada en la primera matrícula del doctorado, sin examen; comparte seminarios, proyecto y elegibles, y el examen de calificación aprobado equivale a su tesis.</li>
+            <li><b>Por confirmar:</b> que esté formalmente articulada con el Doctorado en Automática (misma Facultad y campo de conocimiento).</li>
+          </ul>
+        </div>
+        <div class="card prog">
+          <span class="tag" style="background:#3f5e1c;color:#fff">Doctor(a) · 3 años en la ruta</span>
+          <h3>Doctorado en Ingeniería – Automática</h3>
+          <ul>
+            <li><b>Plan:</b> el plan publicado (Ac. 112/2016 CA) tiene 135 créditos en 8 semestres. El Ac. 034/2023 fija 100 a 120 créditos con una tesis de al menos el 50 %.</li>
+            <li><b>En la ruta:</b> ingreso por tránsito desde la especialización; las elegibles se reconocen con las asignaturas de la especialización; quedan los seminarios I a IV, el proyecto de tesis, el examen de calificación y la tesis, en 6 matrículas.</li>
+            <li><b>Vínculo temático:</b> control, aprendizaje por refuerzo e IoT cognitivo conectan la especialización con la línea de Automática e IA.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
       <span class="eyebrow">Mecanismos</span>
       <h2>¿Qué normas hacen posible la ruta?</h2>
       <span class="rule" aria-hidden="true"></span>
@@ -959,7 +1034,7 @@ footer a{color:#d9e7b3}
     </div>
   </div>
 
-  <div class="band">
+  <div class="band alt">
     <div class="wrap">
       <span class="eyebrow">Riesgos</span>
       <h2>¿Qué hay que confirmar antes de ofrecer la ruta?</h2>
@@ -995,7 +1070,7 @@ footer a{color:#d9e7b3}
     try{history.replaceState(null,'','#'+id)}catch(e){}
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})})});
-  if(location.hash==='#panel-2'||location.hash==='#panel-3')show(location.hash.slice(1));
+  if(location.hash==='#panel-3')show('panel-3');
 
   /* ---------- Expandir / contraer desplegables ---------- */
   var tbtn=document.getElementById('toggleAll'),dets=[].slice.call(document.querySelectorAll('#panel-1 .acc details'));
@@ -1003,89 +1078,6 @@ footer a{color:#d9e7b3}
   tbtn.addEventListener('click',function(){var open=!dets.every(function(d){return d.open});dets.forEach(function(d){d.open=open});sync()});
   dets.forEach(function(d){d.addEventListener('toggle',sync)});
 
-  /* ---------- Diagrama ---------- */
-  var NS='http://www.w3.org/2000/svg';
-  var N={
-    ID:{x:20,y:70,w:270,h:78,cls:'preg',t:'Ingeniería de Datos',s:'Obligatoria · reemplaza TAM',
-        d:'Capa de datos y aprendizaje estadístico: modelado, almacenamiento, canalizaciones con calidad, inferencia, características y modelos clásicos. Conserva el núcleo de Teoría de Aprendizaje de Máquina.'},
-    FIA:{x:20,y:200,w:270,h:78,cls:'preg',t:'Fundamentos de IA',s:'Obligatoria · reemplaza Teoría de Señales',
-        d:'De la señal al sistema de IA desplegado: representación de señales, redes profundas para imagen, series y lenguaje, transformadores, RAG, agentes, evaluación y despliegue. Conserva el núcleo de Teoría de Señales.'},
-    DSA:{x:20,y:330,w:270,h:78,cls:'preg',t:'Desarrollo de Software con Agentes',s:'Optativa · SIA 18064',
-        d:'Arquitectura de software, pruebas, contenedores, CI/CD y desarrollo dirigido por especificación con agentes de IA y MCP.'},
-    CP:{x:20,y:470,w:270,h:78,cls:'preg',t:'Cursos en Posgrado',s:'Opción de grado · 4100885',
-        d:'Permite cursar asignaturas de la especialización como opción de grado. Con las nuevas obligatorias, el estudiante llega con la base que la especialización supone.'},
-    E01:{x:400,y:70,w:280,h:66,cls:'obl',t:'01 Ing. de Datos y Big Data',s:'Obligatoria · 4 C · semestre 1',
-        d:'Adquisición, procesamiento, almacenamiento y gestión de datos en entornos distribuidos y en la nube.'},
-    E02:{x:400,y:180,w:280,h:66,cls:'obl',t:'02 Intro. al Aprendizaje de Máquina',s:'Obligatoria · 4 C · semestre 1',
-        d:'Aprendizaje supervisado y no supervisado, validación y principios estadísticos.'},
-    E03:{x:400,y:290,w:280,h:66,cls:'obl',t:'03 Redes Neuronales y Aprend. Profundo',s:'Obligatoria · 4 C · semestre 1',
-        d:'Perceptrón multicapa, redes convolucionales, modelos secuenciales, atención y fundamentos de LLM.'},
-    E04:{x:400,y:420,w:280,h:66,cls:'obl',t:'04 Despliegue de Modelos y Agentes',s:'Obligatoria · 4 C · semestre 2',
-        d:'MLOps, servicio en nube y borde, RAG, agentes con herramientas, evaluación, observabilidad y seguridad.'}
-  };
-  var EL=[['E05','05 Desarrollo de Software con IA'],['E06','06 IoT Cognitivo'],['E07','07 Visión por Computador'],['E08','08 Aprendizaje por Refuerzo'],
-          ['E09','09 Física e IA'],['E10','10 Aprend. de Máquina Cuántico'],['E11','11 Explicabilidad y Ética en IA'],['E12','12 Procesamiento de Lenguaje Natural']];
-  var ED={E05:'Ciclo de vida del software con agentes: especificación, pruebas, verificación y CI/CD.',E06:'IoT con IA embebida, protocolos, aprendizaje para sensores y radio cognitiva.',
-          E07:'Procesado de imágenes, redes convolucionales, transformadores de visión y despliegue.',E08:'Procesos de decisión de Markov, métodos tabulares, Deep Q-Learning y Actor-Critic.',
-          E09:'Simulación física, métodos numéricos y modelos informados por física (PINNs).',E10:'Qubits, codificación de datos, circuitos parametrizados y modelos híbridos.',
-          E11:'LIME, SHAP, saliencia, sesgo algorítmico, equidad y marcos regulatorios.',E12:'Modelos codificador y decodificador, LLM, RAG y agentes basados en LLM.'};
-  EL.forEach(function(e,i){N[e[0]]={x:800,y:70+i*52,w:300,h:40,cls:'ele',t:e[1],s:'',d:ED[e[0]]}});
-
-  var E=[ // [desde, hacia, intensidad]
-    ['ID','E01','strong'],['ID','E02','strong'],['ID','E11','weak'],
-    ['FIA','E03','strong'],['FIA','E07','mid'],['FIA','E12','mid'],['FIA','E06','mid'],['FIA','E04','weak'],
-    ['DSA','E05','strong'],['DSA','E04','mid']
-  ];
-  var LBL={strong:'alta',mid:'media',weak:'parcial'};
-  var gE=document.getElementById('edges'),gN=document.getElementById('nodes'),gC=document.getElementById('chain'),svg=document.getElementById('dg');
-  function el(tag,attrs,parent){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n}
-
-  E.forEach(function(e){
-    var a=N[e[0]],b=N[e[1]];
-    var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,dx=Math.max(70,(x2-x1)*.45);
-    el('path',{d:'M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+','+(x2-dx)+' '+y2+','+x2+' '+y2,'class':'edge '+e[2],'data-a':e[0],'data-b':e[1]},gE);
-  });
-  [['E01','E02'],['E02','E03'],['E03','E04']].forEach(function(p){
-    var a=N[p[0]],b=N[p[1]],cx=a.x+a.w/2;
-    el('path',{d:'M'+cx+' '+(a.y+a.h)+' L'+cx+' '+(b.y-4),'class':'chain','marker-end':'url(#ah)',style:'color:var(--gris)'},gC);
-  });
-  el('path',{d:'M'+(N.CP.x+N.CP.w)+' '+(N.CP.y+N.CP.h/2)+' L384 '+(N.CP.y+N.CP.h/2),'class':'edge weak','data-a':'CP','data-b':'FRAME','style':'stroke:var(--rojo);opacity:.8'},gE);
-
-  Object.keys(N).forEach(function(k){
-    var n=N[k],g=el('g',{'class':'node '+n.cls,'data-k':k,tabindex:'0',role:'button','aria-label':n.t},gN);
-    el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:10},g);
-    if(n.s){
-      var t1=el('text',{x:n.x+14,y:n.y+n.h/2-3},g);t1.textContent=n.t;t1.setAttribute('font-weight','700');
-      var t2=el('text',{x:n.x+14,y:n.y+n.h/2+16,'class':'sm'},g);t2.textContent=n.s;
-    }else{
-      var t=el('text',{x:n.x+14,y:n.y+n.h/2+5},g);t.textContent=n.t;t.setAttribute('font-size','13');
-    }
-    g.addEventListener('click',function(){select(k)});
-    g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(k)}});
-  });
-
-  var detail=document.getElementById('detail'),current=null;
-  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-  function clear(){[].forEach.call(svg.querySelectorAll('.on'),function(x){x.classList.remove('on')})}
-  function select(k){
-    if(current===k){current=null;svg.classList.remove('dim');clear();renderDefault();return}
-    current=k;svg.classList.add('dim');clear();
-    svg.querySelector('.node[data-k="'+k+'"]').classList.add('on');
-    var links=[];
-    [].forEach.call(gE.querySelectorAll('.edge'),function(p){
-      var a=p.getAttribute('data-a'),b=p.getAttribute('data-b');
-      if(a===k||b===k){p.classList.add('on');var o=a===k?b:a;var nn=svg.querySelector('.node[data-k="'+o+'"]');if(nn)nn.classList.add('on');
-        var s=(p.getAttribute('class').match(/strong|mid|weak/)||['weak'])[0];
-        links.push(o==='FRAME'?'Todas las asignaturas de la especialización (opción de grado)':N[o].t+' · correspondencia '+LBL[s]);}
-    });
-    var n=N[k];
-    detail.innerHTML='<div class="k">'+esc(n.s||'Elegible · 4 C')+'</div><h3 style="margin-top:4px">'+esc(n.t)+'</h3><p>'+esc(n.d)+'</p>'+
-      (links.length?'<b style="color:var(--text)">Conexiones</b><ul>'+links.map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ul>':'<p class="note">Sin antecedente directo en el pregrado: amplía el perfil del egresado.</p>');
-  }
-  function renderDefault(){
-    detail.innerHTML='<div class="k">Pregrado → Especialización</div><h3 style="margin-top:4px">¿Cómo leer el mapa?</h3><p>Las líneas salen de las asignaturas del pregrado hacia las de la especialización que las profundizan. Las obligatorias de la especialización forman una cadena: datos → aprendizaje de máquina → aprendizaje profundo → despliegue. El marco punteado es la opción de grado «Cursos en Posgrado». Seleccione cualquier asignatura para resaltar sus conexiones; selecciónela de nuevo para volver a la vista completa.</p>';
-  }
-  renderDefault();
 })();
 </script>
 <script>
