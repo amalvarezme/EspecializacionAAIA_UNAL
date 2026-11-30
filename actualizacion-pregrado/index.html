@@ -12,57 +12,34 @@
    títulos sans en verde, etiqueta superior + línea corta verde, bandas verde claro y tarjetas blancas. */
 @font-face{font-family:"Ancizar Sans";src:url("../fonts/ancizar_sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Ancizar Sans";src:url("../fonts/ancizar_sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Ancizar Serif";src:url("../fonts/ancizar_serif-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Ancizar Serif";src:url("../fonts/ancizar_serif-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Ancizar Sans";src:url("../fonts/ancizar_sans-black.woff2") format("woff2");font-weight:900;font-display:swap}
 
 :root{
-  --verde:#94b43b; --verde-lia:#466b3f; --oliva:#617627; --verde-prof:#3f5e1c; --rojo:#a61c31; --gris:#565a5c;
-  --bg:#ffffff; --band:#eef3ea; --band-2:#f6f7f2; --surface:#ffffff; --surface-2:#f3f6ef;
-  --line:#d8e2d5; --line-strong:#c9d3c2;
-  --text:#1e293b; --body:#334155; --muted:#5b6670;
-  --head:#466b3f; --eyebrow:#617627;
-  --accent:#466b3f; --accent-soft:rgba(148,180,59,.18);
-  --warn:#a61c31; --warn-soft:rgba(166,28,49,.08);
-  --info-soft:rgba(86,90,92,.10);
-  --edge-strong:#466b3f; --edge-mid:#7d9a3a; --edge-weak:#8f9391;
-  --shadow:0 2px 8px rgba(0,0,0,.06);
-  --shadow-lg:0 10px 28px rgba(30,41,59,.08);
-  --topbar:#4a4d4e;
+  --verde:#94b43b; --verde-lia:#466b3f; --oliva:#466b3f; --verde-prof:#466b3f; --rojo:#a61c31; --gris:#565a5c;
+  --bg:#f6f7f2; --band:#eef0e7; --band-2:#f6f7f2; --surface:#ffffff; --surface-2:#eef0e7; --surface-soft:rgba(255,255,255,.82);
+  --line:rgba(86,90,92,.22); --line-strong:rgba(86,90,92,.36);
+  --text:#1c1f1b; --body:#3d4240; --muted:#565a5c;
+  --head:#1c1f1b; --eyebrow:#466b3f;
+  --accent:#466b3f; --accent-soft:rgba(148,180,59,.20);
+  --warn:#a61c31; --warn-soft:rgba(166,28,49,.10);
+  --info-soft:rgba(86,90,92,.12);
+  --edge-strong:#466b3f; --edge-mid:#94b43b; --edge-weak:#8f9391;
+  --shadow:0 20px 50px rgba(28,31,27,.10);
+  --shadow-lg:0 20px 50px rgba(28,31,27,.10);
+  --topbar:#565a5c;
   --sans:"Ancizar Sans",Tahoma,Geneva,system-ui,sans-serif;
-  --head-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --head-font:"Ancizar Sans",Tahoma,Geneva,system-ui,sans-serif;
+  --serif:"Ancizar Serif","MS Serif","New York",Georgia,serif;
   --max:1180px;
   color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121512; --band:#172017; --band-2:#141914; --surface:#1b211b; --surface-2:#222a22;
-    --line:rgba(200,215,195,.16); --line-strong:rgba(200,215,195,.30);
-    --text:#eef1ea; --body:#cdd2cb; --muted:#a3a9a1;
-    --head:#b5d16a; --eyebrow:#a9c95a;
-    --accent:#a9c95a; --accent-soft:rgba(148,180,59,.16);
-    --warn:#e0677a; --warn-soft:rgba(224,103,122,.12); --info-soft:rgba(200,205,200,.08);
-    --edge-strong:#a9c95a; --edge-mid:#7f9c45; --edge-weak:#7b807a;
-    --shadow:0 2px 8px rgba(0,0,0,.3); --shadow-lg:0 10px 28px rgba(0,0,0,.4);
-    --topbar:#2a2d2e;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121512; --band:#172017; --band-2:#141914; --surface:#1b211b; --surface-2:#222a22;
-  --line:rgba(200,215,195,.16); --line-strong:rgba(200,215,195,.30);
-  --text:#eef1ea; --body:#cdd2cb; --muted:#a3a9a1;
-  --head:#b5d16a; --eyebrow:#a9c95a;
-  --accent:#a9c95a; --accent-soft:rgba(148,180,59,.16);
-  --warn:#e0677a; --warn-soft:rgba(224,103,122,.12); --info-soft:rgba(200,205,200,.08);
-  --edge-strong:#a9c95a; --edge-mid:#7f9c45; --edge-weak:#7b807a;
-  --shadow:0 2px 8px rgba(0,0,0,.3); --shadow-lg:0 10px 28px rgba(0,0,0,.4);
-  --topbar:#2a2d2e;
-  color-scheme:dark;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--head-font);color:var(--head);line-height:1.3;margin:0;font-weight:600}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--head);line-height:1.2;margin:0;font-weight:700}
 h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700}
 h2{font-size:clamp(1.4rem,2.6vw,1.875rem)}
 h3{font-size:1.2rem}
@@ -80,8 +57,6 @@ a{color:var(--accent)}
 
 /* Encabezado tipo LIA */
 header.hero{background:linear-gradient(180deg,#eaf1e1 0%,#f6f8f2 100%);padding:46px 0 34px;border-bottom:1px solid var(--line)}
-:root[data-theme="dark"] header.hero{background:linear-gradient(180deg,#1a2419 0%,#141914 100%)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:linear-gradient(180deg,#1a2419 0%,#141914 100%)}}
 .eyebrow{display:block;font-family:var(--head-font);font-size:.86rem;font-weight:700;letter-spacing:.06em;color:var(--eyebrow);margin-bottom:10px}
 .rule{display:block;width:56px;height:3px;background:var(--verde);border-radius:2px;margin:16px 0 18px}
 .hero p.lead{font-size:1.1rem;max-width:880px;color:var(--body)}
@@ -97,8 +72,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 .tab[aria-selected="true"]{color:var(--head);border-bottom-color:var(--verde)}
 .tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);font-size:.78rem;margin-right:6px}
 .tab[aria-selected="true"] .n{background:var(--verde-lia);color:#fff}
-.theme-btn{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
-@media (max-width:560px){.tab{padding:12px 8px 10px;font-size:.88rem}.tab .n{display:none}.theme-btn{padding:5px 9px}}
+@media (max-width:560px){.tab{padding:12px 8px 10px;font-size:.88rem}.tab .n{display:none}}
 
 /* Bandas */
 section.panel[hidden]{display:none}
@@ -141,7 +115,8 @@ summary .ic{width:26px;height:26px;border-radius:7px;background:var(--verde-lia)
 .ra b{display:inline-block;font-size:.78rem;background:var(--accent-soft);color:var(--head);border-radius:6px;padding:2px 6px;text-align:center}
 .comp-g{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--eyebrow);margin-top:10px}
 .acc-tools{display:flex;justify-content:flex-end;margin-top:10px}
-.btn-link{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--head);border-radius:999px;padding:6px 14px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.btn-link{appearance:none;display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--line-strong);background:var(--surface-soft);color:var(--text);border-radius:9px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+.btn-link:hover{border-color:var(--accent);transform:translateY(-1px)}
 
 .mods{counter-reset:m;list-style:none;padding:0 !important;margin:6px 0 0;display:grid;gap:8px}
 .mods li{counter-increment:m;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:9px 10px;border-radius:9px;background:var(--surface-2);margin:0 !important}
@@ -319,7 +294,6 @@ footer a{color:#d9e7b3}
     <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="n">1</span>Actualización del pregrado</button>
     <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false"><span class="n">2</span>Conexión con la Especialización</button>
     <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false"><span class="n">3</span>Ruta al doctorado</button>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">◐ Tema</button>
   </div>
 </nav>
 
@@ -641,6 +615,54 @@ footer a{color:#d9e7b3}
     </div>
   </div>
 
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">El plan por semestre</span>
+      <h2>¿En qué semestre se cursa cada asignatura?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">Plan de Ingeniería Electrónica según la proforma del Acuerdo de la Dirección de Área Curricular enviada por Santiago Arias (noviembre de 2026): 161 créditos, de los cuales 100 son obligatorios. El semestre de cada asignatura es una ubicación inferida de sus prerrequisitos; solo Teoría de Señales (sexto) está confirmada por el oficio del 15 de octubre. Confirmar con la malla oficial antes de presentarla al Comité Asesor.</p>
+
+      <div class="grid g3">
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 1 · 14 créditos</span>
+          <ul class="req"><li>Cálculo Diferencial · 4 · 1000004-Z</li><li>Física: Mecánica · 4 · 1000019-Z</li><li>Introducción a la Ingeniería Electrónica · 3 · 4201470</li><li>Fundamentos de Programación · 3 · 4200910</li></ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 2 · 19 créditos</span>
+          <ul class="req"><li>Álgebra Lineal · 4 · 1000003-Z</li><li>Cálculo Integral · 4 · 1000005-Z</li><li>Física: Electricidad y Magnetismo · 4 · 1000017-Z</li><li>Circuitos y Dispositivos · 4 · 4100715</li><li>Estructuras de Datos · 3 · 4100548</li></ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 3 · 22 créditos</span>
+          <ul class="req"><li>Cálculo Vectorial · 4 · 1000006-Z</li><li>Ecuaciones Diferenciales · 4 · 1000007-Z</li><li>Electrónica Analógica I · 4 · 4100719</li><li>Sistemas Digitales · 4 · 4100721</li><li>Circuitos Electrónicos · 3 · 4200502</li><li>Economía General · 3 · 4100599</li></ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 4 · 18 créditos</span>
+          <ul class="req"><li>Campos Electromagnéticos · 4 · 4100714</li><li>Señales y Sistemas · 4 · 4100889</li><li>Estructuras Computacionales · 4 · 4100901</li><li>Electrónica Analógica II · 3 · 4201153</li><li>Probabilidad y Estadística · 3 · 1000013-Z</li></ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 5 · 11 créditos</span>
+          <ul class="req"><li>Instrumentación Electrónica · 3 · 4100725</li><li>Diseño Electrónico · 3 · 4200504</li><li>Sistemas de Comunicaciones Electrónicas · 3 · 4201436</li><li>Sistemas de Comunicaciones Digitales · 2 · 4201435</li></ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 6 · 10 créditos</span>
+          <ul class="req"><li>Teoría de Señales · 3 · 4100905 <em>(confirmado)</em></li><li>Sistemas Dinámicos y Control · 4 · 4100894</li><li>Teoría de Aprendizaje de Máquina · 3 · 4201150</li></ul>
+          <div class="callout"><b>Enlace con la Especialización.</b> Teoría de Aprendizaje de Máquina es la asignatura que la Especialización articula: su contenido corresponde a la Esp 02 Introducción al Aprendizaje de Máquina. Un estudiante que la aprueba puede pasar a la <a href="../index.html">Especialización en Aprendizaje Automático mediante IA</a> y, después, a la <a href="index.html#panel-3">maestría y el doctorado</a> (ruta del panel 3).</div>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--accent-soft);color:var(--head)">Semestre 10 · 6 créditos</span>
+          <ul class="req"><li>Trabajo de Grado (4100886) · 6 · o Cursos en Posgrado (4100885)</li></ul>
+          <p>Los cursos en posgrado son la vía por la que el pregrado se conecta con la Especialización y la maestría.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Optativas (21 créditos, por aprobar)</h3>
+        <p>Por distribuir en semestres 7 a 9. Las agrupaciones existentes son Optativas en Ingeniería Electrónica (9 créditos), Optativas en Ingeniería de Computación (6) y 6 créditos libres entre las tres agrupaciones.</p>
+        <p>Las tres optativas nuevas siguen pendientes de aprobación y sus nombres se ajustarán: Introducción a la Ingeniería de Datos (SIA 18065), Fundamentos de Inteligencia Artificial (SIA 18066) y Desarrollo de Software con Agentes de IA (SIA 18064).</p>
+      </div>
+    </div>
+  </div>
+
   <div class="band alt">
     <div class="wrap">
       <span class="eyebrow">Justificación</span>
@@ -948,15 +970,6 @@ footer a{color:#d9e7b3}
   function sync(){tbtn.textContent=dets.every(function(d){return d.open})?'Contraer todo':'Expandir todo'}
   tbtn.addEventListener('click',function(){var open=!dets.every(function(d){return d.open});dets.forEach(function(d){d.open=open});sync()});
   dets.forEach(function(d){d.addEventListener('toggle',sync)});
-
-  /* ---------- Tema ---------- */
-  var root=document.documentElement;
-  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
-  document.getElementById('themeBtn').addEventListener('click',function(){
-    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
-    var next=dark?'light':'dark';root.setAttribute('data-theme',next);
-    try{localStorage.setItem('theme',next)}catch(e){}
-  });
 
   /* ---------- Diagrama ---------- */
   var NS='http://www.w3.org/2000/svg';
