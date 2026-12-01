@@ -240,6 +240,14 @@ svg.dim .edge.on{stroke-width:4}
 .cmp-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .cmp-bar span{display:grid;place-items:center;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
 .c-pre{background:#565a5c}.c-esp{background:#94b43b;color:#1c1f1b !important}.c-mae{background:#617627}.c-doc{background:#3f5e1c}
+.cmp-cost{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:.84rem;color:var(--body)}
+.cmp-cost span{white-space:nowrap}
+.cmp-cost .tot{font-weight:700;color:var(--head)}
+.cmp-row.cost{margin-top:-4px}
+.cmp-row.cost > b{font-weight:600;color:var(--muted);font-size:.82rem}
+.cmp-row.save{border-top:1px solid var(--line);padding-top:10px}
+.cmp-row.save .cmp-cost{font-size:.92rem}
+.cmp-row.save .tot{color:var(--verde-lia)}
 @media (max-width:560px){.cmp-row{grid-template-columns:1fr}}
 .rt-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
 .rt{display:grid;grid-template-columns:repeat(19,150px);font-size:.8rem;width:max-content}
@@ -901,12 +909,19 @@ footer a{color:#d9e7b3}
       </div>
       <p class="note" id="progNote"></p>
 
-      <div class="cmp" aria-label="Comparación de duración">
+      <div class="cmp" aria-label="Comparación de duración y costo de matrícula de posgrado">
         <div class="cmp-row"><b>Ruta tradicional · 12 años</b>
           <div class="cmp-bar"><span class="c-pre" style="width:41.67%">Pregrado 5</span><span class="c-esp" style="width:8.33%">Esp. 1</span><span class="c-mae" style="width:16.67%">Maestría 2</span><span class="c-doc" style="width:33.33%">Doctorado 4</span></div></div>
+        <div class="cmp-row cost"><b>Matrículas de posgrado</b>
+          <div class="cmp-cost"><span>Esp. 2 × 165</span><span>Maestría 4 × 175</span><span>Doctorado 8 × 190</span><span class="tot">= 2.550 puntos ≈ $127,7 millones</span></div></div>
         <div class="cmp-row"><b>Ruta optimizada · 9,5 años</b>
           <div class="cmp-bar" style="width:79.17%"><span class="c-pre" style="width:42.11%">Pregrado 4</span><span class="c-esp" style="width:5.26%">Esp. 0,5</span><span class="c-mae" style="width:21.05%">Maestría 2</span><span class="c-doc" style="width:31.58%">Doctorado 3</span></div></div>
+        <div class="cmp-row cost"><b>Matrículas de posgrado</b>
+          <div class="cmp-cost"><span>Esp. 1 × 165</span><span>Maestría 4 × 175</span><span>Doctorado 6 × 190</span><span class="tot">= 2.005 puntos ≈ $100,4 millones</span></div></div>
+        <div class="cmp-row save"><b>Ahorro de la ruta optimizada</b>
+          <div class="cmp-cost"><span class="tot">2,5 años</span><span>(1 de pregrado, 0,5 de especialización y 1 de doctorado)</span><span class="tot">545 puntos ≈ $27,3 millones</span><span>en matrículas de posgrado (21 % menos), sin contar el año de pregrado que se ahorra</span></div></div>
       </div>
+      <p class="note">Costos por periodo con tarifa plena, sin becas, exenciones ni descuentos: especialización 165 puntos (125 de derechos académicos, 30 administrativos y 10 de bienestar), maestría 175 (135 + 30 + 10; Ac. 204/2014 CF) y doctorado 190 (150 + 30 + 10; Ac. 205/2014 CF), más la póliza estudiantil de $26.500. Valor del punto para la matrícula de 2026-1: $49.917 (Ac. 055/2025 CSU), es decir $8.262.805, $8.761.975 y $9.510.730 por periodo. No incluye el pregrado, que depende de cada estudiante, ni el reajuste anual del punto, ni posibles reducciones en semestres de solo tesis, que no están documentadas.</p>
       <p class="note">Años contados desde el ingreso al pregrado; la ruta tradicional supone cada programa en su duración nominal y sin reconocimientos. En la optimizada, la especialización toma un solo semestre de matrícula porque la mitad de sus créditos se cursa en el pregrado; la maestría conserva sus 4 semestres (un seminario por semestre según su plan) y el doctorado se hace en 6 matrículas en lugar de 8, porque 12 de sus 20 créditos elegibles se reconocen con elegibles de la especialización; el estudiante cursa tres elegibles más en el doctorado (9 créditos) y le quedan 123 créditos, unos 20,5 por semestre. No se asume que el examen de calificación equivalga a la tesis de maestría: esa equivalencia exige programas articulados, y la articulación de estos dos no está aprobada.</p>
 
       <p class="note"><b>Malla completa y ruta en un solo gráfico.</b> Cada columna es un semestre: del 1.º al 8.º de Ingeniería Electrónica, luego la especialización, los cuatro semestres de la maestría y las seis matrículas del doctorado; dentro de cada columna las asignaturas se agrupan por nivel de formación. Desplácese horizontalmente para recorrer la ruta.</p>
