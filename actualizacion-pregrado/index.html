@@ -232,23 +232,36 @@ svg.dim .edge.on{stroke-width:4}
 #detail ul{margin:8px 0 0;padding-left:18px}
 
 /* Panel 3: ruta */
-.prog-sel{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);margin-top:14px}
-.prog-sel button{appearance:none;border:0;background:none;font:inherit;font-weight:700;font-size:.9rem;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
-.prog-sel button[aria-pressed="true"]{background:var(--verde-lia);color:#fff}
 .cmp{display:grid;gap:10px;margin-top:18px}
-.cmp-row{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;font-size:.9rem}
+.cmp-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center;font-size:.9rem}
 .cmp-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.cmp-track{min-width:0}
+.cmp-axis{position:relative;height:18px;font-size:.7rem;color:var(--muted)}
+.cmp-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.cmp-axis span:first-child{transform:none}.cmp-axis span:last-child{transform:translateX(-100%)}
+.cmp-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.8rem;color:var(--body)}
+.cmp-leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cmp-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.sumlist{margin:16px 0 0;padding-left:1.2em;font-size:.9rem;color:var(--body)}
+.sumlist li{margin:5px 0}
+.card.steps{margin-top:16px;border-left:4px solid var(--verde-lia)}
+.card.steps h3{margin-top:0}
+.card.steps p,.card.steps ol{font-size:.9rem}
+.card.steps ol{padding-left:1.3em;margin:8px 0 0}
+.card.steps li{margin:6px 0}
+.cmp-bar span.nofit{color:transparent !important}
 .cmp-bar span{display:grid;place-items:center;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
 .c-pre{background:#565a5c}.c-esp{background:#94b43b;color:#1c1f1b !important}.c-mae{background:#617627}.c-doc{background:#3f5e1c}
 .cmp-cost{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:.84rem;color:var(--body)}
-.cmp-cost span{white-space:nowrap}
+.cmp-cost span{white-space:normal}
+.cmp-cost span.tot{white-space:nowrap}
 .cmp-cost .tot{font-weight:700;color:var(--head)}
 .cmp-row.cost{margin-top:-4px}
 .cmp-row.cost > b{font-weight:600;color:var(--muted);font-size:.82rem}
 .cmp-row.save{border-top:1px solid var(--line);padding-top:10px}
 .cmp-row.save .cmp-cost{font-size:.92rem}
 .cmp-row.save .tot{color:var(--verde-lia)}
-@media (max-width:560px){.cmp-row{grid-template-columns:1fr}}
+@media (max-width:560px){.cmp-row{grid-template-columns:minmax(0,1fr);gap:4px}.cmp-row:first-child > b{display:none}}
 .rt-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
 .rt{display:grid;grid-template-columns:repeat(15,150px);font-size:.8rem;width:max-content}
 .rt-yr{padding:8px 10px;font-family:var(--head-font);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-right:1px solid var(--line)}
@@ -281,7 +294,6 @@ svg.dim .edge.on{stroke-width:4}
 .ch.rep .rp{display:block;color:var(--rojo);font-size:.7rem;font-weight:700;margin-top:2px}
 .rt[data-f] .ch{opacity:.18}
 .rt[data-f="ob"] .ch.ob,.rt[data-f="op"] .ch.op,.rt[data-f="le"] .ch.le,.rt[data-f="tg"] .ch.tg,.rt[data-f="esp"] .ch.esp,.rt[data-f="mae"] .ch.mae,.rt[data-f="doc"] .ch.doc,.rt[data-f="tit"] .ch.tit{opacity:1}
-.rt.elc .ch.ob,.rt.elc .ch.op{opacity:.3}
 .rt-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .rt-f button{appearance:none;font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--body);display:inline-flex;gap:6px;align-items:center}
 .rt-f button[aria-pressed="true"]{border-color:var(--verde-lia);box-shadow:inset 0 0 0 1px var(--verde-lia);font-weight:700;color:var(--head)}
@@ -900,27 +912,44 @@ footer a{color:#d9e7b3}
       <span class="eyebrow">Ruta optimizada</span>
       <h2>¿Cómo llegar a doctor en Automática en 7,5 años y no en 12?</h2>
       <span class="rule" aria-hidden="true"></span>
-      <p class="sub">Ruta para un estudiante de Ingeniería Electrónica o Eléctrica que completa el pregrado en 8 semestres (4 años) en lugar de 10, con unos 20 créditos por semestre, cursa en el pregrado la mitad de la Especialización en Aprendizaje Automático mediante IA y casi todas las elegibles del doctorado, termina la especialización en un semestre y pasa directo al Doctorado en Ingeniería – Automática, donde abre la Maestría en Ingeniería – Automatización Industrial articulada (Ac. 034 de 2023, Arts. 49 y 50). Así obtiene los títulos de especialista, magíster y doctor con solo 7 matrículas de posgrado. La articulación de esos dos programas aún debe aprobarse.</p>
-      <div class="prog-sel" role="group" aria-label="Programa de pregrado">
-        <button type="button" data-prog="ele" aria-pressed="true">Ingeniería Electrónica</button>
-        <button type="button" data-prog="elc" aria-pressed="false">Ingeniería Eléctrica</button>
-      </div>
-      <p class="note" id="progNote"></p>
+      <p class="sub">Ruta para un estudiante de Ingeniería Electrónica que completa el pregrado en 8 semestres (4 años) en lugar de 10, con unos 20 créditos por semestre, cursa en el pregrado la mitad de la Especialización en Aprendizaje Automático mediante IA y casi todas las elegibles del doctorado, termina la especialización en un semestre y pasa directo al Doctorado en Ingeniería – Automática, donde abre la Maestría en Ingeniería – Automatización Industrial articulada (Ac. 034 de 2023, Arts. 49 y 50). Así obtiene los títulos de especialista, magíster y doctor con solo 7 matrículas de posgrado. La articulación de esos dos programas aún debe aprobarse.</p>
+      <p class="note">Ingeniería Electrónica: 161 créditos, 33 de libre elección y trabajo de grado de 6 créditos con la opción «Cursos en Posgrado» (4100885), sujeta a los prerrequisitos de la agrupación Trabajo de Grado.</p>
 
       <div class="cmp" aria-label="Comparación de duración y costo de matrícula de posgrado">
+        <div class="cmp-row"><b style="font-weight:600;color:var(--muted);font-size:.82rem">Años desde el ingreso</b>
+          <div class="cmp-axis" aria-hidden="true"><span style="left:0.00%">0</span><span style="left:16.67%">2</span><span style="left:33.33%">4</span><span style="left:50.00%">6</span><span style="left:66.67%">8</span><span style="left:83.33%">10</span><span style="left:100.00%">12</span></div></div>
         <div class="cmp-row"><b>Ruta tradicional · 12 años</b>
-          <div class="cmp-bar"><span class="c-pre" style="width:41.67%">Pregrado 5</span><span class="c-esp" style="width:8.33%">Esp. 1</span><span class="c-mae" style="width:16.67%">Maestría 2</span><span class="c-doc" style="width:33.33%">Doctorado 4</span></div></div>
+          <div class="cmp-track"><div class="cmp-bar"><span class="c-pre" style="width:41.67%" title="Pregrado · 5 años">5</span><span class="c-esp" style="width:8.33%" title="Especialización · 1 años">1</span><span class="c-mae" style="width:16.67%" title="Maestría · 2 años">2</span><span class="c-doc" style="width:33.33%" title="Doctorado · 4 años">4</span></div><div class="cmp-leg"><span><i class="c-pre"></i>Pregrado · 5 años</span><span><i class="c-esp"></i>Especialización · 1 año</span><span><i class="c-mae"></i>Maestría · 2 años</span><span><i class="c-doc"></i>Doctorado · 4 años</span></div></div></div>
         <div class="cmp-row cost"><b>Matrículas de posgrado</b>
           <div class="cmp-cost"><span>Esp. 2 × 165</span><span>Maestría 4 × 175</span><span>Doctorado 8 × 190</span><span class="tot">= 2.550 puntos ≈ $127,7 millones</span></div></div>
         <div class="cmp-row"><b>Ruta optimizada · 7,5 años</b>
-          <div class="cmp-bar" style="width:62.5%"><span class="c-pre" style="width:53.33%">Pregrado 4</span><span class="c-esp" style="width:6.67%">Esp. 0,5</span><span class="c-mae" style="width:26.67%">Doctorado + maestría articulada 2</span><span class="c-doc" style="width:13.33%">Doctorado 1</span></div></div>
+          <div class="cmp-track"><div class="cmp-bar" style="width:62.5%"><span class="c-pre" style="width:53.33%" title="Pregrado · 4 años">4</span><span class="c-esp" style="width:6.67%" title="Especialización · 0,5 años">0,5</span><span class="c-mae" style="width:26.67%" title="Doctorado con maestría articulada · 2 años">2</span><span class="c-doc" style="width:13.33%" title="Doctorado · 1 años">1</span></div><div class="cmp-leg"><span><i class="c-pre"></i>Pregrado · 4 años</span><span><i class="c-esp"></i>Especialización · 0,5 años</span><span><i class="c-mae"></i>Doctorado con maestría articulada · 2 años</span><span><i class="c-doc"></i>Doctorado · 1 año</span></div></div></div>
         <div class="cmp-row cost"><b>Matrículas de posgrado</b>
           <div class="cmp-cost"><span>Esp. 1 × 165</span><span>Maestría articulada: sin matrícula aparte</span><span>Doctorado 6 × 190</span><span class="tot">= 1.305 puntos ≈ $65,3 millones</span></div></div>
         <div class="cmp-row save"><b>Ahorro de la ruta optimizada</b>
           <div class="cmp-cost"><span class="tot">4,5 años</span><span>(1 de pregrado, 0,5 de especialización, 2 de maestría y 1 de doctorado)</span><span class="tot">1.245 puntos ≈ $62,3 millones</span><span>en matrículas de posgrado (49 % menos), sin contar el año de pregrado que se ahorra</span></div></div>
       </div>
-      <p class="note">Costos por periodo con tarifa plena, sin becas, exenciones ni descuentos: especialización 165 puntos (125 de derechos académicos, 30 administrativos y 10 de bienestar), maestría 175 (135 + 30 + 10; Ac. 204/2014 CF) y doctorado 190 (150 + 30 + 10; Ac. 205/2014 CF), más la póliza estudiantil de $26.500. Valor del punto para la matrícula de 2026-1: $49.917 (Ac. 055/2025 CSU), es decir $8.262.805, $8.761.975 y $9.510.730 por periodo. Se supone que la maestría articulada no genera una matrícula adicional, porque el estudiante está matriculado en el doctorado; hay que confirmarlo. No incluye el pregrado, que depende de cada estudiante, ni el reajuste anual del punto. Si la articulación no se aprueba, la maestría se cursa completa antes del doctorado: 9,5 años y 2.005 puntos ≈ $100,4 millones.</p>
-      <p class="note">Años contados desde el ingreso al pregrado; la ruta tradicional supone cada programa en su duración nominal y sin reconocimientos. En la optimizada, la especialización toma un solo semestre porque la mitad de sus créditos se cursa en el pregrado; el doctorado se hace en 6 matrículas en lugar de 8, porque sus 20 créditos elegibles se reconocen con siete elegibles de la especialización cursadas desde el pregrado (21 créditos) y le quedan 115 créditos, unos 19 por semestre; y la maestría se obtiene dentro del doctorado, con los seminarios y el proyecto compartidos y el examen de calificación como tesis de maestría (Ac. 034/2023, Arts. 20, 49 y 50).</p>
+      <ul class="sumlist">
+        <li><b>Tarifa plena por periodo, sin becas ni descuentos:</b> especialización 165 puntos, maestría 175 (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=72271" target="_blank" rel="noopener">Ac. 204/2014 CF</a>) y doctorado 190 (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=72270" target="_blank" rel="noopener">Ac. 205/2014 CF</a>), más póliza de $26.500. Valores en las páginas de la <a href="https://fia.unal.edu.co/maestria/maestria-en-ingenieria-automatizacion-industrial/" target="_blank" rel="noopener">Maestría</a> y del <a href="https://fia.unal.edu.co/doctorado/doctorado-en-ingenieria-automatica/" target="_blank" rel="noopener">Doctorado</a>.</li>
+        <li><b>Valor del punto en la matrícula de 2026-1:</b> $49.917 (Ac. 055/2025 CSU). No incluye el pregrado ni el reajuste anual del punto.</li>
+        <li><b>Maestría articulada:</b> se supone que no cobra matrícula aparte, porque el estudiante está matriculado en el doctorado. Hay que confirmarlo.</li>
+        <li><b>Especialización en un semestre:</b> la mitad de sus créditos se cursa en el pregrado, como trabajo de grado y libre elección.</li>
+        <li><b>Doctorado en 6 matrículas, no 8</b> (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=86330" target="_blank" rel="noopener">Ac. 112/2016 CA</a>): sus 20 créditos elegibles se reconocen con siete elegibles de la especialización; quedan 115 créditos, unos 19 por semestre.</li>
+        <li><b>Maestría dentro del doctorado</b> (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=106491" target="_blank" rel="noopener">Ac. 034/2023 CSU</a>, Arts. 20, 49 y 50; <a href="https://fadmon.unal.edu.co/fileadmin/user_upload/facultad/acreditaci%C3%B3n/anexo21_acuerdo034de2023csu.pdf" target="_blank" rel="noopener">copia en PDF</a>): seminarios y proyecto compartidos, y el examen de calificación como tesis de maestría.</li>
+        <li><b>Si la articulación no se aprueba,</b> la maestría (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=34353" target="_blank" rel="noopener">Ac. 144/2008 CA</a>) se cursa completa antes del doctorado: 9,5 años y 2.005 puntos ≈ $100,4 millones.</li>
+      </ul>
+      <div class="card steps">
+        <h3>¿Qué hay que hacer para articular la maestría y el doctorado?</h3>
+        <p>Condiciones del Art. 49 del <a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=106491" target="_blank" rel="noopener">Ac. 034/2023 CSU</a>: maestría de investigación y doctorado de la misma Facultad y del mismo campo de investigación. La Maestría en Automatización Industrial y el Doctorado en Automática las cumplen: ambos son de la Facultad de Ingeniería y Arquitectura, del Área Curricular de Ingeniería Eléctrica, Electrónica y Computación, y comparten líneas de investigación (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=50150" target="_blank" rel="noopener">Ac. 69/2012 CF</a>). Falta el acto que los articule y el mecanismo que pide el Art. 50.</p>
+        <ol>
+          <li><b>Comité Asesor de posgrados del Área Curricular:</b> preparar la propuesta de articulación, con las equivalencias de seminarios (Art. 20), el proyecto común, las elegibles compartidas y el examen de calificación como tesis de maestría (Art. 50 par. 4).</li>
+          <li><b>Ajustar los planes al Ac. 034:</b> maestría (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=34353" target="_blank" rel="noopener">Ac. 144/2008 CA</a>) con máximo dos seminarios y 46 a 54 créditos; doctorado (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=86330" target="_blank" rel="noopener">Ac. 112/2016 CA</a>) con 100 a 120 créditos. Los dos planes son acuerdos del Consejo Académico.</li>
+          <li><b>Consejo de Facultad:</b> avalar la articulación y los planes ajustados, y remitirlos.</li>
+          <li><b>Vicerrectoría Académica y Consejo Académico:</b> el Art. 50 deja al Consejo Académico, previa recomendación de la Vicerrectoría, el mecanismo de admisión a la maestría articulada, que aún no existe. Mientras dure la transición (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=108233" target="_blank" rel="noopener">Ac. 9/2024 CSU</a>), conviene tramitarlo con el Comité de Transición de Posgrados (<a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=108891" target="_blank" rel="noopener">Ac. 19/2024 CSU</a>, prorrogado hasta el 16/12/2026 por el <a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=116094" target="_blank" rel="noopener">Ac. 18/2026 CSU</a>).</li>
+          <li><b>SIA:</b> asociar las 8 elegibles de la especialización a su plan (4356).</li>
+          <li><b>Confirmar con la Facultad:</b> si la maestría articulada genera cobro adicional, si una asignatura puede reconocerse en más de un programa, y el tránsito de la especialización al doctorado (<a href="https://fadmon.unal.edu.co/fileadmin/user_upload/facultad/acreditaci%C3%B3n/anexo19_resoluci%C3%B3n035de2014vra.pdf" target="_blank" rel="noopener">Res. 035/2014 VRA</a>, Arts. 17–18). Admisión al doctorado: <a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=86286" target="_blank" rel="noopener">Ac. 229/2016 CF</a>; automática: <a href="http://www.legal.unal.edu.co/rlunal/home/doc.jsp?d_i=35443" target="_blank" rel="noopener">Ac. 70/2009 CA</a> y cupos del <a href="https://fia.unal.edu.co/wp-content/uploads/2026/08/ACUERDO-14-2026-CUPOS-PARA-ADMISION-AUTOMATICA-2027-1S.pdf" target="_blank" rel="noopener">Ac. 14/2026 CF</a>.</li>
+        </ol>
+      </div>
 
       <p class="note"><b>Malla completa y ruta en un solo gráfico.</b> Cada columna es un semestre: del 1.º al 8.º de Ingeniería Electrónica, luego la especialización y las seis matrículas del doctorado, con la maestría articulada dentro de las cuatro primeras; dentro de cada columna las asignaturas se agrupan por nivel de formación. Desplácese horizontalmente para recorrer la ruta.</p>
       <div class="rt-f" id="rtFilters" role="group" aria-label="Resaltar por tipo de asignatura">
@@ -984,7 +1013,7 @@ footer a{color:#d9e7b3}
       <h2>¿Qué normas hacen posible la ruta?</h2>
       <span class="rule" aria-hidden="true"></span>
       <div class="grid g3">
-        <div class="card mech"><h4><span class="num">1</span>Libre elección con asignaturas de posgrado</h4><p>El componente de libre elección, de 33 créditos en ambos programas, puede incluir asignaturas de posgrado. La ruta usa cinco elegibles de la especialización (15 créditos): dos para la especialización y tres que el doctorado reconoce como elegibles.</p><div class="ref">Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 034/2023, Art. 13 par. 6 <span class="ok">Verificado</span></div></div>
+        <div class="card mech"><h4><span class="num">1</span>Libre elección con asignaturas de posgrado</h4><p>El componente de libre elección, de 33 créditos en Ingeniería Electrónica, puede incluir asignaturas de posgrado. La ruta usa cinco elegibles de la especialización (15 créditos): dos para la especialización y tres que el doctorado reconoce como elegibles.</p><div class="ref">Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 034/2023, Art. 13 par. 6 <span class="ok">Verificado</span></div></div>
         <div class="card mech"><h4><span class="num">2</span>Trabajo de grado con dos asignaturas de posgrado</h4><p>«Los (las) estudiantes de pregrado también podrán cursar dos asignaturas de posgrado como modalidad de trabajo de grado». Es la opción «Cursos en Posgrado» de la proforma; la ruta la cumple con dos obligatorias de la especialización, previa admisión al programa.</p><div class="ref">Ac. 034/2023, Art. 47 par. 1 · Ac. 033/2007, Art. 10 <span class="ok">Verificado</span> · requisitos de PAPA del Ac. 026/2012 CA <span class="pend">Por verificar</span></div></div>
         <div class="card mech"><h4><span class="num">3</span>Admisión a cada posgrado</h4><p>Especialización: admisión regular durante el pregrado. Doctorado: automática si el estudiante quedó en el 10 % de mejor rendimiento al graduarse del pregrado (una sola vez, a un solo programa, matriculándose en el año siguiente al grado); si no, tránsito o admisión regular. Maestría: articulada, sin examen. Para 2027-1 la FIA abrió 10 cupos automáticos en la especialización, 10 en la maestría y 5 en el doctorado.</p><div class="ref">Ac. 008/2008 CSU, Art. 57 lit. c · Ac. 070/2009 CA · Ac. 14/2026 CF FIA · Res. 035/2014 VRA <span class="ok">Verificado</span></div></div>
         <div class="card mech"><h4><span class="num">4</span>Equivalencias sin tope entre posgrados UNAL</h4><p>«Cuando una solicitud de convalidación o equivalencia corresponda a asignaturas […] de posgrado cursadas y aprobadas en la Universidad Nacional de Colombia, no habrá restricción porcentual». Las decide el Consejo de Facultad.</p><div class="ref">Ac. 034/2023, Art. 51 <span class="ok">Verificado</span></div></div>
@@ -1012,7 +1041,7 @@ footer a{color:#d9e7b3}
         <div class="callout"><b>Planes anteriores a la reforma.</b> Los planes vigentes de la maestría (Ac. 144/2008 CA, 52 créditos, 4 seminarios) y del doctorado (Ac. 112/2016 CA, 135 créditos, 8 semestres) no se ajustan aún a los topes del Ac. 034 (máximo 2 seminarios en maestría; 100 a 120 créditos en doctorado). Su reestructuración puede cambiar los créditos de la ruta.</div>
         <div class="callout"><b>Cargas y admisión anticipada.</b> Falta verificar que el pregrado admita cargas de 19 a 22 créditos por semestre (Ac. 008/2008 CSU), que la especialización admita a un estudiante de pregrado antes del grado para el trabajo de grado (Ac. 026/2012 CA), y que el doctorado permita unos 19 créditos por semestre para terminar en 6 matrículas.</div>
       </div>
-      <p class="note">Fuentes: Ac. 034/2023 CSU (con modificaciones del Ac. 9/2024), Ac. 033/2007 CSU, Ac. 008/2008 CSU, Ac. 070/2009 CA, Ac. 14/2026 CF FIA, Res. 035/2014 VRA, formatos de asignatura 2027 de la especialización, Guía de Estudiantes y Tutores de la Dirección Nacional de Posgrados (2022), páginas de la Facultad de Ingeniería y Arquitectura de la maestría y el doctorado, y las proformas de Acuerdo 2026 de Ingeniería Electrónica e Ingeniería Eléctrica.</p>
+      <p class="note">Fuentes: Ac. 034/2023 CSU (con modificaciones del Ac. 9/2024), Ac. 033/2007 CSU, Ac. 008/2008 CSU, Ac. 070/2009 CA, Ac. 14/2026 CF FIA, Res. 035/2014 VRA, formatos de asignatura 2027 de la especialización, Guía de Estudiantes y Tutores de la Dirección Nacional de Posgrados (2022), páginas de la Facultad de Ingeniería y Arquitectura de la maestría y el doctorado, y la proforma de Acuerdo 2026 de Ingeniería Electrónica.</p>
     </div>
   </div>
 </section>
@@ -1055,7 +1084,6 @@ footer a{color:#d9e7b3}
   var det=document.getElementById('semDetail');
   var PROG={
     ele:{n:'Ingeniería Electrónica',cr:161,tg:'4100885',note:'Ingeniería Electrónica: 161 créditos, 33 de libre elección y trabajo de grado de 6 créditos con la opción «Cursos en Posgrado» (4100885), sujeta a los prerrequisitos de la agrupación Trabajo de Grado.'},
-    elc:{n:'Ingeniería Eléctrica',cr:164,tg:'4100874',note:'Ingeniería Eléctrica: 164 créditos, 33 de libre elección y trabajo de grado de 6 créditos con la opción «Cursos en Posgrado» (4100874); para inscribirla se debe haber aprobado el Taller Integrador de Ingeniería Eléctrica (4201272).'}
   };
   var prog='ele',sel=null,grp=null,filt=null;
   // Detalle de la ruta (semestres 7.º de pregrado en adelante)
@@ -1133,8 +1161,7 @@ footer a{color:#d9e7b3}
     var h='';
     YR.forEach(function(y){h+='<div class="rt-yr'+(y[2]?' r':'')+'" style="grid-column:span '+y[1]+'">'+esc(y[0])+'</div>'});
     COLS.forEach(function(col,i){
-      var sub=col.sub||(prog==='ele'?col.cr+' créditos':'Ver malla de Eléctrica');
-      if(i===7&&prog==='elc')sub='Trabajo de grado '+PROG.elc.tg;
+      var sub=col.sub||col.cr+' créditos';
       h+='<button type="button" class="rt-h" data-col="'+i+'" aria-pressed="false"><b>'+esc(col.h)+'</b><small>'+esc(sub)+'</small></button>';
     });
     COLS.forEach(function(col,i){
@@ -1142,7 +1169,7 @@ footer a{color:#d9e7b3}
       LN.forEach(function(l){var xs=col[l[0]]||[];if(xs.length)h+='<div class="lv lv-'+l[0]+'">'+esc(l[1])+'</div>'+xs.map(function(x){return chip(x,i)}).join('')});
       h+='</div>';
     });
-    rt.innerHTML=h;rt.classList.toggle('elc',prog==='elc');apply();
+    rt.innerHTML=h;apply();
   }
   function apply(){
     [].forEach.call(rt.querySelectorAll('[data-col]'),function(n){var on=+n.getAttribute('data-col')===sel;n.classList.toggle('on',on&&n.classList.contains('rt-c'));if(n.classList.contains('rt-h'))n.setAttribute('aria-pressed',on?'true':'false')});
@@ -1170,12 +1197,9 @@ footer a{color:#d9e7b3}
     b.addEventListener('click',function(){var f=b.getAttribute('data-f');filt=(filt===f)?null:f;
       [].forEach.call(document.querySelectorAll('#rtFilters button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-f')===filt?'true':'false')});apply()});
   });
-  // Selector de programa
-  var note=document.getElementById('progNote'),btns=[].slice.call(document.querySelectorAll('.prog-sel button'));
-  function setProg(p){prog=p;btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-prog')===p?'true':'false')});
-    note.textContent=PROG[p].note+(p==='elc'?' El gráfico conserva la malla de Ingeniería Electrónica en atenuado: en Eléctrica cambian las obligatorias y optativas, no la ruta.':'');build()}
-  btns.forEach(function(b){b.addEventListener('click',function(){setProg(b.getAttribute('data-prog'))})});
-  setProg('ele');
+  build();
+  function fitBars(){[].forEach.call(document.querySelectorAll('.cmp-bar span'),function(x){x.classList.remove('nofit');if(x.scrollWidth>x.clientWidth+1)x.classList.add('nofit')})}
+  fitBars();window.addEventListener('resize',fitBars);document.addEventListener('click',function(){setTimeout(fitBars,0)});
 })();
 </script>
 </body>
