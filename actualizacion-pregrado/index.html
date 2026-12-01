@@ -59,7 +59,8 @@ a{color:var(--accent)}
 header.hero{background:linear-gradient(180deg,#eaf1e1 0%,#f6f8f2 100%);padding:46px 0 34px;border-bottom:1px solid var(--line)}
 .eyebrow{display:block;font-family:var(--head-font);font-size:.86rem;font-weight:700;letter-spacing:.06em;color:var(--eyebrow);margin-bottom:10px}
 .rule{display:block;width:56px;height:3px;background:var(--verde);border-radius:2px;margin:16px 0 18px}
-.hero p.subt{font-family:var(--head-font);font-size:1.25rem;font-weight:600;color:var(--verde-lia);margin:10px 0 0}
+.hero h1 .h1-line{display:block}
+.hero h1 .h1-line + .h1-line{margin-top:.35em}
 .hero p.affil{font-family:var(--head-font);font-size:1rem;font-weight:600;color:var(--muted);margin:8px 0 0;max-width:880px}
 .hero p.lead{font-size:1.1rem;max-width:880px;color:var(--body)}
 .hero ol.lead-list{font-size:1.1rem;max-width:880px;color:var(--body);margin:6px 0 0;padding-left:1.6em;list-style:lower-roman}
@@ -87,12 +88,12 @@ section.panel[hidden]{display:none}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:18px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
 
 /* Reemplazos */
 .swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start;margin-top:22px}
-.course{border-radius:12px;padding:20px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.course{min-width:0;overflow-wrap:anywhere;border-radius:12px;padding:20px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
 .course.old{background:var(--surface-2);border-style:dashed;box-shadow:none}
 .course.new{border:2px solid var(--verde)}
 .course .code{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
@@ -100,7 +101,7 @@ section.panel[hidden]{display:none}
 .course.old h3{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn);text-decoration-thickness:2px}
 .course ul.req{margin:8px 0 0;padding-left:18px;font-size:.92rem}
 .arrow{display:grid;place-items:center;color:var(--verde-lia);font-weight:900;font-size:1.6rem;padding-top:40px}
-@media (max-width:820px){.swap{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding-top:0;height:26px}}
+@media (max-width:820px){.swap{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);padding-top:0;height:26px}}
 
 /* Desplegables */
 .acc{margin-top:14px;border-top:1px solid var(--line)}
@@ -256,7 +257,7 @@ svg.dim .edge.on{stroke-width:4}
 .np-col h4{margin:0 0 2px;font-size:.86rem}
 .np-col h4 small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
 .np-ch{border-radius:6px;padding:5px 7px;font-size:.76rem;line-height:1.25;color:var(--head);border:1px solid var(--line);border-left:4px solid var(--gris);background:var(--surface-2)}
-.np-ch small{display:block;color:var(--muted);font-size:.68rem;margin-top:1px}
+.np-ch small{display:block;color:var(--muted);font-size:.72rem;margin-top:1px}
 .np-ch.R{border-left-color:var(--gris)}
 .np-ch.O{border-left-color:var(--gris);border-style:dashed;border-left-style:solid;background:var(--surface)}
 .np-ch.S{border-left-color:var(--verde);background:var(--accent-soft)}
@@ -267,6 +268,9 @@ svg.dim .edge.on{stroke-width:4}
 .np-tab{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:12px}
 .np-tab th,.np-tab td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 .np-tab th{font-family:var(--head-font);color:var(--head)}
+.credits{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 16px 36px;font-size:.85rem;color:var(--muted)}
+.credits img{display:block;width:64px;height:64px}
+.credits a{color:var(--verde-lia)}
 .sumlist{margin:16px 0 0;padding-left:1.2em;font-size:.9rem;color:var(--body)}
 .sumlist li{margin:5px 0}
 .sumlist li.alert{color:var(--rojo);list-style:none;margin-left:-1.2em;padding:8px 12px;border:1.5px solid var(--rojo);border-radius:8px;background:var(--warn-soft)}
@@ -299,7 +303,7 @@ svg.dim .edge.on{stroke-width:4}
 .rt-h:focus-visible,.ch:focus-visible{outline:2px solid var(--rojo);outline-offset:1px}
 .rt-c{padding:6px;display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--line);border-right:1px solid var(--line);cursor:pointer;min-height:54px}
 .rt-c.on{background:rgba(148,180,59,.12)}
-.lv{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:4px 2px 0;border-top:2px solid var(--gris)}
+.lv{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:4px 2px 0;border-top:2px solid var(--gris)}
 .lv:first-child{padding-top:2px}
 .lv-esp{border-top-color:var(--verde-lia);color:var(--verde-lia)}
 .lv-mae{border-top-color:#617627;color:#617627}
@@ -359,8 +363,7 @@ footer a{color:#d9e7b3}
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Propuesta al Comité Asesor · Ingeniería Electrónica · Noviembre de 2026</span>
-    <h1>Propuesta de Ruta Optimizada Ing. Electrónica + Especialista + Magister + Doctor → Línea Automática e IA</h1>
-    <p class="subt">Nueva carrera en: <b>Ingeniería en Computación, Energía e Inteligencia</b></p>
+    <h1><span class="h1-line">Propuesta de Ruta Optimizada Ing. Electrónica + Especialista + Magister + Doctor → Línea Automática e IA</span><span class="h1-line">Nueva carrera en: Ingeniería en Sistemas Computacionales y Energéticos Inteligentes</span></h1>
     <p class="affil">Departamento de Ingeniería Eléctrica, Electrónica y Computación, Facultad de Ingeniería y Arquitectura, Universidad Nacional de Colombia - sede Manizales</p>
     <span class="rule" aria-hidden="true"></span>
     <p class="lead">Propuesta de ruta optimizada:</p>
@@ -368,7 +371,7 @@ footer a{color:#d9e7b3}
       <li>Cambio de materias obligatorias → Datos + IA.</li>
       <li>Cambio de materias optativas en Computación + Datos + IA.</li>
       <li>Conexión con posgrados (Especialización + Maestría + Doctorado).</li>
-      <li>Aprovechamiento de capacidades y cambios para la nueva carrera en Ingeniería en Computación, Energía e Inteligencia.</li>
+      <li>Aprovechamiento de capacidades y cambios para la nueva carrera en Ingeniería en Sistemas Computacionales y Energéticos Inteligentes.</li>
     </ol>
   </div>
 </header>
@@ -933,6 +936,11 @@ footer a{color:#d9e7b3}
       </div>
     </div>
   </div>
+  <div class="credits">
+    <span>Elaborado con agentes de IA</span>
+    <img src="lia-unal.png" alt="Laboratorio de Inteligencia Artificial, UNAL" width="64" height="64">
+    <a href="https://lia.manizales.unal.edu.co/" target="_blank" rel="noopener">lia.manizales.unal.edu.co</a>
+  </div>
 </section>
 
 <!-- ======================================================= PANEL 3 -->
@@ -1063,6 +1071,11 @@ footer a{color:#d9e7b3}
     </div>
   </div>
 
+  <div class="credits">
+    <span>Elaborado con agentes de IA</span>
+    <img src="lia-unal.png" alt="Laboratorio de Inteligencia Artificial, UNAL" width="64" height="64">
+    <a href="https://lia.manizales.unal.edu.co/" target="_blank" rel="noopener">lia.manizales.unal.edu.co</a>
+  </div>
 </section>
 
 <!-- ======================================================= PANEL 4 -->
@@ -1070,7 +1083,7 @@ footer a{color:#d9e7b3}
   <div class="band">
     <div class="wrap">
       <span class="eyebrow">Nueva carrera</span>
-      <h2>¿Qué es Ingeniería en Computación, Energía e Inteligencia?</h2>
+      <h2>¿Qué es Ingeniería en Sistemas Computacionales y Energéticos Inteligentes?</h2>
       <span class="rule" aria-hidden="true"></span>
       <p class="sub">Propuesta de un programa de pregrado de 4 años (8 semestres, 160 créditos) que forma ingenieros(as) capaces de diseñar, programar, proteger y operar los sistemas que unen la computación, la energía y la inteligencia artificial: redes eléctricas inteligentes, infraestructura de cómputo para IA, sistemas ciberfísicos e Internet de las cosas. Se construye sobre la capacidad instalada de Ingeniería Electrónica, Eléctrica y Computación de la Sede Manizales, aprovecha la actualización curricular del panel 1 y conecta con la ruta de posgrado del panel 2.</p>
       <div class="grid g3" style="margin-top:18px">
@@ -1112,7 +1125,7 @@ footer a{color:#d9e7b3}
           <li>Ingeniero(a) de infraestructura de cómputo y centros de datos eficientes.</li>
           <li>Investigador(a), con continuidad en la especialización, la maestría y el doctorado.</li></ul></div>
         <div class="card"><h3>Datos del programa</h3><table class="np-tab">
-          <tr><th>Título</th><td>Ingeniero(a) en Computación, Energía e Inteligencia</td></tr>
+          <tr><th>Título</th><td>Ingeniero(a) en Sistemas Computacionales y Energéticos Inteligentes</td></tr>
           <tr><th>Duración</th><td>8 semestres (4 años)</td></tr>
           <tr><th>Créditos</th><td>160</td></tr>
           <tr><th>Componentes</th><td id="npComp">—</td></tr>
@@ -1137,7 +1150,7 @@ footer a{color:#d9e7b3}
         <span><i style="background:var(--surface);border-left:4px solid var(--verde-lia)"></i>Libre elección</span>
         <span><i style="background:rgba(70,107,63,.14);border-left:4px solid var(--verde-lia)"></i>Trabajo de grado</span>
       </div>
-      <div class="np-wrap"><div class="np-grid" id="npGrid" role="group" aria-label="Malla sugerida de Ingeniería en Computación, Energía e Inteligencia"></div></div>
+      <div class="np-wrap"><div class="np-grid" id="npGrid" role="group" aria-label="Malla sugerida de Ingeniería en Sistemas Computacionales y Energéticos Inteligentes"></div></div>
       <ul class="sumlist">
         <li><b>Optativas sugeridas (9 créditos), todas existentes:</b> energía (Mercados de Energía 4100893, Generación Eléctrica con Fuentes de Energía No Convencional 4200808, Análisis de Sistemas de Potencia Eléctrica 4100713, Calidad de la Potencia 4100891), computación (Procesamiento de Lenguaje Natural 4201329, Sistemas Inteligentes 4101735, Ingeniería de Software I 4100553, Desarrollo de Sistemas IoT 4201327) y control (Automatización Industrial 4101138, Robótica 4101136).</li>
         <li><b>Conexión con el posgrado:</b> en el 7.º semestre la libre elección incluye dos elegibles de la especialización (una de E2/E7 y una de E6/E1), y en el 8.º el trabajo de grado se hace con dos obligatorias (una de O1/O2 y una de O3/O4), previa admisión. Desde ahí sigue la ruta del panel 2.</li>
@@ -1153,13 +1166,13 @@ footer a{color:#d9e7b3}
       <span class="rule" aria-hidden="true"></span>
       <table class="np-tab">
         <tr><th>Asignatura</th><th>Créditos</th><th>Contenido sugerido</th></tr>
-        <tr><td>Introducción a la Ingeniería en Computación, Energía e Inteligencia</td><td>3</td><td>Panorama de la carrera, proyecto inicial que une datos, energía y programación; ética y sostenibilidad.</td></tr>
+        <tr><td>Introducción a la Ingeniería en Sistemas Computacionales y Energéticos Inteligentes</td><td>3</td><td>Panorama de la carrera, proyecto inicial que une datos, energía y programación; ética y sostenibilidad.</td></tr>
         <tr><td>Física de Sistemas Energéticos</td><td>3</td><td>Conversión y almacenamiento de energía, fotovoltaica, baterías, eficiencia y balance energético.</td></tr>
         <tr><td>Fundamentos de Computación Cuántica</td><td>3</td><td>Cúbits, compuertas y circuitos, algoritmos básicos, aprendizaje automático cuántico y optimización.</td></tr>
         <tr><td>Redes Eléctricas Inteligentes y Gestión de Energía</td><td>3</td><td>Generación distribuida, microrredes, medición avanzada, respuesta de la demanda y gestión con datos.</td></tr>
         <tr><td>Inteligencia Artificial para Sistemas Energéticos</td><td>3</td><td>Pronóstico de demanda y generación, detección de fallas, aprendizaje por refuerzo para control y despacho.</td></tr>
         <tr><td>Ciberseguridad de Sistemas Ciberfísicos y Energéticos</td><td>3</td><td>Protocolos industriales, amenazas a redes eléctricas e IoT, detección de intrusiones y respuesta.</td></tr>
-        <tr><td>Proyecto Integrador en Computación, Energía e Inteligencia</td><td>3</td><td>Proyecto en equipo, de la especificación al despliegue, sobre un problema real de energía y cómputo.</td></tr>
+        <tr><td>Proyecto Integrador en Sistemas Computacionales y Energéticos Inteligentes</td><td>3</td><td>Proyecto en equipo, de la especificación al despliegue, sobre un problema real de energía y cómputo.</td></tr>
         <tr><td>Ingeniería de Datos · Fundamentos de IA · Principios de Desarrollo de Software mediado por IA</td><td>3 + 3 + 3</td><td>Las tres nuevas de la actualización de Electrónica (panel 1); se comparten entre las dos carreras.</td></tr>
       </table>
     </div>
@@ -1179,6 +1192,11 @@ footer a{color:#d9e7b3}
         <div class="card prof"><h3>Física aplicada a sistemas energéticos</h3><ul><li>Doctorado en física o ingeniería física con trabajo en materiales y dispositivos para energía.</li><li>Líneas: fotovoltaica, almacenamiento electroquímico, termodinámica de sistemas, física e IA.</li><li>Cursos: Física de Sistemas Energéticos; Termodinámica y Mecánica de Fluidos; Esp. E5.</li></ul></div>
       </div>
     </div>
+  </div>
+  <div class="credits">
+    <span>Elaborado con agentes de IA</span>
+    <img src="lia-unal.png" alt="Laboratorio de Inteligencia Artificial, UNAL" width="64" height="64">
+    <a href="https://lia.manizales.unal.edu.co/" target="_blank" rel="noopener">lia.manizales.unal.edu.co</a>
   </div>
 </section>
 </main>
@@ -1343,14 +1361,14 @@ footer a{color:#d9e7b3}
   var g=document.getElementById('npGrid'); if(!g)return;
   // tipo: R aprovechada, O optativa aprovechada, S nueva compartida, N nueva de la carrera, L libre elección, T trabajo de grado
   var M=[
-    [['R','Cálculo Diferencial',4,'1000004-Z'],['R','Física: Mecánica',4,'1000019-Z'],['R','Fundamentos de Programación',3,'4200910'],['N','Introducción a la Ingeniería en Computación, Energía e Inteligencia',3,''],['R','Economía General',3,'4100599'],['L','Libre elección',3,'']],
+    [['R','Cálculo Diferencial',4,'1000004-Z'],['R','Física: Mecánica',4,'1000019-Z'],['R','Fundamentos de Programación',3,'4200910'],['N','Introducción a la Ingeniería en Sistemas Computacionales y Energéticos Inteligentes',3,''],['R','Economía General',3,'4100599'],['L','Libre elección',3,'']],
     [['R','Álgebra Lineal',4,'1000003-Z'],['R','Cálculo Integral',4,'1000005-Z'],['R','Física: Electricidad y Magnetismo',4,'1000017-Z'],['R','Estructuras de Datos',3,'4100548'],['R','Optativa Ciencias Sociales, Económicas y Administrativas',3,''],['L','Libre elección',2,'']],
     [['R','Cálculo Vectorial',4,'1000006-Z'],['R','Ecuaciones Diferenciales',4,'1000007-Z'],['R','Circuitos y Dispositivos',4,'4100715'],['R','Sistemas Digitales',4,'4100721'],['R','Probabilidad y Estadística',3,'1000013-Z'],['L','Libre elección',1,'']],
     [['R','Señales y Sistemas',4,'4100889'],['R','Termodinámica y Mecánica de Fluidos',4,'4100855'],['R','Métodos Numéricos',4,'4100887'],['R','Análisis y Diseño de Algoritmos',3,'4100549'],['S','Ingeniería de Datos',3,'nueva · panel 1'],['L','Libre elección',2,'']],
     [['R','Sistemas Dinámicos y Control',4,'4100894'],['S','Fundamentos de Inteligencia Artificial',3,'nueva · panel 1'],['N','Física de Sistemas Energéticos',3,''],['R','Sistemas Operativos',3,'4100557'],['R','Electrónica de Potencia',3,'4100718'],['L','Libre elección',4,'']],
     [['R','Redes de Datos y Computadoras',3,'4201434'],['R','Criptografía y Seguridad',4,'4200890'],['S','Principios de Desarrollo de Software mediado por Inteligencia Artificial',3,'nueva · panel 1'],['N','Fundamentos de Computación Cuántica',3,''],['N','Redes Eléctricas Inteligentes y Gestión de Energía',3,''],['O','Optativa de energía, computación o control',3,''],['L','Libre elección',1,'']],
     [['N','Inteligencia Artificial para Sistemas Energéticos',3,''],['N','Ciberseguridad de Sistemas Ciberfísicos y Energéticos',3,''],['O','Optativa de energía, computación o control',3,''],['O','Optativa de energía, computación o control',3,''],['L','Libre elección · Esp. E2/E7 y E6/E1',6,'elegibles de la especialización'],['L','Libre elección',2,'']],
-    [['N','Proyecto Integrador en Computación, Energía e Inteligencia',3,''],['T','Trabajo de grado «Cursos en Posgrado»',6,'Esp. O1/O2 y O3/O4, previa admisión'],['L','Libre elección',11,'']]
+    [['N','Proyecto Integrador en Sistemas Computacionales y Energéticos Inteligentes',3,''],['T','Trabajo de grado «Cursos en Posgrado»',6,'Esp. O1/O2 y O3/O4, previa admisión'],['L','Libre elección',11,'']]
   ];
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var tot={R:0,O:0,S:0,N:0,L:0,T:0},h='';
