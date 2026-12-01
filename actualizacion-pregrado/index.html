@@ -59,6 +59,7 @@ a{color:var(--accent)}
 header.hero{background:linear-gradient(180deg,#eaf1e1 0%,#f6f8f2 100%);padding:46px 0 34px;border-bottom:1px solid var(--line)}
 .eyebrow{display:block;font-family:var(--head-font);font-size:.86rem;font-weight:700;letter-spacing:.06em;color:var(--eyebrow);margin-bottom:10px}
 .rule{display:block;width:56px;height:3px;background:var(--verde);border-radius:2px;margin:16px 0 18px}
+.hero p.subt{font-family:var(--head-font);font-size:1.25rem;font-weight:600;color:var(--verde-lia);margin:10px 0 0}
 .hero p.affil{font-family:var(--head-font);font-size:1rem;font-weight:600;color:var(--muted);margin:8px 0 0;max-width:880px}
 .hero p.lead{font-size:1.1rem;max-width:880px;color:var(--body)}
 .hero ol.lead-list{font-size:1.1rem;max-width:880px;color:var(--body);margin:6px 0 0;padding-left:1.6em;list-style:lower-roman}
@@ -242,6 +243,30 @@ svg.dim .edge.on{stroke-width:4}
 .cmp-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.8rem;color:var(--body)}
 .cmp-leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .cmp-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.np-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.84rem}
+.np-leg span{display:inline-flex;align-items:center;gap:6px}
+.np-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.np-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.np-stats div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.82rem;color:var(--muted)}
+.np-stats b{display:block;font-family:var(--head-font);font-size:1.35rem;color:var(--head)}
+.np-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.np-grid{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));min-width:1220px}
+.np-col{border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:6px}
+.np-col:last-child{border-right:0}
+.np-col h4{margin:0 0 2px;font-size:.86rem}
+.np-col h4 small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.np-ch{border-radius:6px;padding:5px 7px;font-size:.76rem;line-height:1.25;color:var(--head);border:1px solid var(--line);border-left:4px solid var(--gris);background:var(--surface-2)}
+.np-ch small{display:block;color:var(--muted);font-size:.68rem;margin-top:1px}
+.np-ch.R{border-left-color:var(--gris)}
+.np-ch.O{border-left-color:var(--gris);border-style:dashed;border-left-style:solid;background:var(--surface)}
+.np-ch.S{border-left-color:var(--verde);background:var(--accent-soft)}
+.np-ch.N{border-left-color:var(--rojo);background:var(--warn-soft)}
+.np-ch.L{border-left-color:var(--verde-lia);background:var(--surface)}
+.np-ch.T{border-left-color:var(--verde-lia);background:rgba(70,107,63,.14)}
+.prof h3{margin-top:0}.prof ul{margin:6px 0 0;padding-left:1.1em;font-size:.9rem}.prof li{margin:3px 0}
+.np-tab{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:12px}
+.np-tab th,.np-tab td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.np-tab th{font-family:var(--head-font);color:var(--head)}
 .sumlist{margin:16px 0 0;padding-left:1.2em;font-size:.9rem;color:var(--body)}
 .sumlist li{margin:5px 0}
 .sumlist li.alert{color:var(--rojo);list-style:none;margin-left:-1.2em;padding:8px 12px;border:1.5px solid var(--rojo);border-radius:8px;background:var(--warn-soft)}
@@ -335,6 +360,7 @@ footer a{color:#d9e7b3}
   <div class="wrap">
     <span class="eyebrow">Propuesta al Comité Asesor · Ingeniería Electrónica · Noviembre de 2026</span>
     <h1>Propuesta de Ruta Optimizada Ing. Electrónica + Especialista + Magister + Doctor → Línea Automática e IA</h1>
+    <p class="subt">Nueva carrera en: <b>Ingeniería en Computación, Energía e Inteligencia</b></p>
     <p class="affil">Departamento de Ingeniería Eléctrica, Electrónica y Computación, Facultad de Ingeniería y Arquitectura, Universidad Nacional de Colombia - sede Manizales</p>
     <span class="rule" aria-hidden="true"></span>
     <p class="lead">Propuesta de ruta optimizada:</p>
@@ -342,6 +368,7 @@ footer a{color:#d9e7b3}
       <li>Cambio de materias obligatorias → Datos + IA.</li>
       <li>Cambio de materias optativas en Computación + Datos + IA.</li>
       <li>Conexión con posgrados (Especialización + Maestría + Doctorado).</li>
+      <li>Aprovechamiento de capacidades y cambios para la nueva carrera en Ingeniería en Computación, Energía e Inteligencia.</li>
     </ol>
   </div>
 </header>
@@ -350,6 +377,7 @@ footer a{color:#d9e7b3}
   <div class="wrap" role="tablist">
     <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="n">1</span>Actualización del pregrado</button>
     <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false"><span class="n">2</span>Rutas optimizadas pregrado→posgrado</button>
+    <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false"><span class="n">3</span>Nueva carrera</button>
   </div>
 </nav>
 
@@ -1036,6 +1064,123 @@ footer a{color:#d9e7b3}
   </div>
 
 </section>
+
+<!-- ======================================================= PANEL 4 -->
+<section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Nueva carrera</span>
+      <h2>¿Qué es Ingeniería en Computación, Energía e Inteligencia?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">Propuesta de un programa de pregrado de 4 años (8 semestres, 160 créditos) que forma ingenieros(as) capaces de diseñar, programar, proteger y operar los sistemas que unen la computación, la energía y la inteligencia artificial: redes eléctricas inteligentes, infraestructura de cómputo para IA, sistemas ciberfísicos e Internet de las cosas. Se construye sobre la capacidad instalada de Ingeniería Electrónica, Eléctrica y Computación de la Sede Manizales, aprovecha la actualización curricular del panel 1 y conecta con la ruta de posgrado del panel 2.</p>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card"><h3>Objetivo general</h3><p>Formar profesionales que integren la computación, la ingeniería de la energía y la inteligencia artificial para diseñar, desarrollar y operar sistemas inteligentes, seguros y sostenibles que respondan a la transición energética y a la transformación digital del país.</p></div>
+        <div class="card"><h3>Objetivos específicos</h3><ul class="req">
+          <li>Dar una base sólida en matemáticas, física, programación y sistemas digitales.</li>
+          <li>Desarrollar competencias en datos, aprendizaje automático, IA y desarrollo de software asistido por IA.</li>
+          <li>Formar en conversión, gestión y mercados de energía, electrónica de potencia y redes eléctricas inteligentes.</li>
+          <li>Integrar ciberseguridad y fundamentos de computación cuántica en el diseño de sistemas.</li>
+          <li>Articular el pregrado con la especialización, la maestría y el doctorado desde el séptimo semestre.</li></ul></div>
+        <div class="card"><h3>¿Por qué ahora?</h3><ul class="req">
+          <li>La transición energética exige redes con generación renovable, almacenamiento y control basado en datos.</li>
+          <li>La IA y la nube demandan infraestructura de cómputo eficiente en energía.</li>
+          <li>Los sistemas energéticos digitalizados son infraestructura crítica que debe protegerse.</li>
+          <li>La computación cuántica empieza a aplicarse a optimización y simulación de materiales y redes.</li>
+          <li>La Sede ya tiene los cursos, laboratorios y grupos para ofrecerlo con inversión acotada.</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <span class="eyebrow">Perfil</span>
+      <h2>¿Qué sabe hacer quien se gradúa y dónde trabaja?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="grid g3">
+        <div class="card"><h3>Perfil de egreso</h3><ul class="req">
+          <li>Modela y simula sistemas físicos, eléctricos y de cómputo.</li>
+          <li>Construye canalizaciones de datos y modelos de IA, y los despliega en producción.</li>
+          <li>Diseña y programa sistemas embebidos, IoT y software con apoyo de agentes de IA.</li>
+          <li>Analiza y gestiona sistemas de generación, almacenamiento y redes eléctricas inteligentes.</li>
+          <li>Incorpora ciberseguridad en sistemas ciberfísicos y de energía.</li>
+          <li>Comprende los principios de la computación cuántica y sus aplicaciones.</li></ul></div>
+        <div class="card"><h3>Perfil ocupacional</h3><ul class="req">
+          <li>Ingeniero(a) de IA y datos para el sector energético.</li>
+          <li>Desarrollador(a) de software para sistemas ciberfísicos e IoT.</li>
+          <li>Ingeniero(a) de redes eléctricas inteligentes y gestión de energía.</li>
+          <li>Analista de ciberseguridad de tecnología operacional.</li>
+          <li>Ingeniero(a) de infraestructura de cómputo y centros de datos eficientes.</li>
+          <li>Investigador(a), con continuidad en la especialización, la maestría y el doctorado.</li></ul></div>
+        <div class="card"><h3>Datos del programa</h3><table class="np-tab">
+          <tr><th>Título</th><td>Ingeniero(a) en Computación, Energía e Inteligencia</td></tr>
+          <tr><th>Duración</th><td>8 semestres (4 años)</td></tr>
+          <tr><th>Créditos</th><td>160</td></tr>
+          <tr><th>Componentes</th><td id="npComp">—</td></tr>
+          <tr><th>Sede y unidad</th><td>Manizales · Facultad de Ingeniería y Arquitectura · Departamento de Ingeniería Eléctrica, Electrónica y Computación</td></tr>
+          <tr><th>Posgrado</th><td>Trabajo de grado con obligatorias de la especialización y ruta al doctorado con maestría articulada (panel 2)</td></tr></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Malla sugerida</span>
+      <h2>¿Cómo se organizan los 4 años y qué se aprovecha de Electrónica?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">Cada columna es un semestre de unos 20 créditos. El color indica si la asignatura ya existe en el plan de Ingeniería Electrónica (o en sus listas de optativas), si es una de las nuevas de la actualización del panel 1 o si hay que crearla para la carrera.</p>
+      <div class="np-stats" id="npStats"></div>
+      <div class="np-leg">
+        <span><i style="background:var(--surface-2);border-left:4px solid var(--gris)"></i>Aprovechada de Electrónica</span>
+        <span><i style="background:var(--surface);border:1px dashed var(--line-strong);border-left:4px solid var(--gris)"></i>Optativa aprovechada</span>
+        <span><i style="background:var(--accent-soft);border-left:4px solid var(--verde)"></i>Nueva, compartida con Electrónica</span>
+        <span><i style="background:var(--warn-soft);border-left:4px solid var(--rojo)"></i>Nueva de la carrera</span>
+        <span><i style="background:var(--surface);border-left:4px solid var(--verde-lia)"></i>Libre elección</span>
+        <span><i style="background:rgba(70,107,63,.14);border-left:4px solid var(--verde-lia)"></i>Trabajo de grado</span>
+      </div>
+      <div class="np-wrap"><div class="np-grid" id="npGrid" role="group" aria-label="Malla sugerida de Ingeniería en Computación, Energía e Inteligencia"></div></div>
+      <ul class="sumlist">
+        <li><b>Optativas sugeridas (9 créditos), todas existentes:</b> energía (Mercados de Energía 4100893, Generación Eléctrica con Fuentes de Energía No Convencional 4200808, Análisis de Sistemas de Potencia Eléctrica 4100713, Calidad de la Potencia 4100891), computación (Procesamiento de Lenguaje Natural 4201329, Sistemas Inteligentes 4101735, Ingeniería de Software I 4100553, Desarrollo de Sistemas IoT 4201327) y control (Automatización Industrial 4101138, Robótica 4101136).</li>
+        <li><b>Conexión con el posgrado:</b> en el 7.º semestre la libre elección incluye dos elegibles de la especialización (una de E2/E7 y una de E6/E1), y en el 8.º el trabajo de grado se hace con dos obligatorias (una de O1/O2 y una de O3/O4), previa admisión. Desde ahí sigue la ruta del panel 2.</li>
+        <li><b>Por verificar:</b> los prerrequisitos de las asignaturas aprovechadas en su nueva ubicación (por ejemplo, Electrónica de Potencia y Sistemas Operativos) y el mínimo de libre elección del Ac. 033/2007 CSU, que la malla cumple con 32 créditos (20 %).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <span class="eyebrow">Asignaturas nuevas</span>
+      <h2>¿Qué asignaturas hay que crear?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <table class="np-tab">
+        <tr><th>Asignatura</th><th>Créditos</th><th>Contenido sugerido</th></tr>
+        <tr><td>Introducción a la Ingeniería en Computación, Energía e Inteligencia</td><td>3</td><td>Panorama de la carrera, proyecto inicial que une datos, energía y programación; ética y sostenibilidad.</td></tr>
+        <tr><td>Física de Sistemas Energéticos</td><td>3</td><td>Conversión y almacenamiento de energía, fotovoltaica, baterías, eficiencia y balance energético.</td></tr>
+        <tr><td>Fundamentos de Computación Cuántica</td><td>3</td><td>Cúbits, compuertas y circuitos, algoritmos básicos, aprendizaje automático cuántico y optimización.</td></tr>
+        <tr><td>Redes Eléctricas Inteligentes y Gestión de Energía</td><td>3</td><td>Generación distribuida, microrredes, medición avanzada, respuesta de la demanda y gestión con datos.</td></tr>
+        <tr><td>Inteligencia Artificial para Sistemas Energéticos</td><td>3</td><td>Pronóstico de demanda y generación, detección de fallas, aprendizaje por refuerzo para control y despacho.</td></tr>
+        <tr><td>Ciberseguridad de Sistemas Ciberfísicos y Energéticos</td><td>3</td><td>Protocolos industriales, amenazas a redes eléctricas e IoT, detección de intrusiones y respuesta.</td></tr>
+        <tr><td>Proyecto Integrador en Computación, Energía e Inteligencia</td><td>3</td><td>Proyecto en equipo, de la especificación al despliegue, sobre un problema real de energía y cómputo.</td></tr>
+        <tr><td>Ingeniería de Datos · Fundamentos de IA · Principios de Desarrollo de Software mediado por IA</td><td>3 + 3 + 3</td><td>Las tres nuevas de la actualización de Electrónica (panel 1); se comparten entre las dos carreras.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Profesores</span>
+      <h2>¿Qué perfiles de profesores hay que buscar?</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="grid g3">
+        <div class="card prof"><h3>Computación cuántica</h3><ul><li>Doctorado en física, ingeniería o ciencias de la computación con investigación en información o computación cuántica.</li><li>Líneas: algoritmos cuánticos, aprendizaje automático cuántico, optimización.</li><li>Cursos: Fundamentos de Computación Cuántica; Esp. E6.</li></ul></div>
+        <div class="card prof"><h3>Ciberseguridad</h3><ul><li>Doctorado en ingeniería o computación con trayectoria en seguridad de redes y sistemas ciberfísicos.</li><li>Líneas: seguridad de tecnología operacional, detección de intrusiones con IA, criptografía aplicada.</li><li>Cursos: Ciberseguridad de Sistemas Ciberfísicos y Energéticos; Criptografía y Seguridad.</li></ul></div>
+        <div class="card prof"><h3>Desarrollo de software</h3><ul><li>Doctorado o maestría en ingeniería de software o computación, con experiencia en industria.</li><li>Líneas: arquitectura de software, DevOps y MLOps, desarrollo con agentes de IA.</li><li>Cursos: Principios de Desarrollo de Software mediado por IA; Proyecto Integrador; Esp. E1 y O4.</li></ul></div>
+        <div class="card prof"><h3>Inteligencia artificial</h3><ul><li>Doctorado en ingeniería o computación con publicaciones en aprendizaje automático.</li><li>Líneas: aprendizaje profundo, aprendizaje por refuerzo, IA confiable y explicable.</li><li>Cursos: Fundamentos de IA; Inteligencia Artificial para Sistemas Energéticos; Esp. O2, O3 y E7.</li></ul></div>
+        <div class="card prof"><h3>Energía</h3><ul><li>Doctorado en ingeniería eléctrica con investigación en sistemas de potencia o energías renovables.</li><li>Líneas: redes inteligentes, microrredes, mercados de energía, electrónica de potencia.</li><li>Cursos: Redes Eléctricas Inteligentes y Gestión de Energía; Electrónica de Potencia; optativas de energía.</li></ul></div>
+        <div class="card prof"><h3>Física aplicada a sistemas energéticos</h3><ul><li>Doctorado en física o ingeniería física con trabajo en materiales y dispositivos para energía.</li><li>Líneas: fotovoltaica, almacenamiento electroquímico, termodinámica de sistemas, física e IA.</li><li>Cursos: Física de Sistemas Energéticos; Termodinámica y Mecánica de Fluidos; Esp. E5.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -1057,7 +1202,7 @@ footer a{color:#d9e7b3}
     try{history.replaceState(null,'','#'+id)}catch(e){}
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})})});
-  if(location.hash==='#panel-3')show('panel-3');
+  if(location.hash==='#panel-3'||location.hash==='#panel-4')show(location.hash.slice(1));
 
   /* ---------- Expandir / contraer desplegables ---------- */
   var tbtn=document.getElementById('toggleAll'),dets=[].slice.call(document.querySelectorAll('#panel-1 .acc details'));
@@ -1083,8 +1228,8 @@ footer a{color:#d9e7b3}
     2:{k:'Año 4 · Pregrado, 7.º semestre',t:'Dos elegibles de la especialización como libre elección',a:['Libre elección: dos elegibles de 3 créditos, una de cada par según la oferta: Esp. E2 IoT Cognitivo / E7 Explicabilidad y Ética en Inteligencia Artificial, y Esp. E6 Principios en Aprendizaje de Máquina Cuántico / E1 Principios de Desarrollo de Software con Inteligencia Artificial.','Presentar la admisión regular a la especialización: las asignaturas que se ven como trabajo de grado exigen estar admitido al programa.','Cuidar el PAPA: el 10 % mejor del programa al graduarse tiene admisión automática a un posgrado, que conviene usar para el doctorado.'],n:'Ac. 033/2007 CSU, Art. 9 lit. c · Ac. 026/2012 CA, Art. 17 · Res. 035/2014 VRA'},
     3:{k:'Año 4 · Pregrado, 8.º semestre',t:'Dos obligatorias de la especialización como trabajo de grado',a:['Ya admitido a la especialización, inscribir el trabajo de grado «Cursos en Posgrado» ({TG}) con dos obligatorias, una de cada par según la oferta: Esp. O1 Fundamentos de Ingeniería de Datos y Big Data / O2 Introducción al Aprendizaje de Máquina, y Esp. O3 Redes Neuronales y Aprendizaje Profundo / O4 Despliegue de Modelos y Agentes Inteligentes (4 + 4 créditos de posgrado; el trabajo de grado vale 6 en el pregrado).','Acordar con un grupo de investigación el tutor y el tema de la tesis doctoral en Automática.','Grado de {N}.'],n:'Ac. 034/2023, Art. 47 par. 1 · Ac. 033/2007, Art. 10'},
     4:{k:'Año 5 · Especialización, un semestre pagado',t:'Título de especialista y paso al doctorado',a:['Cursar la obligatoria que falta de cada par (O1/O2 y O3/O4, 8 créditos) y la elegible que falta de cada par (E2/E7 y E6/E1, 6 créditos), y pedir la equivalencia de las 4 vistas en el pregrado (14 créditos): 28 créditos.','Pasar al doctorado: admisión automática si quedó en el 10 % de mejor rendimiento al graduarse del pregrado (dentro del año siguiente al grado); si no, solicitar el tránsito en este último semestre de la especialización, o la admisión regular.','Preparar con el tutor la propuesta de tesis doctoral.','Título de especialista.'],n:'Ac. 034/2023, Arts. 17 y 51 · Res. 035/2014 VRA, Arts. 17–18 · Ac. 008/2008 CSU, Art. 57 lit. c · Ac. 070/2009 CA'},
-    5:{k:'Año 5 · Doctorado, 1.ª matrícula',t:'Doctorado con la maestría articulada',a:['Solicitar la admisión a la Maestría en Automatización Industrial articulada, sin examen y con aval del Comité Asesor; se abren dos historias académicas.','Doctorado: equivalencia de los 20 créditos elegibles con las cuatro elegibles de la especialización (Esp. E1, E2, E6 y E7: 12 créditos) y dos de sus obligatorias (8 créditos), una vez asociadas al doctorado en el SIA.','Maestría: equivalencia de sus 12 créditos elegibles con tres de las obligatorias Esp. O1 a O4.','Seminarios de investigación I y II (de los 4 que exige el doctorado) inscritos en el mismo semestre, comunes a los dos programas, y proyecto de tesis (7 créditos), también común.','Preparar el artículo derivado de la tesis, que es el insumo del examen de calificación y de la validación de la maestría articulada.','Acreditar inglés B1, requisito para inscribir el examen de calificación.'],n:'Ac. 034/2023, Arts. 20, 27, 31, 49, 50 y 51'},
-    6:{k:'Año 6 · Doctorado, 2.ª matrícula',t:'Examen de calificación y título de magíster',a:['Examen de calificación (6 créditos): sustentación pública del proyecto de tesis y entrega del artículo derivado de la tesis.','Aprobado, equivale a la tesis de la maestría articulada: título de magíster en Ingeniería – Automatización Industrial, 1,5 años después del pregrado.','Seminarios de investigación III y IV, exclusivos del doctorado: con ellos se completan los 4 seminarios.','Con el proyecto aprobado, inscribir la tesis doctoral.'],n:'Ac. 034/2023, Arts. 20 par. 4, 27 par. 1, 31 y 50 par. 4'},
+    5:{k:'Año 5 · Doctorado, 1.ª matrícula',t:'Doctorado con la maestría articulada',a:['Solicitar la admisión a la Maestría en Automatización Industrial articulada, sin examen y con aval del Comité Asesor; se abren dos historias académicas.','Doctorado: equivalencia de los 20 créditos elegibles con las cuatro elegibles de la especialización (Esp. E1, E2, E6 y E7: 12 créditos) y dos de sus obligatorias (8 créditos), una vez asociadas al doctorado en el SIA.','Maestría: equivalencia de sus 12 créditos elegibles con tres de las obligatorias Esp. O1 a O4.','Seminarios de investigación I y II (de los 4 que exige el doctorado) inscritos en el mismo semestre, comunes a los dos programas, y proyecto de tesis (7 créditos), también común.','Acreditar inglés B1, requisito para inscribir el examen de calificación.'],n:'Ac. 034/2023, Arts. 20, 27, 31, 49, 50 y 51'},
+    6:{k:'Año 6 · Doctorado, 2.ª matrícula',t:'Examen de calificación y título de magíster',a:['Examen de calificación (6 créditos): sustentación pública del proyecto de tesis y entrega del artículo derivado de la tesis, que es el insumo del examen y de la validación de la maestría articulada.','Aprobado, equivale a la tesis de la maestría articulada: título de magíster en Ingeniería – Automatización Industrial, 1,5 años después del pregrado.','Seminarios de investigación III y IV, exclusivos del doctorado: con ellos se completan los 4 seminarios.','Con el proyecto aprobado, inscribir la tesis doctoral.'],n:'Ac. 034/2023, Arts. 20 par. 4, 27 par. 1, 31 y 50 par. 4'},
     8:{k:'Año 7 · Doctorado, 4.ª matrícula',t:'Tesis y pasantía',a:['Tesis.','Pasantía en un grupo internacional para fortalecer la tesis y las publicaciones.'],n:'Ac. 112/2016 CA'},
     9:{k:'Año 7 · Doctorado, 5.ª matrícula',t:'Resultados y publicaciones',a:['Tesis.','Artículos derivados de la tesis; el Consejo de Facultad puede exigir un artículo en revista indexada para el grado.'],n:'Ac. 034/2023, Arts. 30 y 32'},
     10:{k:'Año 8 · Doctorado, 6.ª matrícula',t:'Sustentación',a:['Entrega y sustentación de la tesis (90 créditos).','Título de doctor(a) en Ingeniería – Automática.','Seis matrículas exigen unos 19 créditos por semestre (115 créditos sin las elegibles); la duración nominal del plan es de 8 semestres.'],n:'Ac. 112/2016 CA · Ac. 034/2023, Art. 46'}
@@ -1115,9 +1260,9 @@ footer a{color:#d9e7b3}
     {h:'Especialización',sub:'1 semestre · 14 + 14 créditos',esp:[es('Esp. O1 Fundamentos de Ingeniería de Datos y Big Data / O2 Introducción al Aprendizaje de Máquina',4,'Obligatoria · la que no se vio en el pregrado'),es('Esp. O3 Redes Neuronales y Aprendizaje Profundo / O4 Despliegue de Modelos y Agentes Inteligentes',4,'Obligatoria · la que no se vio en el pregrado'),es('Esp. E2 IoT Cognitivo / E7 Explicabilidad y Ética en Inteligencia Artificial',3,'Elegible · la que no se vio en el pregrado'),es('Esp. E6 Principios en Aprendizaje de Máquina Cuántico / E1 Principios de Desarrollo de Software con Inteligencia Artificial',3,'Elegible · la que no se vio en el pregrado'),c('esp','Equivalencias del pregrado',14,'las 4 vistas como trabajo de grado y libre elección · Art. 51','eq'),c('tit','◆ Especialista')],
      doc:[c('doc','Admisión automática o tránsito','','Ac. 070/2009 · Art. 17','adm')]},
     {h:'Doctorado 1',sub:'1.ª matrícula',mae:[c('mae','Admisión articulada sin examen','','Art. 50','art'),c('mae','Elegibles reconocidas',12,'tres de Esp. O1 a O4 · Art. 51','eqm'),c('mae','Seminarios I y II','','compartidos · en el mismo semestre','art')],
-     doc:[c('doc','Elegibles reconocidas',20,'Esp. E1, E2, E6 y E7 + dos de O1 a O4 · Art. 51','eqd'),c('doc','Seminarios I y II','','2 de 4 · cuentan para ambos títulos','art'),c('doc','Proyecto de tesis',7,'compartido con la maestría','art'),c('doc','Artículo derivado de la tesis','','en preparación · insumo del examen','exa'),c('doc','Inglés B1','','requisito del examen')]},
+     doc:[c('doc','Elegibles reconocidas',20,'Esp. E1, E2, E6 y E7 + dos de O1 a O4 · Art. 51','eqd'),c('doc','Seminarios I y II','','2 de 4 · cuentan para ambos títulos','art'),c('doc','Proyecto de tesis',7,'compartido con la maestría','art'),c('doc','Inglés B1','','requisito del examen')]},
     {h:'Doctorado 2',sub:'2.ª matrícula',mae:[c('mae','Examen de calificación = tesis','','Art. 50 par. 4','exa'),c('tit','◆ Magíster')],
-     doc:[c('doc','Examen de calificación',6,'Art. 31 · proyecto + artículo derivado de la tesis','exa'),c('doc','Seminarios III y IV','','exclusivos del doctorado'),c('doc','Tesis','','inicio')]},
+     doc:[c('doc','Examen de calificación',6,'Art. 31 · proyecto + artículo derivado de la tesis','exa'),c('doc','Artículo derivado de la tesis','','en preparación · insumo del examen','exa'),c('doc','Seminarios III y IV','','exclusivos del doctorado'),c('doc','Tesis','','inicio')]},
     {h:'Doctorado 3',sub:'3.ª matrícula',doc:[c('doc','Tesis'),c('doc','Nuevos artículos de la tesis')]},
     {h:'Doctorado 4',sub:'4.ª matrícula',doc:[c('doc','Tesis'),c('doc','Pasantía internacional')]},
     {h:'Doctorado 5',sub:'5.ª matrícula',doc:[c('doc','Tesis'),c('doc','Artículos derivados de la tesis')]},
@@ -1190,6 +1335,41 @@ footer a{color:#d9e7b3}
   build();
   function fitBars(){[].forEach.call(document.querySelectorAll('.cmp-bar span'),function(x){x.classList.remove('nofit');if(x.scrollWidth>x.clientWidth+1)x.classList.add('nofit')})}
   fitBars();window.addEventListener('resize',fitBars);document.addEventListener('click',function(){setTimeout(fitBars,0)});
+})();
+</script>
+<script>
+/* ---------- Panel 4: malla de la nueva carrera ---------- */
+(function(){
+  var g=document.getElementById('npGrid'); if(!g)return;
+  // tipo: R aprovechada, O optativa aprovechada, S nueva compartida, N nueva de la carrera, L libre elección, T trabajo de grado
+  var M=[
+    [['R','Cálculo Diferencial',4,'1000004-Z'],['R','Física: Mecánica',4,'1000019-Z'],['R','Fundamentos de Programación',3,'4200910'],['N','Introducción a la Ingeniería en Computación, Energía e Inteligencia',3,''],['R','Economía General',3,'4100599'],['L','Libre elección',3,'']],
+    [['R','Álgebra Lineal',4,'1000003-Z'],['R','Cálculo Integral',4,'1000005-Z'],['R','Física: Electricidad y Magnetismo',4,'1000017-Z'],['R','Estructuras de Datos',3,'4100548'],['R','Optativa Ciencias Sociales, Económicas y Administrativas',3,''],['L','Libre elección',2,'']],
+    [['R','Cálculo Vectorial',4,'1000006-Z'],['R','Ecuaciones Diferenciales',4,'1000007-Z'],['R','Circuitos y Dispositivos',4,'4100715'],['R','Sistemas Digitales',4,'4100721'],['R','Probabilidad y Estadística',3,'1000013-Z'],['L','Libre elección',1,'']],
+    [['R','Señales y Sistemas',4,'4100889'],['R','Termodinámica y Mecánica de Fluidos',4,'4100855'],['R','Métodos Numéricos',4,'4100887'],['R','Análisis y Diseño de Algoritmos',3,'4100549'],['S','Ingeniería de Datos',3,'nueva · panel 1'],['L','Libre elección',2,'']],
+    [['R','Sistemas Dinámicos y Control',4,'4100894'],['S','Fundamentos de Inteligencia Artificial',3,'nueva · panel 1'],['N','Física de Sistemas Energéticos',3,''],['R','Sistemas Operativos',3,'4100557'],['R','Electrónica de Potencia',3,'4100718'],['L','Libre elección',4,'']],
+    [['R','Redes de Datos y Computadoras',3,'4201434'],['R','Criptografía y Seguridad',4,'4200890'],['S','Principios de Desarrollo de Software mediado por Inteligencia Artificial',3,'nueva · panel 1'],['N','Fundamentos de Computación Cuántica',3,''],['N','Redes Eléctricas Inteligentes y Gestión de Energía',3,''],['O','Optativa de energía, computación o control',3,''],['L','Libre elección',1,'']],
+    [['N','Inteligencia Artificial para Sistemas Energéticos',3,''],['N','Ciberseguridad de Sistemas Ciberfísicos y Energéticos',3,''],['O','Optativa de energía, computación o control',3,''],['O','Optativa de energía, computación o control',3,''],['L','Libre elección · Esp. E2/E7 y E6/E1',6,'elegibles de la especialización'],['L','Libre elección',2,'']],
+    [['N','Proyecto Integrador en Computación, Energía e Inteligencia',3,''],['T','Trabajo de grado «Cursos en Posgrado»',6,'Esp. O1/O2 y O3/O4, previa admisión'],['L','Libre elección',11,'']]
+  ];
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var tot={R:0,O:0,S:0,N:0,L:0,T:0},h='';
+  M.forEach(function(sem,i){
+    var cr=sem.reduce(function(a,x){return a+x[2]},0);
+    h+='<div class="np-col"><h4>Semestre '+(i+1)+'<small>'+cr+' créditos</small></h4>';
+    sem.forEach(function(x){tot[x[0]]+=x[2];h+='<div class="np-ch '+x[0]+'">'+esc(x[1])+' · '+x[2]+(x[3]?'<small>'+esc(x[3])+'</small>':'')+'</div>'});
+    h+='</div>';
+  });
+  g.innerHTML=h;
+  var all=tot.R+tot.O+tot.S+tot.N+tot.L+tot.T, cursos=tot.R+tot.O+tot.S+tot.N, aprov=tot.R+tot.O;
+  function pc(a,b){return String(Math.round(a*1000/b)/10).replace('.',',')+' %'}
+  document.getElementById('npStats').innerHTML=
+    '<div><b>'+all+'</b>créditos en 8 semestres</div>'+
+    '<div><b>'+pc(aprov,cursos)+'</b>de las asignaturas aprovechadas de Electrónica ('+aprov+' de '+cursos+' créditos)</div>'+
+    '<div><b>'+pc(aprov+tot.S,cursos)+'</b>compartido con Electrónica, contando las 3 nuevas de la actualización</div>'+
+    '<div><b>'+tot.N+'</b>créditos en 7 asignaturas nuevas de la carrera</div>'+
+    '<div><b>'+tot.L+'</b>créditos de libre elección ('+pc(tot.L,all)+')</div>';
+  document.getElementById('npComp').textContent='Asignaturas aprovechadas '+aprov+' · nuevas compartidas '+tot.S+' · nuevas de la carrera '+tot.N+' · trabajo de grado '+tot.T+' · libre elección '+tot.L;
 })();
 </script>
 </body>
